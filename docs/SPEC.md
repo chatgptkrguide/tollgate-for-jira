@@ -176,11 +176,20 @@ tollgate-for-jira/
 - Stale detection: store the Confluence page version; panel shows "SOW changed since this check" when different.
 - Comment on the issue is short and quotes both sentences.
 
-## 7. MVP scope (target: done by Dec 10)
+## 7. MVP scope (revised 2026-12-04 after scoring against the official criteria)
 
-Must: settings page; get-sow with clause split; get-work-item; record-verdict with quote guard; agent runs in Rovo chat on the dev site; issue panel showing verdict and quotes; create-change-request with hours and cost; seeded demo data; unit tests for domain code; README with judge walkthrough; deployed to a shareable install.
-Should: trigger marks pending; @mention or Work item surface (if the spike shows it works); stale-SOW warning; bulk question "which open requests are out of scope".
-Not doing: external LLM, PayPal or invoicing, multi-SOW versions, Marketplace listing, Confluence macro, MCP module (stretch only).
+The official criteria penalize "a shallow wrapper or a single hardcoded demo path" and "a technical proof of concept". Independent scoring of the first plan: about 5.6/10 average, Best Agents odds 12-15%. Revised scope moves time from side features to evidence and reach.
+
+Must:
+- settings page; get-sow with clause split; get-work-item; record-verdict with quote guard; create-change-request with hours and cost; issue panel
+- agent runs from the work item Agents button and in Rovo chat
+- **eval set**: 30 labeled requests across 2 SOWs (not tuned one by one), accuracy and rejected-quote counts in README
+- **rovo:mcp** exposing the same tools to third-party agents, plus `skill.md`
+- **reusable rovo:skill** with the scope-check actions, invocable by other agents (Best Agents rule allows "reusable rovo:skill and rovo:action modules")
+- **auto draft on create**: when a request is created, a draft verdict is posted without anyone pressing a button (trigger + Forge path that does not need the chat session; exact mechanism decided in build)
+- unit tests for domain code; README with judge walkthrough; production install link
+Cut from MVP: stale-SOW warning, bulk "which requests are out of scope" question (stretch only).
+Not doing: external LLM, invoicing, multi-SOW versions, Marketplace listing, Teamwork Graph, JSM portal.
 
 ## 8. Work order (checklist)
 
