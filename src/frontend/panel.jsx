@@ -56,7 +56,7 @@ const App = () => {
         {state.draft?.candidates?.length ? (
           <Stack space="space.050">
             <Text><Strong>SOW clauses that look related</Strong></Text>
-            {state.draft.candidates.map((c) => <Text key={c.id}>{clip(labelled(c), 140)}</Text>)}
+            {state.draft.candidates.map((c) => <Text key={c.id}>{c.exclusion ? 'Excluded? ' : ''}{clip(labelled(c), 140)}</Text>)}
           </Stack>
         ) : null}
         <Inline space="space.100">

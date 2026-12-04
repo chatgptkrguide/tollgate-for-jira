@@ -18,7 +18,7 @@ export async function onWorkItemCreated(event) {
     if (item.labels.some((l) => OWN_LABELS.has(l))) return; // our own change requests
     const candidates = rankClauses(`${item.summary}\n${item.description}`, sow.clauses, 3);
     await setIssueProperty(issueKey, DRAFT_PROPERTY, {
-      candidates: candidates.map(({ id, heading, text }) => ({ id, heading, text })),
+      candidates: candidates.map(({ id, heading, text, exclusion }) => ({ id, heading, text, exclusion: Boolean(exclusion) })),
       sowPageId: sow.page.id,
       sowVersion: sow.page.version,
       createdAt: new Date().toISOString(),

@@ -130,7 +130,11 @@ describe('rankClauses', () => {
   it('treats "sign in" as login', () => {
     expect(rankClauses('Let parents sign in with Google', clauses).map((r) => r.id).sort()).toEqual(['4.2', '6.1']);
   });
-  it('returns nothing when no words are shared', () => {
-    expect(rankClauses('zzz qqq', clauses)).toEqual([]);
+  it('keeps one exclusion clause in view even when no words are shared', () => {
+    const r = rankClauses('zzz qqq', clauses);
+    expect(r.map((x) => [x.id, x.exclusion])).toEqual([['6.1', true]]);
+  });
+  it('returns nothing for a SOW without matches or exclusions', () => {
+    expect(rankClauses('zzz qqq', clauses.filter((c) => c.id !== '6.1'))).toEqual([]);
   });
 });
