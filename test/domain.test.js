@@ -34,6 +34,10 @@ describe('splitClauses', () => {
     expect(c.map((x) => x.id)).toEqual(['1', "1'"]);
   });
   it('returns [] for empty input', () => expect(splitClauses('')).toEqual([]));
+  it('labels title text 0.n and appendix items by letter', () => {
+    const c = splitClauses('<h1>SOW</h1><p>Client: X</p><h2>1. Web</h2><p>1.1 Five pages.</p><h2>Appendix A: Classes</h2><ul><li><p>A.1 Math</p></li><li><p>Physics</p></li></ul>');
+    expect(c.map((x) => x.id)).toEqual(['0.1', '1.1', 'A.1', 'A.2']);
+  });
 });
 
 describe('normalize', () => {

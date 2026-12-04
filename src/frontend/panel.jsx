@@ -1,38 +1,97 @@
-// Issue panel (UI Kit). Spike: one button that opens Rovo chat with the Tollgate agent
-// and a prompt naming this work item, to test rovo.open from a Jira surface.
+// Issue panel (UI Kit): the stored verdict with both quotes, the price, and the change request button.
 import React, { useEffect, useState } from 'react';
-import ForgeReconciler, { Button, Stack, Text } from '@forge/react';
-import { rovo, view } from '@forge/bridge';
+import ForgeReconciler, {
+  Box, Button, Inline, Link, Lozenge, SectionMessage, Spinner, Stack, Strong, Text, Em,
+} from '@forge/react';
+import { invoke, rovo } from '@forge/bridge';
+
+const LOZENGE = {
+  IN_SCOPE: { appearance: 'success', label: 'In scope' },
+  OUT_OF_SCOPE: { appearance: 'removed', label: 'Out of scope' },
+  UNCLEAR: { appearance: 'moved', label: 'Unclear' },
+};
+
+const askAgent = (issueKey, recheck) => rovo.open({
+  type: 'forge',
+  agentKey: 'tollgate-agent',
+  agentName: 'Tollgate Scope Guard',
+  prompt: recheck ? `Check the scope of ${issueKey} again; the SOW may have changed.` : `Is ${issueKey} in scope?`,
+});
+
+const Quote = ({ label, children }) => (
+  <Box xcss={{ borderLeftWidth: 'border.width.outline', borderLeftStyle: 'solid', borderLeftColor: 'color.border.brand', paddingInlineStart: 'space.100' }}>
+    <Text><Strong>{label}</Strong></Text>
+    <Text><Em>{children}</Em></Text>
+  </Box>
+);
 
 const App = () => {
-  const [issueKey, setIssueKey] = useState(null);
-  const [message, setMessage] = useState('');
+  const [state, setState] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
 
-  useEffect(() => {
-    view.getContext().then((ctx) => setIssueKey(ctx.extension?.issue?.key ?? null));
-  }, []);
+  const load = () => invoke('getState').then(setState).catch((e) => setError(e.message));
+  useEffect(() => { load(); }, []);
 
-  const openAgent = async () => {
-    try {
-      await rovo.open({
-        type: 'forge',
-        agentKey: 'tollgate-agent',
-        agentName: 'Tollgate Scope Guard',
-        prompt: `Read ${issueKey} and summarize the request.`,
-      });
-      setMessage('Rovo chat opened.');
-    } catch (err) {
-      setMessage(`Could not open Rovo: ${err.message}`);
-    }
+  if (error) return <SectionMessage appearance="error"><Text>{error}</Text></SectionMessage>;
+  if (!state) return <Spinner label="Loading scope check" />;
+
+  if (!state.configured) {
+    return (
+      <SectionMessage appearance="information" title="Tollgate is not set up for this project">
+        <Text>A project admin links the SOW page in Project settings › Tollgate.</Text>
+      </SectionMessage>
+    );
+  }
+
+  const v = state.verdict;
+  if (!v) {
+    return (
+      <Stack space="space.100">
+        <Text>Not checked yet.</Text>
+        <Inline space="space.100">
+          <Button appearance="primary" onClick={() => askAgent(state.issueKey, false)}>Check scope</Button>
+        </Inline>
+        <Text><Em>Or open Agents › Tollgate Scope Guard on this work item.</Em></Text>
+      </Stack>
+    );
+  }
+
+  const createCr = async () => {
+    setBusy(true);
+    const res = await invoke('createChangeRequest');
+    setBusy(false);
+    if (res.error) setError(res.error);
+    await load();
   };
 
+  const look = LOZENGE[v.verdict];
   return (
-    <Stack space="space.100">
-      <Text>Work item: {issueKey ?? 'loading…'}</Text>
-      <Button appearance="primary" onClick={openAgent} isDisabled={!issueKey}>
-        Ask Tollgate
-      </Button>
-      {message ? <Text>{message}</Text> : null}
+    <Stack space="space.150">
+      <Inline space="space.100" alignBlock="center">
+        <Lozenge appearance={look.appearance} isBold>{look.label}</Lozenge>
+        {v.sowClauseId ? <Text>SOW clause {v.sowClauseId}{v.sowClauseHeading ? ` · ${v.sowClauseHeading}` : ''}</Text> : null}
+      </Inline>
+      {state.sowChanged ? (
+        <SectionMessage appearance="warning" title="The SOW changed since this check">
+          <Text>Check again before relying on this verdict.</Text>
+        </SectionMessage>
+      ) : null}
+      {v.sowQuote ? <Quote label="SOW says">{v.sowQuote}</Quote> : null}
+      <Quote label="Request says">{v.requestQuote}</Quote>
+      <Text>{v.reasoning}</Text>
+      {v.verdict === 'UNCLEAR' && v.clientQuestion ? <Text><Strong>Ask the client:</Strong> {v.clientQuestion}</Text> : null}
+      {v.verdict === 'OUT_OF_SCOPE' ? (
+        <Text><Strong>{v.billedHours} h · {v.amountText}</Strong> at {v.hourlyRate} {v.currency}/h</Text>
+      ) : null}
+      <Inline space="space.100">
+        {v.verdict === 'OUT_OF_SCOPE' && !v.changeRequestKey ? (
+          <Button appearance="primary" onClick={createCr} isDisabled={busy}>{busy ? 'Creating…' : 'Create change request'}</Button>
+        ) : null}
+        {v.changeRequestKey ? <Link href={`/browse/${v.changeRequestKey}`}>Change request {v.changeRequestKey}</Link> : null}
+        <Button appearance="subtle" onClick={() => askAgent(state.issueKey, true)}>Check again</Button>
+      </Inline>
+      <Text><Em>Checked {new Date(v.checkedAt).toLocaleString()} against "{v.sowTitle}" v{v.sowVersion}</Em></Text>
     </Stack>
   );
 };

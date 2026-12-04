@@ -1,25 +1,48 @@
 // Rovo agent actions. Each export is a Forge function handler named in manifest.yml.
-import api, { route } from '@forge/api';
+// Inputs come from the model, so every value is checked here before use.
+import { normalizeIssueKey } from './lib/atlassian.js';
+import * as service from './lib/service.js';
 
-/**
- * get-work-item: reads a Jira work item by key.
- * Runs as the chatting user, so Jira's own permissions decide what is visible.
- */
+/** Work item surface sessions pass the current issue in the context; chat passes it as an input. */
+function issueKeyFrom(payload) {
+  return normalizeIssueKey(payload?.issueKey) ?? normalizeIssueKey(payload?.context?.jira?.issueKey);
+}
+
+const badKey = (payload) => ({ error: `"${payload?.issueKey ?? ''}" is not a Jira work item key such as BRL-1. Ask the user which work item to check.` });
+
+/** Turn thrown API errors into something the agent can explain. */
+async function safely(fn) {
+  try {
+    return await fn();
+  } catch (err) {
+    console.error('Tollgate action failed', err.message, err.detail ?? '');
+    if (err.status === 404) return { error: 'Not found, or you do not have permission to see it.' };
+    if (err.status === 403 || err.status === 401) return { error: 'Permission denied for this work item or SOW page.' };
+    return { error: err.message };
+  }
+}
+
 export async function getWorkItem(payload) {
-  const key = String(payload.issueKey || '').trim().toUpperCase();
-  if (!/^[A-Z][A-Z0-9_]+-\d+$/.test(key)) {
-    return { error: `"${payload.issueKey}" is not a Jira work item key such as KAN-1.` };
-  }
-  const res = await api.asUser().requestJira(route`/rest/api/3/issue/${key}?fields=summary,description,status`);
-  if (!res.ok) {
-    return { error: `Could not read ${key} (HTTP ${res.status}).` };
-  }
-  const issue = await res.json();
-  return {
-    key,
-    summary: issue.fields.summary,
-    status: issue.fields.status?.name,
-    // Spike: raw ADF is enough to see that data arrives; the real build converts ADF to text.
-    description: issue.fields.description,
-  };
+  const key = issueKeyFrom(payload);
+  if (!key) return badKey(payload);
+  return safely(() => service.getWorkItem(key));
+}
+
+export async function getSow(payload) {
+  const fromIssue = issueKeyFrom(payload);
+  const projectKey = String(payload?.projectKey ?? fromIssue?.split('-')[0] ?? '').trim().toUpperCase();
+  if (!/^[A-Z][A-Z0-9_]+$/.test(projectKey)) return { error: 'Give a project key such as BRL, or a work item key.' };
+  return safely(() => service.getSow(projectKey));
+}
+
+export async function recordVerdict(payload) {
+  const key = issueKeyFrom(payload);
+  if (!key) return badKey(payload);
+  return safely(() => service.recordVerdict({ ...payload, issueKey: key }, { source: 'agent', accountId: payload?.context?.accountId ?? null }));
+}
+
+export async function createChangeRequest(payload) {
+  const key = issueKeyFrom(payload);
+  if (!key) return badKey(payload);
+  return safely(() => service.createChangeRequest(key));
 }

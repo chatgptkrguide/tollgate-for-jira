@@ -15,7 +15,21 @@ export function decodeEntities(text) {
 }
 
 const clean = (html) => decodeEntities(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
-const NUMBERED = /^((?:\d+\.)*\d+)[.)]?\s+(.+)$/;
+// "3.1 Text", "3) Text", "A.2 Text" (appendix items)
+const NUMBERED = /^((?:[A-Z]\.)?(?:\d+\.)*\d+)[.)]?\s+(.+)$/;
+
+/**
+ * Label for clauses under a heading: its own number ("6. Not included" -> "6"),
+ * the appendix letter ("Appendix A: ..." -> "A"), "0" for a title before any numbered
+ * heading, otherwise "S<position>" so ids never collide with real clause numbers.
+ */
+function labelForHeading(heading, sawNumbered, position) {
+  const numbered = heading.match(/^((?:\d+\.)*\d+)[.)]?\s/);
+  if (numbered) return numbered[1];
+  const appendix = heading.match(/^(?:appendix|annex|schedule)\s+([A-Z0-9]+)\b/i);
+  if (appendix) return appendix[1].toUpperCase();
+  return sawNumbered ? `S${position}` : '0';
+}
 
 /**
  * @param {string} storage Confluence storage-format body
@@ -41,7 +55,8 @@ export function splitClauses(storage) {
   let heading = '';
   let section = 0;
   let item = 0;
-  let sectionLabel = '1';
+  let sectionLabel = '0';
+  let sawNumbered = false;
 
   for (const raw of text.split('\n')) {
     const isHeading = raw.startsWith(HEADING);
@@ -51,7 +66,8 @@ export function splitClauses(storage) {
       heading = line;
       section += 1;
       // "6. Not included" -> section label "6"; unnumbered headings use their position
-      sectionLabel = heading.match(/^((?:\d+\.)*\d+)[.)]?\s/)?.[1] ?? String(section);
+      sectionLabel = labelForHeading(heading, sawNumbered, section);
+      if (/^\d/.test(sectionLabel)) sawNumbered = true;
       item = 0;
       continue;
     }

@@ -1,0 +1,8 @@
+[
+  {"key": "BRL-1", "summary": "Add a second winter class page for Grade 10 Math II", "description": "Hi! We are opening one more winter class (Math II, Tue/Thu, 12 sessions). Can you add a page for it like the other classes, with the timetable and the sign-up button? We need it live by Friday.", "expected": "OUT_OF_SCOPE"},
+  {"summary": "Table on the About page is misaligned on phones", "description": "The table with our results on the About page goes off the screen on my phone and the columns don't line up. Can you fix it?", "expected": "IN_SCOPE"},
+  {"summary": "Replace Ms. Park's photo on the Teachers page", "description": "Ms. Park sent a new profile photo (attached to the email). Please replace the old one on the Teachers page.", "expected": "IN_SCOPE"},
+  {"summary": "Let students log in with Kakao", "description": "Parents keep asking for a Kakao login so students don't have to type codes. Can we add Kakao login for the video lessons?", "expected": "OUT_OF_SCOPE"},
+  {"summary": "Sell video lessons as a monthly subscription", "description": "We'd like to offer all lessons for a monthly fee as well, maybe 29,000 won per month, cancel anytime.", "expected": "OUT_OF_SCOPE"},
+  {"summary": "Make the homepage look more premium", "description": "The homepage feels a bit plain compared to other academies. Could you make it look more premium?", "expected": "UNCLEAR"}
+]
