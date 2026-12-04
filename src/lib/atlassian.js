@@ -1,6 +1,7 @@
 // Thin wrappers over the Jira and Confluence REST APIs.
-// Every call runs as the current user (asUser) so Jira and Confluence permissions apply:
+// Calls run as the current user (asUser) so Jira and Confluence permissions apply:
 // the agent can never read or change more than the person using it.
+// Only the work-item-created trigger, which has no user, passes { asApp: true }.
 import api, { route } from '@forge/api';
 import { adfToText } from '../domain/adf.js';
 
@@ -24,11 +25,12 @@ async function json(res, what) {
   throw err;
 }
 
-const jira = (path, init) => api.asUser().requestJira(path, init);
+const who = (asApp) => (asApp ? api.asApp() : api.asUser());
+const jira = (path, init, asApp = false) => who(asApp).requestJira(path, init);
 
 /** Read a work item and return its text in the exact form the quote guard checks against. */
-export async function readWorkItem(issueKey) {
-  const res = await jira(route`/rest/api/3/issue/${issueKey}?fields=summary,description,status,project,reporter,created,comment,issuetype`);
+export async function readWorkItem(issueKey, { asApp = false } = {}) {
+  const res = await jira(route`/rest/api/3/issue/${issueKey}?fields=summary,description,status,project,reporter,created,comment,issuetype,labels`, undefined, asApp);
   const issue = await json(res, `Reading ${issueKey}`);
   const f = issue.fields;
   const comments = (f.comment?.comments ?? [])
@@ -41,6 +43,7 @@ export async function readWorkItem(issueKey) {
     id: issue.id,
     projectKey: f.project?.key,
     issueTypeId: f.issuetype?.id,
+    labels: f.labels ?? [],
     summary: f.summary ?? '',
     status: f.status?.name ?? '',
     reporter: f.reporter?.displayName ?? '',
@@ -52,19 +55,19 @@ export async function readWorkItem(issueKey) {
   };
 }
 
-export async function getIssueProperty(issueKey, propertyKey) {
-  const res = await jira(route`/rest/api/3/issue/${issueKey}/properties/${propertyKey}`);
+export async function getIssueProperty(issueKey, propertyKey, { asApp = false } = {}) {
+  const res = await jira(route`/rest/api/3/issue/${issueKey}/properties/${propertyKey}`, undefined, asApp);
   if (res.status === 404) return null;
   const body = await json(res, `Reading ${propertyKey}`);
   return body?.value ?? null;
 }
 
-export async function setIssueProperty(issueKey, propertyKey, value) {
+export async function setIssueProperty(issueKey, propertyKey, value, { asApp = false } = {}) {
   const res = await jira(route`/rest/api/3/issue/${issueKey}/properties/${propertyKey}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(value),
-  });
+  }, asApp);
   await json(res, `Saving ${propertyKey}`);
 }
 
@@ -105,8 +108,8 @@ export async function pickChangeRequestType(projectKey, fallbackTypeId) {
 }
 
 /** Read a Confluence page body in storage format, with its version for staleness checks. */
-export async function readConfluencePage(pageId) {
-  const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages/${pageId}?body-format=storage`);
+export async function readConfluencePage(pageId, { asApp = false } = {}) {
+  const res = await who(asApp).requestConfluence(route`/wiki/api/v2/pages/${pageId}?body-format=storage`);
   const page = await json(res, `Reading Confluence page ${pageId}`);
   return {
     id: page.id,

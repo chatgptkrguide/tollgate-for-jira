@@ -13,6 +13,26 @@ modules:
         - get-sow
         - record-verdict
         - create-change-request
+      skills:
+        - tollgate-scope-check
+  rovo:skill:
+    - key: tollgate-scope-check
+      source:
+        dir: skills/tollgate-scope-check
+      dependencies:
+        tools:
+          - get-work-item
+          - get-sow
+          - record-verdict
+          - create-change-request
+  rovo:mcp:
+    - key: tollgate-mcp
+      name: Tollgate scope guard
+      tools:
+        - get-work-item
+        - get-sow
+        - record-verdict
+        - create-change-request
   action:
     - key: get-work-item
       name: Get work item
@@ -101,6 +121,15 @@ modules:
       render: native
       resolver:
         function: panelResolver
+  jira:issueContext:
+    - key: tollgate-context
+      title: Tollgate scope
+      label: Scope check
+      icon: resource:static-resource;tollgate-icon.svg
+      resource: panel-ui
+      render: native
+      resolver:
+        function: panelResolver
   jira:projectSettingsPage:
     - key: tollgate-settings
       title: Tollgate
@@ -108,7 +137,14 @@ modules:
       render: native
       resolver:
         function: settingsResolver
+  trigger:
+    - key: tollgate-on-created
+      function: onWorkItemCreated
+      events:
+        - avi:jira:created:issue
   function:
+    - key: onWorkItemCreated
+      handler: triggers.onWorkItemCreated
     - key: getWorkItem
       handler: actions.getWorkItem
     - key: getSow

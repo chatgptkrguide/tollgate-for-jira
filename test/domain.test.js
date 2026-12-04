@@ -107,3 +107,30 @@ describe('priceChange', () => {
   it('rejects a bad rate', () => expect(() => priceChange(1, { hourlyRate: -1 })).toThrow());
   it('formats money', () => expect(formatMoney(240, 'USD')).toBe('$240.00'));
 });
+
+import { rankClauses, keywords } from '../src/domain/match.js';
+
+describe('rankClauses', () => {
+  const clauses = [
+    { id: '1.1', heading: '1. Website', text: '1.1 We design and build five pages: Home, About, Classes, Teachers and Contact.' },
+    { id: '3.1', heading: '3. Classes', text: '3.1 Winter class pages for the four classes listed in Appendix A, each with a timetable and a sign-up button.' },
+    { id: '4.2', heading: '4. Video lessons', text: '4.2 Buyers open their lessons with a one-time code. There are no member accounts and no social login.' },
+    { id: '6.1', heading: '6. Not included', text: '6.1 New pages not listed above, new features, member accounts or social login, and subscriptions are not included.' },
+  ];
+  it('stems plurals and drops stop words', () => {
+    expect(keywords('The Winter Classes')).toEqual(['winter', 'class']);
+  });
+  it('points a winter class request at clause 3.1 first', () => {
+    expect(rankClauses('Add a second winter class page for Grade 10 Math II', clauses)[0].id).toBe('3.1');
+  });
+  it('finds both the feature and the exclusion for social login', () => {
+    const ids = rankClauses('Let students log in with Kakao social login', clauses).map((r) => r.id);
+    expect(ids.slice(0, 2).sort()).toEqual(['4.2', '6.1']);
+  });
+  it('treats "sign in" as login', () => {
+    expect(rankClauses('Let parents sign in with Google', clauses).map((r) => r.id).sort()).toEqual(['4.2', '6.1']);
+  });
+  it('returns nothing when no words are shared', () => {
+    expect(rankClauses('zzz qqq', clauses)).toEqual([]);
+  });
+});

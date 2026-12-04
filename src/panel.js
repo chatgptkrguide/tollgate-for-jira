@@ -2,7 +2,7 @@
 import Resolver from '@forge/resolver';
 import { getIssueProperty, readConfluencePage } from './lib/atlassian.js';
 import { getConfig } from './lib/config.js';
-import { VERDICT_PROPERTY, createChangeRequest } from './lib/service.js';
+import { VERDICT_PROPERTY, DRAFT_PROPERTY, createChangeRequest } from './lib/service.js';
 import { formatMoney } from './domain/verdict.js';
 
 const resolver = new Resolver();
@@ -11,7 +11,9 @@ const issueOf = (context) => ({ key: context.extension?.issue?.key, projectKey: 
 
 resolver.define('getState', async ({ context }) => {
   const { key, projectKey } = issueOf(context);
-  const [config, verdict] = await Promise.all([getConfig(projectKey), getIssueProperty(key, VERDICT_PROPERTY)]);
+  const [config, verdict, draft] = await Promise.all([
+    getConfig(projectKey), getIssueProperty(key, VERDICT_PROPERTY), getIssueProperty(key, DRAFT_PROPERTY),
+  ]);
   let sowChanged = false;
   if (verdict && config?.sowPageId) {
     try {
@@ -26,6 +28,7 @@ resolver.define('getState', async ({ context }) => {
     configured: Boolean(config?.sowPageId),
     verdict: verdict ? { ...verdict, amountText: verdict.amount == null ? null : formatMoney(verdict.amount, verdict.currency) } : null,
     sowChanged,
+    draft: verdict ? null : draft,
   };
 });
 

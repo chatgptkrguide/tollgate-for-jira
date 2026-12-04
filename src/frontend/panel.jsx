@@ -18,6 +18,10 @@ const askAgent = (issueKey, recheck) => rovo.open({
   prompt: recheck ? `Check the scope of ${issueKey} again; the SOW may have changed.` : `Is ${issueKey} in scope?`,
 });
 
+// Clause text usually starts with its own number; add it only when it does not.
+const labelled = (c) => (c.text.startsWith(c.id) ? c.text : `${c.id} — ${c.text}`);
+const clip = (t, n) => (t.length > n ? `${t.slice(0, n)}…` : t);
+
 const Quote = ({ label, children }) => (
   <Box xcss={{ borderLeftWidth: 'border.width.outline', borderLeftStyle: 'solid', borderLeftColor: 'color.border.brand', paddingInlineStart: 'space.100' }}>
     <Text><Strong>{label}</Strong></Text>
@@ -49,6 +53,12 @@ const App = () => {
     return (
       <Stack space="space.100">
         <Text>Not checked yet.</Text>
+        {state.draft?.candidates?.length ? (
+          <Stack space="space.050">
+            <Text><Strong>SOW clauses that look related</Strong></Text>
+            {state.draft.candidates.map((c) => <Text key={c.id}>{clip(labelled(c), 140)}</Text>)}
+          </Stack>
+        ) : null}
         <Inline space="space.100">
           <Button appearance="primary" onClick={() => askAgent(state.issueKey, false)}>Check scope</Button>
         </Inline>

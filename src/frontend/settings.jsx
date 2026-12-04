@@ -35,7 +35,7 @@ const SettingsForm = ({ initial }) => {
             </Box>
           </Inline>
           <Checkbox {...register('postComment')} defaultChecked={initial.postComment} label="Post each verdict as a comment on the work item" />
-          <Checkbox {...register('autoDraft')} defaultChecked={initial.autoDraft} label="Mark new requests for a scope check" />
+          <Checkbox {...register('autoDraft')} defaultChecked={initial.autoDraft} label="On new work items, point out the SOW clauses that look related" />
         </Stack>
       </FormSection>
       <FormFooter align="start">
@@ -46,7 +46,7 @@ const SettingsForm = ({ initial }) => {
         <SectionMessage appearance="success" title={`Linked "${result.preview.title}" (version ${result.preview.version})`}>
           <Text>Tollgate found {result.preview.clauseCount} clauses. The first ones:</Text>
           <List type="unordered">
-            {result.preview.first.map((c) => <ListItem key={c.id}>{c.id} — {c.text.slice(0, 120)}</ListItem>)}
+            {result.preview.first.map((c) => <ListItem key={c.id}>{(c.text.startsWith(c.id) ? c.text : `${c.id} — ${c.text}`).slice(0, 120)}</ListItem>)}
           </List>
         </SectionMessage>
       ) : null}

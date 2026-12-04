@@ -10,6 +10,7 @@ import { splitClauses } from '../domain/sow.js';
 import { validateVerdict, priceChange, formatMoney } from '../domain/verdict.js';
 
 export const VERDICT_PROPERTY = 'tollgate.verdict';
+export const DRAFT_PROPERTY = 'tollgate.draft';
 const MAX_CLAUSES = 250;
 
 const notConfigured = (projectKey) => ({
@@ -17,17 +18,17 @@ const notConfigured = (projectKey) => ({
 });
 
 /** Load the SOW for a project: config plus the page split into clauses. */
-export async function loadSow(projectKey) {
+export async function loadSow(projectKey, opts = {}) {
   const config = await getConfig(projectKey);
   if (!config?.sowPageId) return { config: null, error: notConfigured(projectKey).error };
-  const page = await readConfluencePage(config.sowPageId);
+  const page = await readConfluencePage(config.sowPageId, opts);
   const clauses = splitClauses(page.storage).slice(0, MAX_CLAUSES);
   return { config, page, clauses };
 }
 
 export async function getWorkItem(issueKey) {
   const item = await readWorkItem(issueKey);
-  const existing = await getIssueProperty(issueKey, VERDICT_PROPERTY);
+  const [existing, draft] = await Promise.all([getIssueProperty(issueKey, VERDICT_PROPERTY), getIssueProperty(issueKey, DRAFT_PROPERTY)]);
   return {
     key: item.key,
     projectKey: item.projectKey,
@@ -36,6 +37,8 @@ export async function getWorkItem(issueKey) {
     reporter: item.reporter,
     description: item.description,
     recentComments: item.comments,
+    // Keyword hints from the created trigger; read the clauses themselves before deciding.
+    relatedClauseIds: draft?.candidates?.map((c) => c.id) ?? [],
     previousVerdict: existing ? { verdict: existing.verdict, checkedAt: existing.checkedAt, changeRequestKey: existing.changeRequestKey ?? null } : null,
   };
 }
