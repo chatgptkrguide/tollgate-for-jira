@@ -21,6 +21,13 @@ Per Jira project, a Confluence page is the SOW (agreed scope). A Rovo agent comp
 
 One-line pitch: "Every new Jira request gets a scope verdict with the SOW sentence that backs it, and out-of-scope work becomes a priced change request in one click."
 
+### Positioning (2026-12-04 plan)
+
+- Competitors on Marketplace (ScopeProfit for Jira, Scope Guard for Jira, sprint scope-creep reports) track scope after the fact, use Jira estimates or sprint contents as the baseline, and use no AI. None reads the contract. Tollgate judges at request time against the SOW text.
+- Story: a solo agency owner (the author) doing free extra work after launch. Fictional client "Brightline Academy" (academy website + paid video lessons).
+- Demo data: SOW with 6 clauses ($60/h, 0.5 h rounding), 6 requests: BRL-1 extra class page OUT, BRL-2 table fix IN, BRL-3 photo swap IN, BRL-4 Kakao login OUT, BRL-5 subscriptions OUT, BRL-6 "more premium" UNCLEAR.
+- Entry point: the work item's Agents button (see spike result). Issue panel shows the stored verdict and the change-request button.
+
 ## 2. Architecture
 
 ```
