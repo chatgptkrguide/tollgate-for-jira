@@ -69,6 +69,8 @@ export async function recordVerdict(input, { source = 'agent', accountId = null 
 
   const check = validateVerdict(input, { clauses: sow.clauses, requestText: item.requestText });
   if (!check.ok) {
+    // One line per rejection so `forge logs | grep "guard rejected"` counts them in evaluations.
+    console.warn('Tollgate guard rejected', item.key, check.errors.join(' | '));
     return {
       saved: false,
       errors: check.errors,
