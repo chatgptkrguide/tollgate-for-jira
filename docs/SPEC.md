@@ -199,3 +199,11 @@ Not doing: external LLM, PayPal or invoicing, multi-SOW versions, Marketplace li
 - Exact Confluence scope names the manifest linter accepts; v2 pages endpoint with `asUser`.
 - Issue type for change requests: use existing "Task" + label `change-request` + "Relates" link unless the project has a better type.
 - Production install link and distribution settings in Developer Console (judge must be able to install without being added manually).
+
+### Spike result (2026-12-04)
+
+- Free developer site (`chatgptkrguide.atlassian.net`, from go.atlassian.com/cloud-dev) shows no Rovo chat and no agents, although admin Rovo access is on. Community threads 103526, 103668, 104157 report the same; the Cloud developer site does not include Rovo.
+- `forge site provision` (Forge CLI 16.0.0) created demo site `one-atlas-awcp.atlassian.net` (enterprise Jira, Confluence, JSM, Rovo; expires 2027-03-04). The first run printed "temporarily unavailable" but the site was created; the second run listed it. Install with `forge install --non-interactive --demo-site --product jira -e development`.
+- On the demo site, a Forge `rovo:agent` appears in the work item's **Agents** picker (marked Recommended) without any extra manifest property. Selecting it starts an **Agent session** on the work item, the agent calls our GET action, and the result shows with "Draft comment". Screenshot: `docs/spike/2026-12-04-agent-session-on-work-item.jpg`.
+- Decision: path A. The demo starts from the work item's Agents button. The issue panel button with `rovo.open` stays as a secondary entry point (rovo.open resolved without error on the free site, where no chat exists).
+- Still to check in build: CREATE actions inside a work item session (record-verdict, create-change-request), Rovo credit use per check, and whether judges' sites have Rovo (thread 104411, open since Dec 1). README must tell judges to use a site with Rovo (demo site via `forge site provision`).
