@@ -38,7 +38,7 @@ export async function getSow(payload) {
 export async function recordVerdict(payload) {
   const key = issueKeyFrom(payload);
   if (!key) return badKey(payload);
-  return safely(() => service.recordVerdict({ ...payload, issueKey: key }, { source: 'agent', accountId: payload?.context?.accountId ?? null }));
+  return safely(() => service.recordVerdict({ ...payload, issueKey: key }, { source: 'agent' }));
 }
 
 export async function createChangeRequest(payload) {

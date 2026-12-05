@@ -26,6 +26,7 @@ New work items get a hint without any AI call: the clauses that look related. If
 - Forge `rovo:agent` with four actions: `get-work-item`, `get-sow` (GET) and `record-verdict`, `create-change-request` (CREATE, confirmed by the user in Rovo)
 - The same actions as a reusable `rovo:skill` and a `rovo:mcp` server
 - UI Kit issue panel, issue context (sidebar) and project settings page; verdicts stored as an issue property
+- One-click sample data in the settings page (SOW page in Confluence plus six requests), so anyone can try it in minutes
 - Event trigger on work item creation for the clause hints; Forge KVS for project settings
 - Jira and Confluence REST called as the user, so permissions are respected
 - Runs on Atlassian: no external servers, no external LLM

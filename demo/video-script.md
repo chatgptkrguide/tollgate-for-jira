@@ -11,7 +11,7 @@ Recorded on the demo site with Rovo. Prepare before recording:
 |:--|:--|:--|
 | 0:00–0:25 | Jira board with a column of client requests | "I build websites for small clients. After launch the requests keep coming: one more class page, a login button, make it look more premium. Each one looks small. Checking the contract takes longer than doing the work, so I end up doing it for free." |
 | 0:25–0:40 | Confluence SOW page, clause 3.1 and section 6 | "The agreed scope already lives in Confluence. Tollgate connects it to every Jira request." |
-| 0:40–0:55 | Project settings > Apps > Tollgate, page link and rate already filled, "Linked" message | "Setup is one page: the SOW link and the hourly rate." |
+| 0:40–0:55 | Space settings > Apps > Tollgate, page link and rate filled; the "Add sample SOW and requests" button below | "Setup is one page: the SOW link and the hourly rate. New users can load a sample SOW and requests in one click." |
 | 0:55–1:50 | Math II work item > Agents > Tollgate Scope Guard; agent session runs; Confirm | "The client asks for one more winter class page. I hand it to the Tollgate agent. It reads the request and the SOW, and before it saves anything Rovo asks me to confirm." |
 | 1:50–2:20 | Tollgate panel: OUT OF SCOPE, "SOW says" 3.1 quote, "Request says" quote, hours and price | "Out of scope. Clause 3.1 covers four classes, quoted word for word, next to the client's own words. The hours are the agent's estimate; the price is computed in code from the rate." |
 | 2:20–2:45 | Create change request > linked CR work item opens | "One click turns it into a change request, linked to the original, with hours and cost I can send to the client." |

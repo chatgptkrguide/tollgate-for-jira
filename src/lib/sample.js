@@ -1,0 +1,61 @@
+// "Add sample SOW and requests": lets a new user (or a judge) try Tollgate in one click.
+// Creates the sample SOW page in a Confluence space the user can write to, links it to the
+// project, then adds the sample client requests. Runs as the user, so their permissions apply.
+import { saveConfig, getConfig } from './config.js';
+import {
+  listSpaces, findPageByTitle, createConfluencePage, projectSummaries, pickRequestType, createIssue, readConfluencePage,
+} from './atlassian.js';
+import { SAMPLE_SOW_TITLE, SAMPLE_SOW_STORAGE, SAMPLE_REQUESTS, SAMPLE_RATE } from '../domain/sample.js';
+
+const paragraphDoc = (text) => ({ type: 'doc', version: 1, content: [{ type: 'paragraph', content: [{ type: 'text', text }] }] });
+
+async function ensureSamplePage() {
+  const spaces = await listSpaces();
+  if (!spaces.length) throw new Error('No Confluence space found. Create a space in Confluence first, then try again.');
+  let lastError;
+  for (const space of spaces.slice(0, 10)) {
+    try {
+      const existing = await findPageByTitle(space.id, SAMPLE_SOW_TITLE);
+      if (existing) return { ...existing, spaceName: space.name, reused: true };
+      const created = await createConfluencePage(space.id, SAMPLE_SOW_TITLE, SAMPLE_SOW_STORAGE);
+      return { ...created, spaceName: space.name, reused: false };
+    } catch (err) {
+      lastError = err; // no write access in this space: try the next one
+    }
+  }
+  throw new Error(`Could not create the sample page in any space you can see (${lastError?.message ?? 'unknown error'}).`);
+}
+
+export async function addSampleData(projectKey) {
+  const page = await ensureSamplePage();
+  const read = await readConfluencePage(page.id);
+  const pageUrl = page.base && page.webui ? `${page.base}${page.webui}` : page.id;
+
+  // Link first, so the work-item-created trigger already finds the SOW for its clause hints.
+  const previous = await getConfig(projectKey);
+  const config = {
+    postComment: true,
+    autoDraft: true,
+    ...(previous ?? {}),
+    ...SAMPLE_RATE,
+    sowPageId: read.id,
+    sowPageUrl: pageUrl,
+    sowTitle: read.title,
+  };
+  await saveConfig(projectKey, config);
+
+  const have = await projectSummaries(projectKey);
+  const typeId = await pickRequestType(projectKey);
+  const created = [];
+  for (const r of SAMPLE_REQUESTS) {
+    if (have.has(r.summary)) continue;
+    const issue = await createIssue({
+      project: { key: projectKey },
+      issuetype: { id: typeId },
+      summary: r.summary,
+      description: paragraphDoc(r.description),
+    });
+    created.push({ key: issue.key, summary: r.summary });
+  }
+  return { page: { title: read.title, url: pageUrl, space: page.spaceName, reused: page.reused }, config, created };
+}

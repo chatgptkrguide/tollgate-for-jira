@@ -4,6 +4,7 @@ import api, { route } from '@forge/api';
 import { getConfig, saveConfig, parsePageId, DEFAULTS } from './lib/config.js';
 import { readConfluencePage } from './lib/atlassian.js';
 import { splitClauses } from './domain/sow.js';
+import { addSampleData } from './lib/sample.js';
 
 const resolver = new Resolver();
 
@@ -54,6 +55,17 @@ resolver.define('save', async ({ payload, context }) => {
   };
   await saveConfig(projectKey, config);
   return { ok: true, config, preview: { title: page.title, version: page.version, clauseCount: clauses.length, first: clauses.slice(0, 3) } };
+});
+
+resolver.define('addSample', async ({ context }) => {
+  const projectKey = context.extension?.project?.key;
+  if (!(await canAdminister(projectKey))) return { ok: false, error: 'Only project admins can add sample data.' };
+  try {
+    return { ok: true, ...(await addSampleData(projectKey)) };
+  } catch (err) {
+    console.error('Tollgate sample data failed', err.status ?? '', err.message, err.detail ?? '');
+    return { ok: false, error: err.message };
+  }
 });
 
 export const handler = resolver.getDefinitions();

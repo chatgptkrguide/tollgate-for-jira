@@ -21,16 +21,13 @@ You need a Jira and Confluence Cloud site **with Rovo enabled**. The free Cloud 
 
 ## Try it in five minutes
 
-1. **SOW page.** In Confluence, create a page and paste the sample SOW from [`demo/sow-brightline.md`](demo/sow-brightline.md) (copy the rendered page on GitHub so the headings come along). Numbered paragraphs such as `3.1` become clauses.
-2. **Link it.** In Jira, open a project, then **Project settings > Apps > Tollgate**. Paste the page link and set the hourly rate (sample: 60 USD, billing step 0.5 hours). Save. The page shows the SOW title and version it linked.
-3. **Requests.** Create work items from [`demo/requests.json`](demo/requests.json). Good first three:
-   - "Add a second winter class page for Grade 10 Math II" (out of scope: the SOW lists four classes)
-   - "Table on the About page is misaligned on phones" (in scope: 30-day fixes)
-   - "Make the homepage look more premium" (unclear: fix or redesign?)
-4. **Check.** On a work item, choose **Agents > Tollgate Scope Guard**, or press **Check scope** in the Tollgate panel. The agent reads the request and the SOW, then records a verdict. Rovo asks you to **Confirm** before anything is saved.
-5. **See the result.** The Tollgate panel shows the verdict, the SOW quote next to the request quote and, for extra work, hours and price.
-6. **Change request.** Press **Create change request** in the panel, or ask the agent. A linked work item labelled `change-request` is created with hours and cost.
-7. **SOW changes.** Edit the SOW page. The panel warns "The SOW changed since this check" and offers **Check again**.
+1. **Sample data (one click).** In Jira, open a space (project) you administer, then **Space settings > Apps > Tollgate** and press **Add sample SOW and requests**. Tollgate creates the fictional SOW "Brightline Academy" in a Confluence space you can write to, links it, and adds six client requests to the project.
+   - Using your own SOW instead: paste the Confluence page link, set the hourly rate and billing step, and press **Save**. Numbered paragraphs such as `3.1` become clauses. The sample text is in [`demo/sow-brightline.md`](demo/sow-brightline.md).
+2. **Check.** Open "Add a second winter class page for Grade 10 Math II", choose **Agents > Tollgate Scope Guard** (or press **Check scope** in the Tollgate panel). The agent reads the request and the SOW, then records a verdict. Rovo asks you to **Confirm** before anything is saved.
+3. **See the result.** The Tollgate panel shows OUT OF SCOPE, clause 3.1 ("the four classes listed in Appendix A") next to the client's words, and the hours and price.
+4. **Change request.** Press **Create change request** in the panel, or ask the agent. A linked work item labelled `change-request` is created with hours and cost.
+5. **Try the others.** "Table on the About page is misaligned on phones" is in scope (30-day fixes). "Make the homepage look more premium" is unclear, with the question to ask the client.
+6. **SOW changes.** Edit the SOW page. The panel warns "The SOW changed since this check" and offers **Check again**.
 
 New work items also get a hint without any AI call: the panel lists the SOW clauses that look related, so the PM sees the likely clause before running a check.
 
@@ -52,7 +49,9 @@ Jira work item ──> Rovo agent "Tollgate Scope Guard"
 - **Reusable pieces.** The same four actions are packaged as a `rovo:skill` ([`skills/tollgate-scope-check`](skills/tollgate-scope-check/SKILL.md)) that other Rovo agents can use, and as a `rovo:mcp` server for third-party agents ([`docs/mcp/SKILL.md`](docs/mcp/SKILL.md)).
 - **Permissions.** Jira and Confluence are called `asUser`, so the agent only sees what the person running it can see. Text in work items and the SOW is treated as data, not instructions.
 
-Scopes: `read:jira-work`, `write:jira-work`, `read:page:confluence`, `storage:app`.
+Scopes: `read:jira-work`, `write:jira-work`, `read:page:confluence`, `write:page:confluence` and `read:space:confluence` (only for the sample-data button), `storage:app`.
+
+Privacy: Tollgate stores no personal data. See [PRIVACY.md](PRIVACY.md).
 
 ## Evaluation (30 requests, one SOW)
 

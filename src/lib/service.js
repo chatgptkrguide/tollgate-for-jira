@@ -62,7 +62,7 @@ export async function getSow(projectKey) {
  * Validate and store a verdict. Quotes are checked against freshly loaded text,
  * never against what the model says the text is.
  */
-export async function recordVerdict(input, { source = 'agent', accountId = null } = {}) {
+export async function recordVerdict(input, { source = 'agent' } = {}) {
   const item = await readWorkItem(input.issueKey);
   const sow = await loadSow(item.projectKey);
   if (sow.error) return { saved: false, error: sow.error };
@@ -95,7 +95,6 @@ export async function recordVerdict(input, { source = 'agent', accountId = null 
     currency: sow.config.currency,
     hourlyRate: sow.config.hourlyRate,
     checkedAt: new Date().toISOString(),
-    checkedBy: accountId,
     source,
     // a CR already created for this item survives a re-check
     changeRequestKey: previous?.changeRequestKey ?? null,

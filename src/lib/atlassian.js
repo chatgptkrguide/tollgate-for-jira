@@ -86,7 +86,7 @@ export async function createIssue(fields) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ fields }),
   });
-  return json(res, 'Creating the change request');
+  return json(res, 'Creating a work item');
 }
 
 export async function linkIssues(inwardKey, outwardKey, typeName = 'Relates') {
@@ -118,4 +118,47 @@ export async function readConfluencePage(pageId, { asApp = false } = {}) {
     storage: page.body?.storage?.value ?? '',
     webui: page._links?.webui ?? null,
   };
+}
+
+// ---------- Sample data (project settings) ----------
+
+/** Spaces the user can see, team spaces first, then personal ones. */
+export async function listSpaces() {
+  const res = await api.asUser().requestConfluence(route`/wiki/api/v2/spaces?status=current&limit=50`);
+  const body = await json(res, 'Listing Confluence spaces');
+  const spaces = body?.results ?? [];
+  return [...spaces.filter((s) => s.type === 'global'), ...spaces.filter((s) => s.type !== 'global')];
+}
+
+export async function findPageByTitle(spaceId, title) {
+  const res = await api.asUser().requestConfluence(route`/wiki/api/v2/spaces/${spaceId}/pages?title=${title}&status=current&limit=1`);
+  const body = await json(res, 'Looking for the sample page');
+  const page = body?.results?.[0];
+  return page ? { id: page.id, webui: page._links?.webui ?? null, base: body._links?.base ?? null } : null;
+}
+
+export async function createConfluencePage(spaceId, title, storage) {
+  const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages`, {
+    method: 'POST',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ spaceId, status: 'current', title, body: { representation: 'storage', value: storage } }),
+  });
+  const page = await json(res, 'Creating the sample SOW page');
+  return { id: page.id, webui: page._links?.webui ?? null, base: page._links?.base ?? null };
+}
+
+/** Summaries of work items already in the project, so sample requests are not added twice. */
+export async function projectSummaries(projectKey) {
+  const jql = `project = "${projectKey}" ORDER BY created DESC`;
+  const res = await jira(route`/rest/api/3/search/jql?jql=${jql}&fields=summary&maxResults=100`);
+  const body = await json(res, `Reading work items of ${projectKey}`);
+  return new Set((body?.issues ?? []).map((i) => i.fields?.summary));
+}
+
+/** Issue type for sample requests: Task if the project has it, else the first standard type. */
+export async function pickRequestType(projectKey) {
+  const res = await jira(route`/rest/api/3/issue/createmeta/${projectKey}/issuetypes`);
+  const body = await json(res, `Reading issue types of ${projectKey}`);
+  const types = (body.issueTypes ?? body.values ?? []).filter((t) => !t.subtask);
+  return (types.find((t) => t.name.toLowerCase() === 'task') ?? types[0])?.id;
 }
