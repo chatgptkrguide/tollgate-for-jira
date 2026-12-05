@@ -1,0 +1,99 @@
+// Tollgate project page (UI Kit): what came in, what was extra, and how much extra work has no change request yet.
+// React must stay in scope: the Forge bundler uses the classic JSX transform.
+import React, { useEffect, useState } from 'react'; // eslint-disable-line no-unused-vars
+import ForgeReconciler, {
+  Box, Button, DynamicTable, Heading, Inline, Link, Lozenge, SectionMessage, Spinner, Stack, Text,
+} from '@forge/react';
+import { invoke } from '@forge/bridge';
+
+const LOZENGE = {
+  IN_SCOPE: { appearance: 'success', label: 'In scope' },
+  OUT_OF_SCOPE: { appearance: 'removed', label: 'Out of scope' },
+  UNCLEAR: { appearance: 'moved', label: 'Unclear' },
+};
+const PERIODS = [7, 30, 90];
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const money = (amount, currency) => new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(amount);
+
+const head = {
+  cells: [
+    { key: 'key', content: 'Work item', isSortable: true },
+    { key: 'summary', content: 'Request', shouldTruncate: true },
+    { key: 'verdict', content: 'Verdict', isSortable: true },
+    { key: 'clause', content: 'Clause' },
+    { key: 'amount', content: 'Extra', isSortable: true },
+    { key: 'cr', content: 'Change request' },
+  ],
+};
+
+const App = () => {
+  const [days, setDays] = useState(30);
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    setData(null);
+    invoke('getSummary', { days }).then((r) => (r?.error ? setError(r.error) : setData(r))).catch((e) => setError(e.message));
+  }, [days]);
+
+  if (error) return <SectionMessage appearance="error" title="Tollgate could not load"><Text>{error}</Text></SectionMessage>;
+  if (!data) return <Spinner label="Adding up scope verdicts" />;
+
+  if (!data.configured) {
+    return (
+      <SectionMessage appearance="information" title="Tollgate is not set up for this space">
+        <Text>A space admin links the agreed scope page in Space settings › Apps › Tollgate. A sample can be added there in one click.</Text>
+      </SectionMessage>
+    );
+  }
+
+  const { outOfScope, notBilled, currency } = data;
+  const rows = data.rows.map((r) => ({
+    key: r.key,
+    cells: [
+      { key: r.key, content: <Link href={`/browse/${r.key}`}>{r.key}</Link> },
+      { key: `${r.key}-s`, content: r.summary },
+      {
+        key: r.verdict ?? 'ZZ',
+        content: r.verdict ? <Lozenge appearance={LOZENGE[r.verdict].appearance}>{LOZENGE[r.verdict].label}</Lozenge> : <Text color="color.text.subtlest">Not checked</Text>,
+      },
+      { key: `${r.key}-c`, content: r.sowClauseId ?? '' },
+      { key: r.amount ?? -1, content: r.amount != null ? `${money(r.amount, currency)} · ${r.billedHours} h` : '' },
+      { key: `${r.key}-cr`, content: r.changeRequestKey ? <Link href={`/browse/${r.changeRequestKey}`}>{r.changeRequestKey}</Link> : '' },
+    ],
+  }));
+
+  return (
+    <Stack space="space.300">
+      <Stack space="space.100">
+        <Inline space="space.100" alignBlock="center" shouldWrap>
+          <Text color="color.text.subtle">Requests from the last</Text>
+          {PERIODS.map((d) => (
+            <Button key={d} appearance={d === days ? 'primary' : 'subtle'} spacing="compact" onClick={() => setDays(d)}>{`${d} days`}</Button>
+          ))}
+        </Inline>
+        {data.sowPageUrl ? (
+          <Text size="small" color="color.text.subtle">Checked against <Link href={data.sowPageUrl} openNewTab>{data.sowTitle ?? 'the agreed scope'}</Link></Text>
+        ) : null}
+      </Stack>
+
+      {/* The one number that matters: extra work with a verdict but no change request, which is still being given away. */}
+      <Stack space="space.050">
+        <Heading as="h1">{notBilled.count ? `${notBilled.amountText} of extra work is not billed yet` : 'All extra work has a change request'}</Heading>
+        <Text>
+          {plural(outOfScope.count, 'request')} out of scope ({outOfScope.hours} h, {outOfScope.amountText})
+          {notBilled.count ? `; ${notBilled.count} without a change request` : ''}.
+          {' '}{data.inScope} in scope, {data.unclear.length} unclear, {data.unchecked.length} not checked, out of {plural(data.total, 'request')}.
+        </Text>
+        {data.unclear.length ? <Text size="small" color="color.text.subtle">Unclear requests need a question to the requester before anyone starts work: {data.unclear.join(', ')}.</Text> : null}
+      </Stack>
+
+      <Box>
+        <DynamicTable head={head} rows={rows} rowsPerPage={20} emptyView={`No requests in the last ${days} days.`} />
+      </Box>
+      {data.truncated ? <Text size="small" color="color.text.subtle">Showing the newest 100 requests.</Text> : null}
+    </Stack>
+  );
+};
+
+ForgeReconciler.render(<App />);

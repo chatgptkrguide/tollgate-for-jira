@@ -155,6 +155,14 @@ export async function createConfluencePage(spaceId, title, storage) {
 }
 
 /** Summaries of work items already in the project, so sample requests are not added twice. */
+/** Recent requests in a project, newest first. Change requests made by Tollgate are left out. */
+export async function listWorkItems(projectKey, days) {
+  const jql = `project = "${projectKey}" AND created >= -${days}d AND (labels IS EMPTY OR labels != "change-request") ORDER BY created DESC`;
+  const res = await jira(route`/rest/api/3/search/jql?jql=${jql}&fields=summary,created&maxResults=100`);
+  const body = await json(res, `Reading work items of ${projectKey}`);
+  return (body?.issues ?? []).map((i) => ({ key: i.key, summary: i.fields?.summary ?? '', created: i.fields?.created }));
+}
+
 export async function projectSummaries(projectKey) {
   const jql = `project = "${projectKey}" ORDER BY created DESC`;
   const res = await jira(route`/rest/api/3/search/jql?jql=${jql}&fields=summary&maxResults=100`);

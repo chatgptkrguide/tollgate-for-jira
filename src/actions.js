@@ -46,3 +46,9 @@ export async function createChangeRequest(payload) {
   if (!key) return badKey(payload);
   return safely(() => service.createChangeRequest(key));
 }
+
+export async function getScopeSummary(payload) {
+  const projectKey = String(payload?.projectKey ?? issueKeyFrom(payload)?.split('-')[0] ?? '').trim().toUpperCase();
+  if (!/^[A-Z][A-Z0-9_]+$/.test(projectKey)) return { error: 'Give a project key such as BRL.' };
+  return safely(() => service.getScopeSummary(projectKey, payload?.days));
+}

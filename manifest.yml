@@ -8,7 +8,9 @@ modules:
         - Is this request in scope?
         - Check the scope of this work item and price it if it is extra work
         - Create a change request for this work item
+        - How much out-of-scope work came in this month, and what is not billed yet?
       actions:
+        - get-scope-summary
         - get-work-item
         - get-sow
         - record-verdict
@@ -21,6 +23,7 @@ modules:
         dir: skills/tollgate-scope-check
       dependencies:
         tools:
+          - get-scope-summary
           - get-work-item
           - get-sow
           - record-verdict
@@ -29,10 +32,27 @@ modules:
     - key: tollgate-mcp
       name: Tollgate scope guard
       tools:
+        - get-scope-summary
         - get-work-item
         - get-sow
         - record-verdict
   action:
+    - key: get-scope-summary
+      name: Get scope summary
+      function: getScopeSummary
+      actionVerb: GET
+      description: Roll up a project's recent requests - how many were in scope, out of scope or unclear, the hours and cost of out-of-scope work, and which out-of-scope requests have no change request yet.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example BRL. Leave empty to use the project of the work item you are on.
+        days:
+          title: Days
+          type: number
+          required: false
+          description: How many days back to look. Default 30, at most 365.
     - key: get-work-item
       name: Get work item
       function: getWorkItem
@@ -129,6 +149,14 @@ modules:
       render: native
       resolver:
         function: panelResolver
+  jira:projectPage:
+    - key: tollgate-summary
+      title: Tollgate
+      icon: resource:static-resource;tollgate-icon.svg
+      resource: summary-ui
+      render: native
+      resolver:
+        function: summaryResolver
   jira:projectSettingsPage:
     - key: tollgate-settings
       title: Tollgate
@@ -152,6 +180,10 @@ modules:
       handler: actions.recordVerdict
     - key: createChangeRequest
       handler: actions.createChangeRequest
+    - key: getScopeSummary
+      handler: actions.getScopeSummary
+    - key: summaryResolver
+      handler: summary.handler
     - key: panelResolver
       handler: panel.handler
     - key: settingsResolver
@@ -163,6 +195,8 @@ resources:
     path: static
   - key: panel-ui
     path: src/frontend/panel.jsx
+  - key: summary-ui
+    path: src/frontend/summary.jsx
   - key: settings-ui
     path: src/frontend/settings.jsx
 permissions:

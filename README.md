@@ -5,6 +5,9 @@ A Forge app with a Rovo agent that checks every Jira request against the agreed 
 - **Verdict:** in scope, out of scope or unclear, with the exact SOW sentence that backs it
 - **Grounded:** every quote is checked against the source text before it is saved
 - **Priced:** out-of-scope work becomes a linked change request with hours and a cost computed in code
+- **Summed up:** a Tollgate tab on each space, and the agent, answer "how much extra work came in this month, and what is not billed yet?"
+
+![Tollgate tab on a space: $4,640 of extra work not billed yet, and the agent giving the same totals](docs/img/scope-summary.jpg)
 
 Built for Atlassian Codegeist 2026 (Apps for Business Teams, Rovo agent). Runs on Atlassian: no external servers, no external LLM.
 
@@ -28,6 +31,7 @@ You need a Jira and Confluence Cloud site **with Rovo enabled**. The free Cloud 
 4. **Change request.** Press **Create change request** in the panel, or ask the agent. A linked work item labelled `change-request` is created with hours and cost.
 5. **Try the others.** "Table on the About page is misaligned on phones" is in scope (30-day fixes). "Make the homepage look more premium" is unclear, with the question to ask the client.
 6. **SOW changes.** Edit the SOW page. The panel warns "The SOW changed since this check" and offers **Check again**.
+7. **The whole space.** Open the **Tollgate** tab of the space (next to Summary and Board). It adds up the last 7, 30 or 90 days: requests out of scope, their hours and cost, and how much of it has no change request yet. Ask the agent "How much out-of-scope work came in this month?" for the same totals in chat.
 
 New work items also get a hint without any AI call: the panel lists the SOW clauses that look related, so the PM sees the likely clause before running a check.
 
@@ -48,7 +52,7 @@ Jira work item ──> Rovo agent "Tollgate Scope Guard"
 - **Stale check.** Each verdict stores the Confluence page version it was made against.
 - **Tamper-proof verdicts.** Verdicts and prices are kept in Forge app storage, which users cannot write. The Jira issue property `tollgate.verdict` is only a public copy without prices, and the app never reads it back.
 - **Hints respect permissions.** Clause hints on new work items store clause ids only; the text is looked up as the viewer, so people who cannot open the SOW do not see it.
-- **Reusable pieces.** The same four actions are packaged as a `rovo:skill` ([`skills/tollgate-scope-check`](skills/tollgate-scope-check/SKILL.md)) that other Rovo agents can use, and as a `rovo:mcp` server for third-party agents ([`docs/mcp/SKILL.md`](docs/mcp/SKILL.md)). The MCP server can check and record verdicts but cannot create change requests, because MCP clients may run tools without asking a person.
+- **Reusable pieces.** The same five actions are packaged as a `rovo:skill` ([`skills/tollgate-scope-check`](skills/tollgate-scope-check/SKILL.md)) that other Rovo agents can use, and as a `rovo:mcp` server for third-party agents ([`docs/mcp/SKILL.md`](docs/mcp/SKILL.md)). The MCP server can check and record verdicts but cannot create change requests, because MCP clients may run tools without asking a person.
 - **Permissions.** Jira and Confluence are called `asUser`, so the agent only sees what the person running it can see. Text in work items and the SOW is treated as data, not instructions.
 
 Scopes: `read:jira-work`, `write:jira-work`, `read:page:confluence`, `write:page:confluence` and `read:space:confluence` (only for the sample-data button), `storage:app`.

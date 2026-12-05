@@ -5,10 +5,11 @@ import { getConfig } from './config.js';
 import { getVerdict, saveVerdict, publicCopy, acquireCrLock, releaseCrLock } from './store.js';
 import {
   readWorkItem, readConfluencePage, getIssueProperty, setIssueProperty, addComment,
-  createIssue, linkIssues, pickChangeRequestType, canBrowseProject,
+  createIssue, linkIssues, pickChangeRequestType, canBrowseProject, listWorkItems,
 } from './atlassian.js';
 import { splitClauses } from '../domain/sow.js';
 import { validateVerdict, priceChange, formatMoney } from '../domain/verdict.js';
+import { summarize } from '../domain/summary.js';
 
 export const VERDICT_PROPERTY = 'tollgate.verdict';
 export const DRAFT_PROPERTY = 'tollgate.draft';
@@ -41,6 +42,26 @@ export async function getWorkItem(issueKey) {
     // Keyword hints from the created trigger; read the clauses themselves before deciding.
     relatedClauseIds: draft?.candidates?.map((c) => c.id) ?? [],
     previousVerdict: existing ? { verdict: existing.verdict, checkedAt: existing.checkedAt, changeRequestKey: existing.changeRequestKey ?? null } : null,
+  };
+}
+
+/**
+ * Scope roll-up for a project: requests in the last `days`, verdicts, and extra work not yet in a change request.
+ * Money comes from the stored verdicts, never from the issue property.
+ */
+export async function getScopeSummary(projectKey, days = 30) {
+  if (!(await canBrowseProject(projectKey))) return { error: `You cannot see project ${projectKey}, or it does not exist.` };
+  const span = Math.min(Math.max(Math.round(Number(days) || 30), 1), 365);
+  const items = await listWorkItems(projectKey, span);
+  const verdicts = new Map(await Promise.all(items.map(async (i) => [i.key, await getVerdict(i.key)])));
+  const s = summarize(items, verdicts);
+  return {
+    projectKey,
+    days: span,
+    ...s,
+    outOfScope: { ...s.outOfScope, amountText: formatMoney(s.outOfScope.amount, s.currency) },
+    notBilled: { ...s.notBilled, amountText: formatMoney(s.notBilled.amount, s.currency) },
+    truncated: items.length >= 100,
   };
 }
 
