@@ -1,9 +1,13 @@
 // The grounding guard and the money math. Nothing here calls a model:
 // the model proposes, this code decides whether the proposal may be stored.
 import { normalize, normalizeQuote } from './text.js';
+import { isExclusion } from './sow.js';
 
 export const VERDICTS = ['IN_SCOPE', 'OUT_OF_SCOPE', 'UNCLEAR'];
 const MIN_QUOTE_CHARS = 8;
+// A SOW quote must carry meaning on its own: "Not included" or "5 pages" does not decide anything.
+const MIN_SOW_QUOTE_WORDS = 4;
+const words = (t) => normalizeQuote(t).split(/\s+/).filter(Boolean).length;
 // One change request above this is too big to price from a single sentence; the agent answers UNCLEAR instead.
 const MAX_HOURS = 80;
 
@@ -37,6 +41,11 @@ export function validateVerdict(input, { clauses, requestText }) {
   if (input.sowQuote) {
     clause = findClause(input.sowQuote, clauses);
     if (!clause) errors.push('sowQuote is not a verbatim sentence from the SOW (copy it exactly from get-sow)');
+    else if (words(input.sowQuote) < MIN_SOW_QUOTE_WORDS) errors.push(`sowQuote must be at least ${MIN_SOW_QUOTE_WORDS} words of the clause, enough to show what it covers`);
+    // Meaning check: a sentence from the exclusions can only show that work is NOT covered.
+    else if (verdict === 'IN_SCOPE' && isExclusion(clause)) {
+      errors.push(`sowQuote is from "${clause.heading}", which lists what the SOW excludes, so it cannot show the request is in scope. Quote the clause that covers it, or use OUT_OF_SCOPE or UNCLEAR`);
+    }
   } else if (verdict === 'IN_SCOPE' || verdict === 'OUT_OF_SCOPE') {
     errors.push(`${verdict} needs a sowQuote: the SOW sentence that covers or excludes this request`);
   }

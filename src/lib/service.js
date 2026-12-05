@@ -2,7 +2,7 @@
 // Each returns plain JSON the agent can read; errors are returned, not thrown,
 // so the agent can explain them instead of failing silently.
 import { getConfig } from './config.js';
-import { getVerdict, saveVerdict, publicCopy } from './store.js';
+import { getVerdict, saveVerdict, publicCopy, acquireCrLock, releaseCrLock } from './store.js';
 import {
   readWorkItem, readConfluencePage, getIssueProperty, setIssueProperty, addComment,
   createIssue, linkIssues, pickChangeRequestType, canBrowseProject,
@@ -120,20 +120,17 @@ export async function recordVerdict(input, { source = 'agent' } = {}) {
   };
 }
 
-const LOCK_MS = 2 * 60 * 1000;
-
 export async function createChangeRequest(issueKey) {
-  const verdict = await getVerdict(issueKey);
-  if (!verdict) return { created: false, error: `${issueKey} has no Tollgate verdict yet. Check its scope first.` };
-  if (verdict.verdict !== 'OUT_OF_SCOPE') return { created: false, error: `${issueKey} is ${verdict.verdict}, so no change request is needed.` };
-  if (verdict.changeRequestKey) return { created: false, alreadyExists: true, changeRequestKey: verdict.changeRequestKey };
-  // A second click or a parallel agent call while the first is still creating must not make a duplicate.
-  if (verdict.crPendingSince && Date.now() - Date.parse(verdict.crPendingSince) < LOCK_MS) {
+  // A second click or a parallel agent call must not make a duplicate: take the atomic lock first.
+  if (!(await acquireCrLock(issueKey))) {
     return { created: false, error: 'A change request for this work item is being created. Refresh in a moment.' };
   }
-  await saveVerdict(issueKey, { ...verdict, crPendingSince: new Date().toISOString() });
-
   try {
+    const verdict = await getVerdict(issueKey);
+    if (!verdict) return { created: false, error: `${issueKey} has no Tollgate verdict yet. Check its scope first.` };
+    if (verdict.verdict !== 'OUT_OF_SCOPE') return { created: false, error: `${issueKey} is ${verdict.verdict}, so no change request is needed.` };
+    if (verdict.changeRequestKey) return { created: false, alreadyExists: true, changeRequestKey: verdict.changeRequestKey };
+
     const item = await readWorkItem(issueKey);
     const typeId = await pickChangeRequestType(item.projectKey, item.issueTypeId);
     const money = formatMoney(verdict.amount, verdict.currency);
@@ -145,13 +142,12 @@ export async function createChangeRequest(issueKey) {
       description: changeRequestDescription(item, verdict, money),
     });
     await linkIssues(issueKey, created.key);
-    const done = { ...verdict, changeRequestKey: created.key, crPendingSince: null };
+    const done = { ...verdict, changeRequestKey: created.key };
     await saveVerdict(issueKey, done);
     await setIssueProperty(issueKey, VERDICT_PROPERTY, publicCopy(done));
     return { created: true, changeRequestKey: created.key, billedHours: verdict.billedHours, amount: money };
-  } catch (err) {
-    await saveVerdict(issueKey, { ...verdict, crPendingSince: null });
-    throw err;
+  } finally {
+    await releaseCrLock(issueKey);
   }
 }
 

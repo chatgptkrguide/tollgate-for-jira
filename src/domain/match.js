@@ -2,6 +2,7 @@
 // Runs on every new work item without calling a model, so it costs no AI credits.
 // It never decides scope; it only points the reader (and the agent) at the right clauses.
 import { normalize } from './text.js';
+import { EXCLUSION_HEADING } from './sow.js';
 
 const STOP = new Set(`the a an and or but for nor so yet to of in on at by with from as is are was were be been being
 this that these those it its we our you your they their them he she his her i me my can could would should will
@@ -45,7 +46,6 @@ export function keywords(text) {
  * Rank clauses by shared rare words with the request (inverse clause frequency).
  * @returns {{id: string, heading: string, text: string, score: number, words: string[]}[]}
  */
-const EXCLUSION_HEADING = /\b(?:not included|out of scope|exclusions?|excluded)\b/i;
 
 export function rankClauses(requestText, clauses, limit = 3) {
   // Title text before the first numbered section ("0.n") names the project, not the scope.

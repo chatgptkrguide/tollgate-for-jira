@@ -23,6 +23,12 @@ const NUMBERED = /^((?:[A-Z]\.)?(?:\d+\.)*\d+)[.)]?\s+(.+)$/;
  * the appendix letter ("Appendix A: ..." -> "A"), "0" for a title before any numbered
  * heading, otherwise "S<position>" so ids never collide with real clause numbers.
  */
+/** Headings of sections that list what the SOW does not cover. */
+export const EXCLUSION_HEADING = /\b(?:not included|out of scope|exclusions?|excluded|not covered)\b/i;
+
+/** True when the clause sits in an exclusions section. */
+export const isExclusion = (clause) => EXCLUSION_HEADING.test(clause?.heading ?? '');
+
 function labelForHeading(heading, sawNumbered, position) {
   const numbered = heading.match(/^((?:\d+\.)*\d+)[.)]?\s/);
   if (numbered) return numbered[1];
