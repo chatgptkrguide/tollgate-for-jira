@@ -5,19 +5,19 @@ import { saveConfig, getConfig } from './config.js';
 import {
   listSpaces, findPageByTitle, createConfluencePage, projectSummaries, pickRequestType, createIssue, readConfluencePage,
 } from './atlassian.js';
-import { SAMPLE_SOW_TITLE, SAMPLE_SOW_STORAGE, SAMPLE_REQUESTS, SAMPLE_RATE } from '../domain/sample.js';
+import { SAMPLES } from '../domain/sample.js';
 
 const paragraphDoc = (text) => ({ type: 'doc', version: 1, content: [{ type: 'paragraph', content: [{ type: 'text', text }] }] });
 
-async function ensureSamplePage() {
+async function ensureSamplePage(sample) {
   const spaces = await listSpaces();
   if (!spaces.length) throw new Error('No Confluence space found. Create a space in Confluence first, then try again.');
   let lastError;
   for (const space of spaces.slice(0, 10)) {
     try {
-      const existing = await findPageByTitle(space.id, SAMPLE_SOW_TITLE);
+      const existing = await findPageByTitle(space.id, sample.title);
       if (existing) return { ...existing, spaceName: space.name, reused: true };
-      const created = await createConfluencePage(space.id, SAMPLE_SOW_TITLE, SAMPLE_SOW_STORAGE);
+      const created = await createConfluencePage(space.id, sample.title, sample.storage);
       return { ...created, spaceName: space.name, reused: false };
     } catch (err) {
       lastError = err; // no write access in this space: try the next one
@@ -26,8 +26,10 @@ async function ensureSamplePage() {
   throw new Error(`Could not create the sample page in any space you can see (${lastError?.message ?? 'unknown error'}).`);
 }
 
-export async function addSampleData(projectKey) {
-  const page = await ensureSamplePage();
+export async function addSampleData(projectKey, kind = 'agency') {
+  const sample = SAMPLES[kind];
+  if (!sample) throw new Error(`Unknown sample "${kind}".`);
+  const page = await ensureSamplePage(sample);
   const read = await readConfluencePage(page.id);
   const pageUrl = page.base && page.webui ? `${page.base}${page.webui}` : page.id;
 
@@ -37,7 +39,7 @@ export async function addSampleData(projectKey) {
     postComment: false,
     autoDraft: true,
     ...(previous ?? {}),
-    ...SAMPLE_RATE,
+    ...sample.rate,
     sowPageId: read.id,
     sowPageUrl: pageUrl,
     sowTitle: read.title,
@@ -47,7 +49,7 @@ export async function addSampleData(projectKey) {
   const have = await projectSummaries(projectKey);
   const typeId = await pickRequestType(projectKey);
   const created = [];
-  for (const r of SAMPLE_REQUESTS) {
+  for (const r of sample.requests) {
     if (have.has(r.summary)) continue;
     const issue = await createIssue({
       project: { key: projectKey },

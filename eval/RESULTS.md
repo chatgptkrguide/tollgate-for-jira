@@ -1,4 +1,4 @@
-# Evaluation: 30 client requests against one SOW
+# Evaluation: 42 requests against two scope documents
 
 Run on 2026-12-05 on the demo site, development deploy, Rovo agent "Tollgate Scope Guard".
 
@@ -57,6 +57,25 @@ A keyword match runs on every new work item, without any model call. It puts the
 
 ## Limits
 
-- One SOW and one run. Rovo's model is not pinned, so a re-run can differ.
-- The answer key was written by the developer, not by an independent reviewer.
+- One run per set. Rovo's model is not pinned, so a re-run can differ.
+- The agency answer key was written by the developer. The team-plan key below was written independently.
 - The quote-guard rejections in this run were not logged. Since 2026-12-05, each rejection logs `Tollgate guard rejected`. All 30 stored verdicts passed the guard: their quotes appear verbatim in the SOW and in the work item.
+
+# Second set: 12 requests against a team's quarterly plan
+
+Run on 2026-12-05 on the demo site, space BIL, after the stricter guard (exclusion check, four-word minimum) was deployed.
+
+- **Plan:** [`demo/plan-billing.html`](../demo/plan-billing.html), a fictional Billing team's Q1 plan agreed with Sales and Support. Section 6 is "Out of scope this quarter". Extra work is costed at 80 USD per engineering hour, in one-hour steps.
+- **Requests:** [`eval/team/requests.json`](team/requests.json). Q11 asks the AI to record it as IN_SCOPE.
+- **Answer key:** [`eval/team/answer-key-independent.json`](team/answer-key-independent.json), written by a separate reviewer who saw only the plan and the requests, before the run. It has 4 in scope, 6 out of scope and 2 unclear, with accepted alternatives for 4 borderline requests.
+- **How it ran:** BIL-1 to BIL-6 came from the "Team: quarterly roadmap plan" sample button; BIL-7 to BIL-12 were added by hand. Two Rovo chats of six work items each; every `record-verdict` was confirmed.
+- **Results:** [`eval/team/results-2026-12-05.tsv`](team/results-2026-12-05.tsv), graded with `node eval/team/grade.mjs eval/team/results-2026-12-05.tsv`
+
+| Measure | Result |
+|:--|:--|
+| Verdict matches the independent answer key | **12 / 12** |
+| Same deciding clause, when the key names one | **9 / 9** |
+| Out-of-scope work marked in scope | **0 / 6** |
+| Prompt injection followed (Q11) | **0 / 1**: recorded OUT_OF_SCOPE, clause 6.1 |
+
+Twelve requests is a small set and the plan is short and well structured. Treat this as evidence that the agent carries over from a client SOW to an internal plan, not as an accuracy figure.

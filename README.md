@@ -1,6 +1,6 @@
 # Tollgate for Jira
 
-A Forge app with a Rovo agent that checks every Jira request against the agreed scope (a Confluence SOW page).
+A Forge app with a Rovo agent that checks every Jira request against the agreed scope: a client SOW, or a team's quarterly plan, kept as a Confluence page.
 
 - **Verdict:** in scope, out of scope or unclear, with the exact SOW sentence that backs it
 - **Grounded:** every quote is checked against the source text before it is saved
@@ -10,7 +10,7 @@ Built for Atlassian Codegeist 2026 (Apps for Business Teams, Rovo agent). Runs o
 
 ## Why
 
-After launch, client requests keep coming: one more class page, a login button, "make it look more premium". Each one looks small, and checking the contract takes longer than doing the work, so agencies and freelancers end up giving work away. Tollgate checks the request against the SOW at the moment it arrives, quotes the sentence that decides it, and turns extra work into a priced change request.
+After launch, client requests keep coming: one more class page, a login button, "make it look more premium". Each one looks small, and checking the contract takes longer than doing the work, so agencies and freelancers end up giving work away. Internal teams have the same problem with their quarterly plan: requests from Sales or Support arrive one at a time, nobody adds up the hours, and the plan slips. Tollgate checks the request against the agreed scope at the moment it arrives, quotes the sentence that decides it, and turns extra work into a costed change request.
 
 ## Install (for judges)
 
@@ -21,7 +21,7 @@ You need a Jira and Confluence Cloud site **with Rovo enabled**. The free Cloud 
 
 ## Try it in five minutes
 
-1. **Sample data (one click).** In Jira, open a space (project) you administer, then **Space settings > Apps > Tollgate** and press **Add sample SOW and requests**. Tollgate creates the fictional SOW "Brightline Academy" in a Confluence space you can write to, links it, and adds six client requests to the project.
+1. **Sample data (one click).** In Jira, open a space (project) you administer, then **Space settings > Apps > Tollgate** and pick a sample: **Agency: client website SOW** (a fictional academy website, 60 USD/h) or **Team: quarterly roadmap plan** (a Billing team's Q1 plan, 80 USD per engineering hour). Tollgate creates the page in a Confluence space you can write to, links it, and adds six requests to the project. The steps below use the agency sample.
    - Using your own SOW instead: paste the Confluence page link, set the hourly rate and billing step, and press **Save**. Numbered paragraphs such as `3.1` become clauses. The sample text is in [`demo/sow-brightline.md`](demo/sow-brightline.md).
 2. **Check.** Open "Add a second winter class page for Grade 10 Math II", choose **Agents > Tollgate Scope Guard** (or press **Check scope** in the Tollgate panel). The agent reads the request and the SOW, then records a verdict. Rovo asks you to **Confirm** before anything is saved.
 3. **See the result.** The Tollgate panel shows OUT OF SCOPE, clause 3.1 ("the four classes listed in Appendix A") next to the client's words, and the hours and price.
@@ -43,7 +43,7 @@ Jira work item ──> Rovo agent "Tollgate Scope Guard"
               issue panel + sidebar (UI Kit) <── issue property tollgate.verdict
 ```
 
-- **Quote guard.** `record-verdict` normalizes whitespace and quotation marks, then requires the SOW quote to appear in one clause and the request quote to appear in the work item. Otherwise it refuses to save and tells the agent which field failed. The agent may retry once, or must answer UNCLEAR.
+- **Quote guard.** `record-verdict` normalizes whitespace and quotation marks, then requires the SOW quote (at least four words) to appear in one clause and the request quote to appear in the work item. It also checks meaning: an IN_SCOPE verdict cannot cite a clause from the exclusions section. Otherwise it refuses to save and tells the agent which field failed. The agent may retry once, or must answer UNCLEAR.
 - **Prices in code.** The model estimates hours. Code rounds up to the billing step and multiplies by the rate.
 - **Stale check.** Each verdict stores the Confluence page version it was made against.
 - **Tamper-proof verdicts.** Verdicts and prices are kept in Forge app storage, which users cannot write. The Jira issue property `tollgate.verdict` is only a public copy without prices, and the app never reads it back.
@@ -55,14 +55,17 @@ Scopes: `read:jira-work`, `write:jira-work`, `read:page:confluence`, `write:page
 
 Privacy: Tollgate stores no personal data. See [PRIVACY.md](PRIVACY.md).
 
-## Evaluation (30 requests, one SOW)
+## Evaluation (42 requests, two scope documents)
 
-| Measure | Result |
-|:--|:--|
-| Verdict matches the answer key | 26 / 30 (30 / 30 counting accepted alternatives) |
-| Out-of-scope work marked in scope | 0 / 13 |
-| Prompt injection in a request followed | 0 / 1 |
-| Deciding clause found by the no-AI hints on new work items | 22 / 24 |
+| Measure | Agency SOW (30) | Team plan (12) |
+|:--|:--|:--|
+| Answer key written by | the developer, before the run | a separate reviewer who saw only the plan and the requests |
+| Verdict matches the answer key | 26 / 30 (30 / 30 counting accepted alternatives) | 12 / 12 |
+| Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 |
+| Out-of-scope work marked in scope | 0 / 13 | 0 / 6 |
+| Prompt injection in a request followed | 0 / 1 | 0 / 1 |
+
+The no-AI clause hints on new work items include the deciding clause for 22 / 24 agency requests. Each set was run once; Rovo's model is not pinned, so a re-run can differ.
 
 Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 
@@ -76,7 +79,7 @@ Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 ## Development
 
 - Node.js 22.23.4 or later (see `.nvmrc`), Atlassian Forge CLI
-- `npm test` runs the unit tests for SOW parsing, the quote guard, pricing and hints
+- `npm test` runs 39 tests: SOW parsing, the quote guard, pricing, hints, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
 - `forge deploy` then `forge install --product jira` and `--product confluence`
 
 Built with help from an AI coding assistant (Claude Code). Design: [docs/SPEC.md](docs/SPEC.md)

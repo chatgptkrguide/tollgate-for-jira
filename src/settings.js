@@ -57,11 +57,11 @@ resolver.define('save', async ({ payload, context }) => {
   return { ok: true, config, preview: { title: page.title, version: page.version, clauseCount: clauses.length, first: clauses.slice(0, 3) } };
 });
 
-resolver.define('addSample', async ({ context }) => {
+resolver.define('addSample', async ({ payload, context }) => {
   const projectKey = context.extension?.project?.key;
   if (!(await canAdminister(projectKey))) return { ok: false, error: 'Only project admins can add sample data.' };
   try {
-    return { ok: true, ...(await addSampleData(projectKey)) };
+    return { ok: true, ...(await addSampleData(projectKey, payload?.kind === 'team' ? 'team' : 'agency')) };
   } catch (err) {
     console.error('Tollgate sample data failed', err.status ?? '', err.message);
     return { ok: false, error: err.message };

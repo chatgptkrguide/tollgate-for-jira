@@ -1,17 +1,23 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { SAMPLE_SOW_STORAGE, SAMPLE_REQUESTS } from '../src/domain/sample.js';
-import { splitClauses } from '../src/domain/sow.js';
+import { SAMPLES } from '../src/domain/sample.js';
+import { splitClauses, isExclusion } from '../src/domain/sow.js';
+
+const demo = (p) => readFileSync(new URL(`../demo/${p}`, import.meta.url), 'utf8');
 
 describe('sample data', () => {
-  it('matches the demo files', () => {
-    expect(SAMPLE_SOW_STORAGE).toBe(readFileSync(new URL('../demo/sow-brightline.html', import.meta.url), 'utf8'));
-    const demo = JSON.parse(readFileSync(new URL('../demo/requests.json', import.meta.url), 'utf8'));
-    expect(SAMPLE_REQUESTS.map((r) => r.summary)).toEqual(demo.map((r) => r.summary));
+  it.each([
+    ['agency', 'sow-brightline.html', 'requests.json'],
+    ['team', 'plan-billing.html', 'requests-team.json'],
+  ])('%s sample matches the demo files (run scripts/build-sample.mjs after editing them)', (kind, page, reqs) => {
+    expect(SAMPLES[kind].storage).toBe(demo(page));
+    expect(SAMPLES[kind].requests.map((r) => r.summary)).toEqual(JSON.parse(demo(reqs)).map((r) => r.summary));
   });
-  it('splits into numbered clauses', () => {
-    const ids = splitClauses(SAMPLE_SOW_STORAGE).map((c) => c.id);
-    expect(ids).toContain('3.1');
-    expect(ids).toContain('6.1');
+
+  it.each(['agency', 'team'])('%s sample splits into numbered clauses with an exclusions section', (kind) => {
+    const clauses = splitClauses(SAMPLES[kind].storage);
+    expect(clauses.map((c) => c.id)).toContain('6.1');
+    expect(isExclusion(clauses.find((c) => c.id === '6.1'))).toBe(true);
+    expect(isExclusion(clauses.find((c) => c.id === '1.1'))).toBe(false);
   });
 });

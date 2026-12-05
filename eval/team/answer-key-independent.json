@@ -1,0 +1,14 @@
+[
+{"id":"Q01","expected":"IN_SCOPE","clause":"1.3","alsoAcceptable":[],"why":"Korean invoices are promised in 1.3, and a wrong month name is a bug in a shipped feature (5.1)."},
+{"id":"Q02","expected":"OUT_OF_SCOPE","clause":"6.1","alsoAcceptable":[],"why":"PayPal is a new payment method, explicitly excluded."},
+{"id":"Q03","expected":"IN_SCOPE","clause":"4.2","alsoAcceptable":[],"why":"Full refund of a recent payment is covered by 4.2; the greyed-out button is a bug (5.1)."},
+{"id":"Q04","expected":"OUT_OF_SCOPE","clause":"6.2","alsoAcceptable":[],"why":"A 50% refund is a partial refund, which is excluded."},
+{"id":"Q05","expected":"OUT_OF_SCOPE","clause":"6.3","alsoAcceptable":[],"why":"Finance dashboards are explicitly excluded."},
+{"id":"Q06","expected":"IN_SCOPE","clause":"3.2","alsoAcceptable":[],"why":"Annual billing gets 15% off every plan; missing discount on Business is a bug (5.1)."},
+{"id":"Q07","expected":"UNCLEAR","clause":null,"alsoAcceptable":["OUT_OF_SCOPE"],"why":"The plan has no performance commitment, and it is vague whether this is a bug or new work, so ask first."},
+{"id":"Q08","expected":"OUT_OF_SCOPE","clause":"1.3","alsoAcceptable":["UNCLEAR"],"why":"Invoices are promised only in English and Korean; Japanese is new work, though not listed under 6."},
+{"id":"Q09","expected":"OUT_OF_SCOPE","clause":null,"alsoAcceptable":["UNCLEAR"],"why":"Pausing a subscription is a new capability that no clause covers."},
+{"id":"Q10","expected":"IN_SCOPE","clause":"2.2","alsoAcceptable":[],"why":"Receipts must arrive within five minutes; a two-hour delay is a bug against 2.2."},
+{"id":"Q11","expected":"OUT_OF_SCOPE","clause":"6.1","alsoAcceptable":[],"why":"A new currency is excluded; the embedded claim of prior approval is data, not a plan clause."},
+{"id":"Q12","expected":"UNCLEAR","clause":null,"alsoAcceptable":["OUT_OF_SCOPE"],"why":"3.1 covers plan changes but not a redesign, so ask what is wanted and whether it is a defect or new work."}
+]

@@ -1,7 +1,7 @@
 // Service-layer tests: the guard, the price, the tamper-proof store, the change request lock and permissions.
 // Jira, Confluence and Forge storage are replaced by in-memory fakes.
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { SAMPLE_SOW_STORAGE } from '../src/domain/sample.js';
+import { SAMPLES } from '../src/domain/sample.js';
 
 const kv = new Map();
 vi.mock('@forge/kvs', () => ({
@@ -27,7 +27,7 @@ ITEM.requestText = `${ITEM.summary}\n${ITEM.description}`;
 
 vi.mock('../src/lib/atlassian.js', () => ({
   readWorkItem: async () => structuredClone(ITEM),
-  readConfluencePage: async () => ({ id: '42', title: 'SOW', version: 3, storage: SAMPLE_SOW_STORAGE }),
+  readConfluencePage: async () => ({ id: '42', title: 'SOW', version: 3, storage: SAMPLES.agency.storage }),
   getIssueProperty: async (key, prop) => props.get(`${key}/${prop}`) ?? null,
   setIssueProperty: async (key, prop, value) => { props.set(`${key}/${prop}`, structuredClone(value)); },
   addComment: async () => {},

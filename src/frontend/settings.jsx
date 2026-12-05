@@ -56,22 +56,24 @@ const SettingsForm = ({ initial }) => {
 };
 
 const SampleData = ({ onDone }) => {
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(null);
   const [result, setResult] = useState(null);
-  const run = async () => {
-    setBusy(true);
-    const r = await invoke('addSample');
-    setBusy(false);
+  const run = async (kind) => {
+    setBusy(kind);
+    const r = await invoke('addSample', { kind });
+    setBusy(null);
     setResult(r);
     if (r.ok) onDone();
   };
   return (
     <Stack space="space.100">
       <Heading as="h3">Try it with sample data</Heading>
-      <Text>No SOW yet? Add a fictional one (Brightline Academy: a website and paid video lessons) to Confluence, link it here and add six client requests to this project.</Text>
-      <Box>
-        <Button onClick={run} isDisabled={busy}>{busy ? 'Adding sample data…' : 'Add sample SOW and requests'}</Button>
-      </Box>
+      <Text>No scope document yet? Add a fictional one to Confluence, link it here and add six requests to this space.</Text>
+      <Inline space="space.100" shouldWrap>
+        <Button onClick={() => run('agency')} isDisabled={Boolean(busy)}>{busy === 'agency' ? 'Adding…' : 'Agency: client website SOW'}</Button>
+        <Button onClick={() => run('team')} isDisabled={Boolean(busy)}>{busy === 'team' ? 'Adding…' : 'Team: quarterly roadmap plan'}</Button>
+      </Inline>
+      <Text size="small" color="color.text.subtle">The agency sample prices extra work for a client. The team sample costs requests that fall outside an agreed quarterly plan.</Text>
       {result && !result.ok ? <SectionMessage appearance="error"><Text>{result.error}</Text></SectionMessage> : null}
       {result?.ok ? (
         <SectionMessage appearance="success" title={result.page.reused ? 'Sample SOW linked' : `Sample SOW created in "${result.page.space}"`}>
