@@ -10,6 +10,8 @@ What it stores:
 
 What it creates when you ask: comments on work items, change-request work items and links, and, from the sample-data button, one Confluence page and six work items.
 
+App logs: when a check or a Jira/Confluence call fails, the app writes a short error line to Forge logs (for example which quote failed the check). The developer uses these logs only to fix problems. Site admins can turn off the developer's log access in admin.atlassian.com.
+
 Jira and Confluence are read as the person using the app, so Tollgate sees only what that person can see. The Rovo agent's language model is provided by Atlassian Rovo under Atlassian's terms.
 
 Issue properties, comments and created work items stay in Jira like any other content after the app is uninstalled. App storage follows Atlassian's Forge data retention rules.
