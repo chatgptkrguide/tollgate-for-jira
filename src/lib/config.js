@@ -3,7 +3,7 @@ import { kvs } from '@forge/kvs';
 
 const key = (projectKey) => `config:${String(projectKey).toUpperCase()}`;
 
-export const DEFAULTS = { hourlyRate: 60, currency: 'USD', incrementHours: 0.5, postComment: true, autoDraft: true };
+export const DEFAULTS = { hourlyRate: 60, currency: 'USD', incrementHours: 0.5, postComment: false, autoDraft: true };
 
 /** @returns {Promise<null | {sowPageId: string, sowPageUrl: string, hourlyRate: number, currency: string, incrementHours: number, postComment: boolean, autoDraft: boolean}>} */
 export async function getConfig(projectKey) {

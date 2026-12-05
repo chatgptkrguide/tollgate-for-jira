@@ -18,12 +18,13 @@ export async function onWorkItemCreated(event) {
     if (item.labels.some((l) => OWN_LABELS.has(l))) return; // our own change requests
     const candidates = rankClauses(`${item.summary}\n${item.description}`, sow.clauses, 3);
     await setIssueProperty(issueKey, DRAFT_PROPERTY, {
-      candidates: candidates.map(({ id, heading, text, exclusion }) => ({ id, heading, text, exclusion: Boolean(exclusion) })),
+      // Ids only: the clause text is looked up as the viewer, so people who cannot read the SOW never see it.
+      candidates: candidates.map(({ id, exclusion }) => ({ id, exclusion: Boolean(exclusion) })),
       sowPageId: sow.page.id,
       sowVersion: sow.page.version,
       createdAt: new Date().toISOString(),
     }, { asApp: true });
   } catch (err) {
-    console.error('Tollgate draft failed', issueKey, err.message, err.detail ?? '');
+    console.error('Tollgate draft failed', err.status ?? '', err.message);
   }
 }

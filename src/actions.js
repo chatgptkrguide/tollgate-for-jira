@@ -15,7 +15,7 @@ async function safely(fn) {
   try {
     return await fn();
   } catch (err) {
-    console.error('Tollgate action failed', err.message, err.detail ?? '');
+    console.error('Tollgate action failed', err.status ?? '', err.message);
     if (err.status === 404) return { error: 'Not found, or you do not have permission to see it.' };
     if (err.status === 403 || err.status === 401) return { error: 'Permission denied for this work item or SOW page.' };
     return { error: err.message };

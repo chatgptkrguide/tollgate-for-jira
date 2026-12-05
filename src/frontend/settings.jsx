@@ -1,6 +1,7 @@
 // Project settings > Tollgate (UI Kit). One form: SOW link, rate, currency, billing step.
 // Uses UI Kit's useForm so typing does not round-trip through React state on every key.
-import React, { useEffect, useState } from 'react';
+// React must stay in scope: the Forge bundler uses the classic JSX transform.
+import React, { useEffect, useState } from 'react'; // eslint-disable-line no-unused-vars
 import ForgeReconciler, {
   Box, Button, Form, FormFooter, FormSection, Heading, Inline, Label, SectionMessage, Stack, Text, Textfield,
   Checkbox, Spinner, List, ListItem, Link, useForm,
@@ -34,7 +35,7 @@ const SettingsForm = ({ initial }) => {
               <Textfield {...register('incrementHours')} id="incrementHours" type="number" defaultValue={initial.incrementHours} />
             </Box>
           </Inline>
-          <Checkbox {...register('postComment')} defaultChecked={initial.postComment} label="Post each verdict as a comment on the work item" />
+          <Checkbox {...register('postComment')} defaultChecked={initial.postComment} label="Also post each verdict as a comment (everyone who can see the work item, including clients, will see the price)" />
           <Checkbox {...register('autoDraft')} defaultChecked={initial.autoDraft} label="On new work items, point out the SOW clauses that look related" />
         </Stack>
       </FormSection>
@@ -94,15 +95,25 @@ const toInitial = (config) => ({
 const App = () => {
   const [initial, setInitial] = useState(null);
   const [formKey, setFormKey] = useState(0);
-  const load = () => invoke('load').then(({ config }) => { setInitial(toInitial(config)); setFormKey((k) => k + 1); });
+  const [sampleFirst, setSampleFirst] = useState(null);
+  const load = () => invoke('load').then(({ config }) => {
+    setSampleFirst((first) => (first === null ? !config.sowPageUrl : first));
+    setInitial(toInitial(config));
+    setFormKey((k) => k + 1);
+  });
   useEffect(() => { load(); }, []);
   if (!initial) return <Spinner label="Loading settings" />;
   return (
     <Stack space="space.200">
-      <Heading as="h2">Tollgate</Heading>
-      <Text>Link the page that holds the agreed scope (SOW) for this project. Tollgate checks every request against it.</Text>
-      <SettingsForm key={formKey} initial={initial} />
-      <SampleData onDone={load} />
+      {/* Jira already shows the app name as the page title, so no heading of our own here. */}
+      <Text>Tollgate checks every request in this space against the agreed scope (SOW) page in Confluence.</Text>
+      {/* New users see the one-click sample first. The position is fixed at first load so the success message stays put. */}
+      {sampleFirst ? <SampleData onDone={load} /> : null}
+      <Stack space="space.100">
+        <Heading as="h3">{sampleFirst ? 'Or link your own SOW' : 'SOW and rate'}</Heading>
+        <SettingsForm key={formKey} initial={initial} />
+      </Stack>
+      {sampleFirst ? null : <SampleData onDone={load} />}
     </Stack>
   );
 };

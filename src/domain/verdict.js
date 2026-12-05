@@ -4,7 +4,8 @@ import { normalize, normalizeQuote } from './text.js';
 
 export const VERDICTS = ['IN_SCOPE', 'OUT_OF_SCOPE', 'UNCLEAR'];
 const MIN_QUOTE_CHARS = 8;
-const MAX_HOURS = 400;
+// One change request above this is too big to price from a single sentence; the agent answers UNCLEAR instead.
+const MAX_HOURS = 80;
 
 /** Find the clause that contains the quote verbatim (after normalization). */
 export function findClause(quote, clauses) {

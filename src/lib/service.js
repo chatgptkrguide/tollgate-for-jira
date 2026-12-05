@@ -2,9 +2,10 @@
 // Each returns plain JSON the agent can read; errors are returned, not thrown,
 // so the agent can explain them instead of failing silently.
 import { getConfig } from './config.js';
+import { getVerdict, saveVerdict, publicCopy } from './store.js';
 import {
   readWorkItem, readConfluencePage, getIssueProperty, setIssueProperty, addComment,
-  createIssue, linkIssues, pickChangeRequestType,
+  createIssue, linkIssues, pickChangeRequestType, canBrowseProject,
 } from './atlassian.js';
 import { splitClauses } from '../domain/sow.js';
 import { validateVerdict, priceChange, formatMoney } from '../domain/verdict.js';
@@ -14,7 +15,7 @@ export const DRAFT_PROPERTY = 'tollgate.draft';
 const MAX_CLAUSES = 250;
 
 const notConfigured = (projectKey) => ({
-  error: `Tollgate is not set up for project ${projectKey}. A project admin opens Project settings > Tollgate and links the SOW page.`,
+  error: `Tollgate is not set up for ${projectKey}, or you cannot see it. A space admin links the SOW page in Space settings > Apps > Tollgate.`,
 });
 
 /** Load the SOW for a project: config plus the page split into clauses. */
@@ -22,13 +23,13 @@ export async function loadSow(projectKey, opts = {}) {
   const config = await getConfig(projectKey);
   if (!config?.sowPageId) return { config: null, error: notConfigured(projectKey).error };
   const page = await readConfluencePage(config.sowPageId, opts);
-  const clauses = splitClauses(page.storage).slice(0, MAX_CLAUSES);
-  return { config, page, clauses };
+  const all = splitClauses(page.storage);
+  return { config, page, clauses: all.slice(0, MAX_CLAUSES), totalClauses: all.length };
 }
 
 export async function getWorkItem(issueKey) {
   const item = await readWorkItem(issueKey);
-  const [existing, draft] = await Promise.all([getIssueProperty(issueKey, VERDICT_PROPERTY), getIssueProperty(issueKey, DRAFT_PROPERTY)]);
+  const [existing, draft] = await Promise.all([getVerdict(issueKey), getIssueProperty(issueKey, DRAFT_PROPERTY)]);
   return {
     key: item.key,
     projectKey: item.projectKey,
@@ -44,6 +45,8 @@ export async function getWorkItem(issueKey) {
 }
 
 export async function getSow(projectKey) {
+  // The rate and the SOW are only for people who can browse the project, whatever key the model passes.
+  if (!(await canBrowseProject(projectKey))) return notConfigured(projectKey);
   const sow = await loadSow(projectKey);
   if (sow.error) return { error: sow.error };
   return {
@@ -54,6 +57,7 @@ export async function getSow(projectKey) {
     currency: sow.config.currency,
     billingIncrementHours: sow.config.incrementHours,
     clauseCount: sow.clauses.length,
+    truncated: sow.totalClauses > sow.clauses.length,
     clauses: sow.clauses,
   };
 }
@@ -82,7 +86,7 @@ export async function recordVerdict(input, { source = 'agent' } = {}) {
   const price = v.verdict === 'OUT_OF_SCOPE'
     ? priceChange(v.estimatedHours, { hourlyRate: sow.config.hourlyRate, incrementHours: sow.config.incrementHours })
     : null;
-  const previous = await getIssueProperty(item.key, VERDICT_PROPERTY);
+  const previous = await getVerdict(item.key);
   const record = {
     ...v,
     issueKey: item.key,
@@ -99,7 +103,8 @@ export async function recordVerdict(input, { source = 'agent' } = {}) {
     // a CR already created for this item survives a re-check
     changeRequestKey: previous?.changeRequestKey ?? null,
   };
-  await setIssueProperty(item.key, VERDICT_PROPERTY, record);
+  await saveVerdict(item.key, record);
+  await setIssueProperty(item.key, VERDICT_PROPERTY, publicCopy(record));
   if (sow.config.postComment) await addComment(item.key, verdictComment(record));
 
   return {
@@ -115,25 +120,39 @@ export async function recordVerdict(input, { source = 'agent' } = {}) {
   };
 }
 
+const LOCK_MS = 2 * 60 * 1000;
+
 export async function createChangeRequest(issueKey) {
-  const verdict = await getIssueProperty(issueKey, VERDICT_PROPERTY);
+  const verdict = await getVerdict(issueKey);
   if (!verdict) return { created: false, error: `${issueKey} has no Tollgate verdict yet. Check its scope first.` };
   if (verdict.verdict !== 'OUT_OF_SCOPE') return { created: false, error: `${issueKey} is ${verdict.verdict}, so no change request is needed.` };
   if (verdict.changeRequestKey) return { created: false, alreadyExists: true, changeRequestKey: verdict.changeRequestKey };
+  // A second click or a parallel agent call while the first is still creating must not make a duplicate.
+  if (verdict.crPendingSince && Date.now() - Date.parse(verdict.crPendingSince) < LOCK_MS) {
+    return { created: false, error: 'A change request for this work item is being created. Refresh in a moment.' };
+  }
+  await saveVerdict(issueKey, { ...verdict, crPendingSince: new Date().toISOString() });
 
-  const item = await readWorkItem(issueKey);
-  const typeId = await pickChangeRequestType(item.projectKey, item.issueTypeId);
-  const money = formatMoney(verdict.amount, verdict.currency);
-  const created = await createIssue({
-    project: { key: item.projectKey },
-    issuetype: { id: typeId },
-    summary: `Change request: ${item.summary}`.slice(0, 254),
-    labels: ['change-request', 'tollgate'],
-    description: changeRequestDescription(item, verdict, money),
-  });
-  await linkIssues(issueKey, created.key);
-  await setIssueProperty(issueKey, VERDICT_PROPERTY, { ...verdict, changeRequestKey: created.key });
-  return { created: true, changeRequestKey: created.key, billedHours: verdict.billedHours, amount: money };
+  try {
+    const item = await readWorkItem(issueKey);
+    const typeId = await pickChangeRequestType(item.projectKey, item.issueTypeId);
+    const money = formatMoney(verdict.amount, verdict.currency);
+    const created = await createIssue({
+      project: { key: item.projectKey },
+      issuetype: { id: typeId },
+      summary: `Change request: ${item.summary}`.slice(0, 254),
+      labels: ['change-request', 'tollgate'],
+      description: changeRequestDescription(item, verdict, money),
+    });
+    await linkIssues(issueKey, created.key);
+    const done = { ...verdict, changeRequestKey: created.key, crPendingSince: null };
+    await saveVerdict(issueKey, done);
+    await setIssueProperty(issueKey, VERDICT_PROPERTY, publicCopy(done));
+    return { created: true, changeRequestKey: created.key, billedHours: verdict.billedHours, amount: money };
+  } catch (err) {
+    await saveVerdict(issueKey, { ...verdict, crPendingSince: null });
+    throw err;
+  }
 }
 
 // ---------- ADF builders (Jira rich text) ----------

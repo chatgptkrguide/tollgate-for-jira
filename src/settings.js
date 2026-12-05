@@ -63,7 +63,7 @@ resolver.define('addSample', async ({ context }) => {
   try {
     return { ok: true, ...(await addSampleData(projectKey)) };
   } catch (err) {
-    console.error('Tollgate sample data failed', err.status ?? '', err.message, err.detail ?? '');
+    console.error('Tollgate sample data failed', err.status ?? '', err.message);
     return { ok: false, error: err.message };
   }
 });

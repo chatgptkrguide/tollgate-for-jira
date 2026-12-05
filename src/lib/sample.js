@@ -34,7 +34,7 @@ export async function addSampleData(projectKey) {
   // Link first, so the work-item-created trigger already finds the SOW for its clause hints.
   const previous = await getConfig(projectKey);
   const config = {
-    postComment: true,
+    postComment: false,
     autoDraft: true,
     ...(previous ?? {}),
     ...SAMPLE_RATE,

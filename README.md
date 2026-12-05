@@ -46,7 +46,9 @@ Jira work item ──> Rovo agent "Tollgate Scope Guard"
 - **Quote guard.** `record-verdict` normalizes whitespace and quotation marks, then requires the SOW quote to appear in one clause and the request quote to appear in the work item. Otherwise it refuses to save and tells the agent which field failed. The agent may retry once, or must answer UNCLEAR.
 - **Prices in code.** The model estimates hours. Code rounds up to the billing step and multiplies by the rate.
 - **Stale check.** Each verdict stores the Confluence page version it was made against.
-- **Reusable pieces.** The same four actions are packaged as a `rovo:skill` ([`skills/tollgate-scope-check`](skills/tollgate-scope-check/SKILL.md)) that other Rovo agents can use, and as a `rovo:mcp` server for third-party agents ([`docs/mcp/SKILL.md`](docs/mcp/SKILL.md)).
+- **Tamper-proof verdicts.** Verdicts and prices are kept in Forge app storage, which users cannot write. The Jira issue property `tollgate.verdict` is only a public copy without prices, and the app never reads it back.
+- **Hints respect permissions.** Clause hints on new work items store clause ids only; the text is looked up as the viewer, so people who cannot open the SOW do not see it.
+- **Reusable pieces.** The same four actions are packaged as a `rovo:skill` ([`skills/tollgate-scope-check`](skills/tollgate-scope-check/SKILL.md)) that other Rovo agents can use, and as a `rovo:mcp` server for third-party agents ([`docs/mcp/SKILL.md`](docs/mcp/SKILL.md)). The MCP server can check and record verdicts but cannot create change requests, because MCP clients may run tools without asking a person.
 - **Permissions.** Jira and Confluence are called `asUser`, so the agent only sees what the person running it can see. Text in work items and the SOW is treated as data, not instructions.
 
 Scopes: `read:jira-work`, `write:jira-work`, `read:page:confluence`, `write:page:confluence` and `read:space:confluence` (only for the sample-data button), `storage:app`.
@@ -68,7 +70,8 @@ Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 
 - One SOW page per project. Change orders that amend the SOW should be edited into that page.
 - Rovo must be enabled on the site. Without it the panel and the clause hints still work, but no verdicts are made.
-- Hours are an estimate from the model. Review them before sending a change request to a client.
+- Hours are an estimate from the model, capped at 80 per request. Review them before sending a change request to a client.
+- Everyone who can see a work item sees its Tollgate panel, including the price. Keep clients out of the internal project, or use a separate project for client-visible requests. Verdict comments are off by default for the same reason.
 
 ## Development
 

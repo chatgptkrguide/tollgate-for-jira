@@ -18,15 +18,22 @@ async function json(res, what) {
     const body = await res.text();
     return body ? JSON.parse(body) : null;
   }
-  const body = await res.text().catch(() => '');
+  // The response body is not kept: Jira error bodies can echo field values back.
   const err = new Error(`${what} failed (HTTP ${res.status})`);
   err.status = res.status;
-  err.detail = body.slice(0, 300);
   throw err;
 }
 
 const who = (asApp) => (asApp ? api.asApp() : api.asUser());
 const jira = (path, init, asApp = false) => who(asApp).requestJira(path, init);
+
+/** True when the current user can browse the project (the agent may pass any project key). */
+export async function canBrowseProject(projectKey) {
+  const res = await jira(route`/rest/api/3/mypermissions?projectKey=${projectKey}&permissions=BROWSE_PROJECTS`);
+  if (!res.ok) return false;
+  const { permissions } = await res.json();
+  return Boolean(permissions?.BROWSE_PROJECTS?.havePermission);
+}
 
 /** Read a work item and return its text in the exact form the quote guard checks against. */
 export async function readWorkItem(issueKey, { asApp = false } = {}) {

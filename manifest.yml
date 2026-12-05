@@ -32,7 +32,6 @@ modules:
         - get-work-item
         - get-sow
         - record-verdict
-        - create-change-request
   action:
     - key: get-work-item
       name: Get work item
