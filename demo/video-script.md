@@ -23,3 +23,19 @@ Recorded on the demo site with Rovo. Prepare before recording:
 | 3:35–3:45 | Logo and one line | "Tollgate: every request gets a verdict with the sentence that backs it." |
 
 Captions: export an English .srt from this table after recording, adjusted to the real timings.
+
+## Shot list (record each as its own clip, then cut)
+
+| # | Clip | Where | Notes |
+|:-:|:--|:--|:--|
+| 1 | Panel on the Math II item after the verdict: OUT OF SCOPE, 3.1 quote, request quote, "$120.00 extra" | BRL, Math II work item | Used twice: opening hook (0:00) and the result (1:10). Record after clip 4. |
+| 2 | Board with the client requests | BRL board | 5 s slow pan |
+| 3 | Settings: two sample buttons, SOW link, rate | BRL > Space settings > Apps > Tollgate | Do not press a sample button on camera; it creates data |
+| 4 | Agents > Tollgate Scope Guard on the fresh Math II item, Confirm card, Confirm | BRL, Math II work item | Cut the thinking time to 1 s |
+| 5 | Create change request, then open the linked CR | Same item | |
+| 6 | About table item: IN SCOPE 2.1; premium homepage: UNCLEAR with the question | BRL | Check both before recording |
+| 7 | Tollgate tab: "$4,640.00 of extra work is not billed yet" and the table | BIL > Tollgate tab, 30 days | Already checked: BIL-1 to BIL-12 |
+| 8 | Rovo chat: "How much out-of-scope work came in for BIL this month, and what is not billed yet?" | BIL, Ask Rovo > Tollgate Scope Guard | Wait for the full answer, then cut |
+| 9 | Edit one word in the SOW, back to the panel: "The SOW changed since this check" | Confluence SOW page, then Math II item | Undo the edit after recording |
+| 10 | README "How it works" and the evaluation table | GitHub README | Scroll slowly |
+| 11 | End card: logo and the one line | Any editor | 5 s |
