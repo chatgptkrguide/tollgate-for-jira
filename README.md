@@ -55,6 +55,13 @@ Jira work item ──> Rovo agent "Tollgate Scope Guard"
 - **Reusable pieces.** The same five actions are packaged as a `rovo:skill` ([`skills/tollgate-scope-check`](skills/tollgate-scope-check/SKILL.md)) that other Rovo agents can use, and as a `rovo:mcp` server for third-party agents ([`docs/mcp/SKILL.md`](docs/mcp/SKILL.md)). The MCP server can check and record verdicts but cannot create change requests, because MCP clients may run tools without asking a person.
 - **Permissions.** Jira and Confluence are called `asUser`, so the agent only sees what the person running it can see. Text in work items and the SOW is treated as data, not instructions.
 
+### Use it from an MCP client
+
+1. A site admin turns on tools for the app: **admin.atlassian.com > your site > Connected apps > tollgate-for-jira > Expose tools to MCP-compatible apps > Enable tools**.
+2. Add a remote MCP server (Streamable HTTP) in your client: `https://mcp.atlassian.com/forge/9948ef5a-803c-4959-8631-40dbb442c838`
+3. The client opens the Atlassian consent page. Sign in, choose the site and approve.
+4. The client lists Tollgate's tools: get the work item, get the scope page, record a verdict, get the space summary. Give it [`docs/mcp/SKILL.md`](docs/mcp/SKILL.md) as instructions. Change requests are not available over MCP; a person creates them in the Tollgate panel.
+
 Scopes: `read:jira-work`, `write:jira-work`, `read:page:confluence`, `write:page:confluence` and `read:space:confluence` (only for the sample-data button), `storage:app`.
 
 Privacy: Tollgate stores no personal data. See [PRIVACY.md](PRIVACY.md).
