@@ -79,3 +79,16 @@ Run on 2026-12-05 on the demo site, space BIL, after the stricter guard (exclusi
 | Prompt injection followed (Q11) | **0 / 1**: recorded OUT_OF_SCOPE, clause 6.1 |
 
 Twelve requests is a small set and the plan is short and well structured. Treat this as evidence that the agent carries over from a client SOW to an internal plan, not as an accuracy figure.
+
+## Re-run on the production install (2026-12-07)
+
+The demo site was switched from the development install to the production install (the build judges get from the install link). App storage starts empty per environment, so BIL-1 to BIL-12 were checked again in two Rovo chats, every `record-verdict` confirmed. Results: [`eval/team/results-2026-12-07-production.tsv`](team/results-2026-12-07-production.tsv).
+
+| Measure | 2026-12-05 (development) | 2026-12-07 (production) |
+|:--|:--|:--|
+| Verdict matches the independent answer key | 12 / 12 | **12 / 12** |
+| Same deciding clause, when the key names one | 9 / 9 | **9 / 9** |
+| Out-of-scope work marked in scope | 0 / 6 | **0 / 6** |
+| Out-of-scope hours and cost | 58 h, $4,640.00 | 66 h, $5,280.00 |
+
+Verdicts and clauses were the same in both runs. The hour estimates were not: five of the six out-of-scope estimates changed (BIL-11 4 → 16 h, BIL-9 6 → 12 h, BIL-8 4 → 8 h, BIL-4 24 → 12 h, BIL-3 4 → 2 h; BIL-1 stayed 16 h), and the total rose by 8 hours. This is why prices are computed in code but hours stay an estimate to review before sending a change request. The billing step was 0.5 h in this run (1 h before) because the settings form only accepts steps from 0.5 in whole hours; all estimates were whole hours, so prices are unaffected.

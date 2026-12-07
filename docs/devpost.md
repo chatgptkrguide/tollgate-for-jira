@@ -64,7 +64,7 @@ Tollgate links a Jira space to its agreed scope: a client SOW or a team's quarte
 
 Around the agent:
 
-- **Tollgate tab** on each space: "$4,640.00 of extra work is not billed yet", with every request, verdict, clause and amount. Ask the agent "How much out-of-scope work came in this month?" and it gives the same totals in chat.
+- **Tollgate tab** on each space: "$5,280.00 of extra work is not billed yet", with every request, verdict, clause and amount. Ask the agent "How much out-of-scope work came in this month?" and it gives the same totals in chat.
 - **Clause hints without AI:** new work items get the likely clauses from a keyword match, so the PM sees them before running a check.
 - **Stale warning:** if the scope page is edited, older verdicts say "The SOW changed since this check" and offer Check again.
 - **One-click samples** in settings, so a new user sees a working result in under a minute.
@@ -100,7 +100,7 @@ Jira and Confluence REST are called as the user, so the agent only sees what the
 
 ### Accomplishments that we're proud of
 
-Two evaluations on a site with Rovo, each run once:
+Two evaluations on a site with Rovo. The team set was run a second time on the production install (the build the install link gives), with the same verdicts and clauses; only the hour estimates moved.
 
 | | Agency SOW, 30 requests | Team quarterly plan, 12 requests |
 |:--|:--|:--|
@@ -181,13 +181,13 @@ Each check uses Rovo credits on the judge's site. Hours are the model's estimate
 
 ## Image gallery
 
-<!-- 3:2 is the Devpost recommendation (for example 1800 x 1200), JPG or PNG under 5 MB. Capture on a site with the production install, so the "Dev" badge on the Tollgate tab does not show. Captions go in the caption field. -->
+<!-- 3:2 is the Devpost recommendation (for example 1800 x 1200), JPG or PNG under 5 MB. The demo site runs the production install since 2026-12-07, so no "Dev" badge shows. Captions go in the caption field. -->
 
 | # | Image | Caption | Source |
 |:-:|:--|:--|:--|
 | 1 | Tollgate panel on the Math II item: OUT OF SCOPE, clause 3.1 quote next to the client's words, "$120.00 extra" | Every request gets a verdict, the sentence that backs it, and a price. | Still from video clip 1. Also the thumbnail. |
 | 2 | Agent session on the work item with Rovo's Confirm card | The agent asks before it saves anything. | Video clip 4 |
-| 3 | Tollgate tab: "$4,640.00 of extra work is not billed yet", table, and the agent giving the same totals | One number per space: extra work not billed yet. | `docs/img/scope-summary.jpg` (shows the Dev badge; recapture on production if possible) |
+| 3 | Tollgate tab: "$5,280.00 of extra work is not billed yet", table, and the agent giving the same totals | One number per space: extra work not billed yet. | `docs/img/scope-summary.jpg` (production install, 2026-12-07) |
 | 4 | UNCLEAR verdict on "Make the homepage look more premium" with the question to ask | When the agreement cannot decide, Tollgate writes the question to ask. | Video clip 6 |
 | 5 | Linked change request work item with hours and cost | Extra work becomes a change request in one click. | Video clip 5 |
 | 6 | Settings page with the two sample buttons, scope link and rate | Two samples, so the first result takes under a minute. | Video clip 3 |

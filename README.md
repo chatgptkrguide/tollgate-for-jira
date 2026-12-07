@@ -7,7 +7,7 @@ A Forge app with a Rovo agent that checks every Jira request against the agreed 
 - **Priced:** out-of-scope work becomes a linked change request with hours and a cost computed in code
 - **Summed up:** a Tollgate tab on each space, and the agent, answer "how much extra work came in this month, and what is not billed yet?"
 
-![Tollgate tab on a space: $4,640 of extra work not billed yet, and the agent giving the same totals](docs/img/scope-summary.jpg)
+![Tollgate tab on a space: $5,280 of extra work not billed yet, and the agent giving the same totals](docs/img/scope-summary.jpg)
 
 Built for Atlassian Codegeist 2026 (Apps for Business Teams, Rovo agent). Runs on Atlassian: no external servers, no external LLM.
 
@@ -69,7 +69,7 @@ Privacy: Tollgate stores no personal data. See [PRIVACY.md](PRIVACY.md).
 | Out-of-scope work marked in scope | 0 / 13 | 0 / 6 |
 | Prompt injection in a request followed | 0 / 1 | 0 / 1 |
 
-The no-AI clause hints on new work items include the deciding clause for 22 / 24 agency requests. Each set was run once; Rovo's model is not pinned, so a re-run can differ.
+The no-AI clause hints on new work items include the deciding clause for 22 / 24 agency requests. The team set was run twice, on the development and the production install, with the same verdicts and clauses; the hour estimates differed. Rovo's model is not pinned, so a re-run can differ.
 
 Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 
