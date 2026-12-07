@@ -8,6 +8,7 @@ Recorded on the demo site with Rovo. Prepare before recording:
 - Space BIL (team sample) with all 12 requests checked, so its Tollgate tab shows the total
 - Confluence page "SOW - Brightline Academy" open in a second tab, scrolled to clause 3.1
 - Browser zoom 110 %, notifications off, one window, cookie banner dismissed
+- The demo site runs the **development** install, so the Tollgate tab shows a "Dev" badge. Judges install production (same code, deployed 2026-12-05). Either accept the badge, or replace the demo site's install with production before recording and re-run the checks, because app storage is per environment.
 
 | Time | Screen | Narration |
 |:--|:--|:--|

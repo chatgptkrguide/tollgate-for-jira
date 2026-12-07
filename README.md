@@ -41,10 +41,10 @@ New work items also get a hint without any AI call: the panel lists the SOW clau
 Jira work item ──> Rovo agent "Tollgate Scope Guard"
                      │ get-work-item     (Jira REST, as the user)
                      │ get-sow           (Confluence page -> numbered clauses, rate)
-                     │ record-verdict    (quote guard, price in code, issue property, comment)
+                     │ record-verdict    (quote guard, price in code, app storage)
                      │ create-change-request (linked work item, label, hours, cost)
                      v
-              issue panel + sidebar (UI Kit) <── issue property tollgate.verdict
+              issue panel, sidebar, Tollgate tab (UI Kit) <── Forge app storage
 ```
 
 - **Quote guard.** `record-verdict` normalizes whitespace and quotation marks, then requires the SOW quote (at least four words) to appear in one clause and the request quote to appear in the work item. It also checks meaning: an IN_SCOPE verdict cannot cite a clause from the exclusions section. Otherwise it refuses to save and tells the agent which field failed. The agent may retry once, or must answer UNCLEAR.
@@ -83,7 +83,7 @@ Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 ## Development
 
 - Node.js 22.23.4 or later (see `.nvmrc`), Atlassian Forge CLI
-- `npm test` runs 39 tests: SOW parsing, the quote guard, pricing, hints, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
+- `npm test` runs 41 tests: SOW parsing, the quote guard, pricing, hints, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
 - `forge deploy` then `forge install --product jira` and `--product confluence`
 
 Built with help from an AI coding assistant (Claude Code). Design: [docs/SPEC.md](docs/SPEC.md)
