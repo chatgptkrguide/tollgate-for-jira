@@ -213,3 +213,11 @@ app:
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/9948ef5a-803c-4959-8631-40dbb442c838
+  rovo:
+    tag: tollgate
+    description: Check Jira work items against the agreed scope, quote the deciding clause and price extra work
+    keywords:
+      - scope-check
+      - sow
+      - change-request
+      - scope-creep
