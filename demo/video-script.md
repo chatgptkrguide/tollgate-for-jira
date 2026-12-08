@@ -39,9 +39,11 @@ Rules that apply to the video (Codegeist 2026 official rules, section 4): under 
 | 6 | About table item: IN SCOPE 1.2 or 2.1; premium homepage: UNCLEAR with the question | BRL-2, BRL-6 | Already checked 2026-12-08 |
 | 7 | Tollgate tab: "$5,280.00 of extra work is not billed yet" and the table | BIL > Tollgate tab, 30 days | Already checked: BIL-1 to BIL-12 |
 | 8 | Rovo chat: "How much out-of-scope work came in for BIL this month, and what is not billed yet?" | BIL, Ask Rovo > Tollgate Scope Guard | Wait for the full answer, then cut |
-| 9 | Edit one word in the SOW, back to the panel: "The SOW changed since this check" | Confluence page 3080196 "SOW - Brightline Academy", then BRL-39 | Undo the edit after recording; every BRL verdict shows the warning until then |
+| 9 | Edit one word in the SOW, back to the panel: "The SOW changed since this check" | Confluence page 3080196 "SOW - Brightline Academy", then BRL-39 | Record this last of the BRL clips. The check compares the page version number, so undoing the edit does not clear the warning: every BRL verdict shows it until that item is checked again |
 | 10 | README "How it works" and the evaluation table | GitHub README | Scroll slowly |
 | 11 | End card: logo and the one line | Any editor | 5 s |
+
+Recording order (different from the order in the video): clips 2, 3, 4, 1, 5, 6 in BRL, then 7 and 8 in BIL, then 9, then 10 and 11. Take the gallery screenshots of the BRL panels before clip 9.
 
 ## Recording items (demo site one-atlas-awcp, production install, as of 2026-12-08)
 
