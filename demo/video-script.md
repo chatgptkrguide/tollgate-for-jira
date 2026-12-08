@@ -4,11 +4,11 @@ Result first: the judge sees a verdict with a price inside the first 10 seconds.
 
 Recorded on the demo site with Rovo. Prepare before recording:
 
-- Space BRL (agency sample) with a fresh "Add a second winter class page for Grade 10 Math II" work item, not yet checked
+- Space BRL (agency sample): BRL-40, a fresh "Add a second winter class page for Grade 10 Math II" work item, not yet checked (see "Recording items" below)
 - Space BIL (team sample) with all 12 requests checked, so its Tollgate tab shows the total
 - Confluence page "SOW - Brightline Academy" open in a second tab, scrolled to clause 3.1
 - Browser zoom 110 %, notifications off, one window, cookie banner dismissed
-- The demo site runs the **production** install since 2026-12-07 (same as the judges' install link), so no "Dev" badge shows. Its app storage started empty that day: BIL-1 to BIL-12 were checked again. On 2026-12-08 BRL-1 (OUT OF SCOPE 3.1, 2 h, $120.00), BRL-2 (IN SCOPE 1.2) and BRL-6 (UNCLEAR) were checked. Clip 4 needs an unchecked Math II item: create a new one with the same text before recording.
+- The demo site runs the **production** install since 2026-12-07 (same as the judges' install link), so no "Dev" badge shows. Its app storage started empty that day: BIL-1 to BIL-12 were checked again. On 2026-12-08 BRL-1, BRL-2, BRL-6 and BRL-39 were checked, and BRL-40 was created unchecked for clip 4.
 
 | Time | Screen | Narration |
 |:--|:--|:--|
@@ -29,14 +29,35 @@ Captions: export an English .srt from this table after recording, adjusted to th
 
 | # | Clip | Where | Notes |
 |:-:|:--|:--|:--|
-| 1 | Panel on the Math II item after the verdict: OUT OF SCOPE, 3.1 quote, request quote, "$120.00 extra" | BRL, Math II work item | Used twice: opening hook (0:00) and the result (1:10). Record after clip 4. |
+| 1 | Panel on the Math II item after the verdict: OUT OF SCOPE, 3.1 quote, request quote, "$120.00 extra" | BRL-39 (already checked), or BRL-40 after clip 4 | Used twice: opening hook (0:00) and the result (1:10) |
 | 2 | Board with the client requests | BRL board | 5 s slow pan |
 | 3 | Settings: two sample buttons, SOW link, rate | BRL > Space settings > Apps > Tollgate | Do not press a sample button on camera; it creates data |
-| 4 | Agents > Tollgate Scope Guard on the fresh Math II item, Confirm card, Confirm | BRL, Math II work item | Cut the thinking time to 1 s |
-| 5 | Create change request, then open the linked CR | Same item | |
-| 6 | About table item: IN SCOPE 1.2 or 2.1; premium homepage: UNCLEAR with the question | BRL | Check both before recording |
+| 4 | Agents > Tollgate Scope Guard on the fresh Math II item, Confirm card, Confirm | BRL-40 | Cut the thinking time to 1 s |
+| 5 | Create change request, then open the linked CR | BRL-40 (or BRL-39) | BRL-1 already has an old CR (BRL-7); do not use it |
+| 6 | About table item: IN SCOPE 1.2 or 2.1; premium homepage: UNCLEAR with the question | BRL-2, BRL-6 | Already checked 2026-12-08 |
 | 7 | Tollgate tab: "$5,280.00 of extra work is not billed yet" and the table | BIL > Tollgate tab, 30 days | Already checked: BIL-1 to BIL-12 |
 | 8 | Rovo chat: "How much out-of-scope work came in for BIL this month, and what is not billed yet?" | BIL, Ask Rovo > Tollgate Scope Guard | Wait for the full answer, then cut |
-| 9 | Edit one word in the SOW, back to the panel: "The SOW changed since this check" | Confluence SOW page, then Math II item | Undo the edit after recording |
+| 9 | Edit one word in the SOW, back to the panel: "The SOW changed since this check" | Confluence page 3080196 "SOW - Brightline Academy", then BRL-39 | Undo the edit after recording; every BRL verdict shows the warning until then |
 | 10 | README "How it works" and the evaluation table | GitHub README | Scroll slowly |
 | 11 | End card: logo and the one line | Any editor | 5 s |
+
+## Recording items (demo site one-atlas-awcp, production install, as of 2026-12-08)
+
+| Key | What | State | Used in |
+|:--|:--|:--|:--|
+| BRL-40 | "Add a second winter class page for Grade 10 Math II" | Not checked | Clip 4 (check on camera), then 1 and 5 |
+| BRL-39 | Same request | OUT OF SCOPE, clause 3.1, 2 h, $120.00; no change request yet | Clip 1 and 9, backup for 5 |
+| BRL-2 | "Table on the About page is misaligned on phones" | IN SCOPE, clause 1.2 | Clip 6 |
+| BRL-6 | "Make the homepage look more premium" | UNCLEAR, with a question | Clip 6 |
+| BIL-1 to BIL-12 | Billing team requests | 6 out of scope, 66 h, $5,280.00 not billed | Clips 7 and 8 |
+
+Screen order for clips 4, 1 and 5 on BRL-40:
+
+1. Open https://one-atlas-awcp.atlassian.net/browse/BRL-40
+2. **Agents** (next to the status) > **Tollgate Scope Guard (Recommended)**. The agent session starts under "Agent sessions".
+3. The session card shows "Record scope verdict" with the verdict and both quotes. Press **Confirm**.
+4. The session answers with OUT_OF_SCOPE, clause 3.1, 2 hours, $120.00, and asks whether to create a change request. Leave it.
+5. Open the panel: the app icon under the title (View app actions) > **Tollgate scope check**. It shows Out of scope, Clause 3.1, $120.00 extra, 2 h at 60 USD/h, the two quotes, **Create change request** and **Check again**. This is clip 1.
+6. Press **Create change request**, then open the linked work item. This is clip 5.
+
+In Ask Rovo the agent picker lists two "Tollgate Scope Guard" entries (one is left over from the removed development install). Use the one with the green four-dot icon; the work item's Agents button shows only the working one.
