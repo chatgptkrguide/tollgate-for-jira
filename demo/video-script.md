@@ -20,10 +20,12 @@ Recorded on the demo site with Rovo. Prepare before recording:
 | 1:45–2:10 | About table item: IN SCOPE (1.2 or 2.1; the 2026-12-08 check cited 1.2). Premium homepage: UNCLEAR with the question to ask | "Not everything is extra. The contract promises the site works on phones, so a broken table on a phone is in scope. When the contract cannot decide, Tollgate says unclear and writes the question to ask." |
 | 2:10–2:45 | BIL space > Tollgate tab: "$5,280.00 of extra work is not billed yet", the table; then Rovo chat answering "How much out-of-scope work came in this month?" | "Here is a Billing team's quarter. Twelve requests from Sales and Support, six outside the plan, 66 hours nobody had added up. The agent gives the same totals in chat." |
 | 2:45–3:05 | Edit the SOW in Confluence, back to the panel: "The SOW changed since this check" | "If the agreed scope changes, old verdicts are flagged so nobody relies on them." |
-| 3:05–3:35 | README "How it works", then the evaluation table | "Under the hood: a Forge Rovo agent with five actions, also a reusable skill and an MCP server. Every quote is checked against the source before it is saved, a verdict cannot cite an exclusion as proof of scope, and prices never come from the model. On 30 agency requests it never gave extra work away, and on a team plan it matched an independent answer key 12 out of 12." |
-| 3:35–3:45 | Logo and one line | "Tollgate: every request gets a verdict with the sentence that backs it." |
+| 3:05–3:35 | README "How it works", then the evaluation table | "Under the hood: a Forge Rovo agent with five actions, also packaged as a reusable skill and an MCP server. Every quote is checked against the source before it is saved, and prices never come from the model. On 30 agency requests it never gave extra work away, and on a team plan it matched an independent answer key 12 out of 12." |
+| 3:35–3:45 | Logo and one line | "Tollgate: a verdict for any request, with the sentence that backs it." |
 
 Captions: export an English .srt from this table after recording, adjusted to the real timings.
+
+Rules that apply to the video (Codegeist 2026 official rules, section 4): under five minutes, uploaded to YouTube and publicly visible, shows the app working, and no third-party trademarks or copyrighted music. Record without music. In clip 10 keep the browser chrome and the GitHub header out of frame, or show the README from a local Markdown preview.
 
 ## Shot list (record each as its own clip, then cut)
 

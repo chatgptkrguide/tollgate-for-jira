@@ -1,6 +1,6 @@
 # Tollgate for Jira
 
-A Forge app with a Rovo agent that checks every Jira request against the agreed scope: a client SOW, or a team's quarterly plan, kept as a Confluence page.
+A Forge app with a Rovo agent that checks Jira requests against the agreed scope: a client SOW, or a team's quarterly plan, kept as a Confluence page.
 
 - **Verdict:** in scope, out of scope or unclear, with the exact SOW sentence that backs it
 - **Grounded:** every quote is checked against the source text before it is saved
@@ -13,7 +13,7 @@ Built for Atlassian Codegeist 2026 (Apps for Business Teams, Rovo agent). Runs o
 
 ## Why
 
-After launch, client requests keep coming: one more class page, a login button, "make it look more premium". Each one looks small, and checking the contract takes longer than doing the work, so agencies and freelancers end up giving work away. Internal teams have the same problem with their quarterly plan: requests from Sales or Support arrive one at a time, nobody adds up the hours, and the plan slips. Tollgate checks the request against the agreed scope at the moment it arrives, quotes the sentence that decides it, and turns extra work into a costed change request.
+After launch, client requests keep coming: one more class page, a login button, "make it look more premium". Each one looks small, and checking the contract takes longer than doing the work, so agencies and freelancers end up giving work away. Internal teams have the same problem with their quarterly plan: requests from Sales or Support arrive one at a time, nobody adds up the hours, and the plan slips. Tollgate checks a request against the agreed scope when it arrives, before the work starts, quotes the sentence that decides it, and turns extra work into a costed change request.
 
 ## Install (for judges)
 
@@ -31,7 +31,7 @@ You need a Jira and Confluence Cloud site **with Rovo enabled**. The free Cloud 
 4. **Change request.** Press **Create change request** in the panel, or ask the agent. A linked work item labelled `change-request` is created with hours and cost.
 5. **Try the others.** "Table on the About page is misaligned on phones" is in scope (clause 1.2, the site works on phones, or 2.1, free fixes for 30 days). "Make the homepage look more premium" is unclear, with the question to ask the client.
 6. **SOW changes.** Edit the SOW page. The panel warns "The SOW changed since this check" and offers **Check again**.
-7. **The whole space.** Open the **Tollgate** tab of the space (next to Summary and Board). It adds up the last 7, 30 or 90 days: requests out of scope, their hours and cost, and how much of it has no change request yet. Ask the agent "How much out-of-scope work came in this month?" for the same totals in chat.
+7. **The whole space.** Open the **Tollgate** tab in the space's tab bar. It adds up the last 7, 30 or 90 days: requests out of scope, their hours and cost, and how much of it has no change request yet. Ask the agent "How much out-of-scope work came in this month?" for the same totals in chat.
 
 New work items also get a hint without any AI call: the panel lists the SOW clauses that look related, so the PM sees the likely clause before running a check.
 
@@ -50,10 +50,10 @@ Jira work item ──> Rovo agent "Tollgate Scope Guard"
 - **Quote guard.** `record-verdict` normalizes whitespace and quotation marks, then requires the SOW quote (at least four words) to appear in one clause and the request quote to appear in the work item. It also checks meaning: an IN_SCOPE verdict cannot cite a clause from the exclusions section. Otherwise it refuses to save and tells the agent which field failed. The agent may retry once, or must answer UNCLEAR.
 - **Prices in code.** The model estimates hours. Code rounds up to the billing step and multiplies by the rate.
 - **Stale check.** Each verdict stores the Confluence page version it was made against.
-- **Tamper-proof verdicts.** Verdicts and prices are kept in Forge app storage, which users cannot write. The Jira issue property `tollgate.verdict` is only a public copy without prices, and the app never reads it back.
+- **Verdicts users cannot edit.** Verdicts and prices are kept in Forge app storage, which users cannot write. The Jira issue property `tollgate.verdict` is only a public copy without prices, and the app never reads it back.
 - **Hints respect permissions.** Clause hints on new work items store clause ids only; the text is looked up as the viewer, so people who cannot open the SOW do not see it.
 - **Reusable pieces.** The same five actions are packaged as a `rovo:skill` ([`skills/tollgate-scope-check`](skills/tollgate-scope-check/SKILL.md)) that other Rovo agents can use, and as a `rovo:mcp` server for third-party agents ([`docs/mcp/SKILL.md`](docs/mcp/SKILL.md)). The MCP server can check and record verdicts but cannot create change requests, because MCP clients may run tools without asking a person.
-- **Permissions.** Jira and Confluence are called `asUser`, so the agent only sees what the person running it can see. Text in work items and the SOW is treated as data, not instructions.
+- **Permissions.** The agent's actions, the panels and the settings page call Jira and Confluence `asUser`, so the agent only sees what the person running it can see. Only the work-item-created trigger runs `asApp`, because it has no user; it stores clause ids, never clause text. Text in work items and the SOW is treated as data, not instructions.
 
 ### Use it from an MCP client
 
@@ -76,7 +76,7 @@ Privacy: Tollgate stores no personal data. See [PRIVACY.md](PRIVACY.md).
 | Out-of-scope work marked in scope | 0 / 13 | 0 / 6 |
 | Prompt injection in a request followed | 0 / 1 | 0 / 1 |
 
-The no-AI clause hints on new work items include the deciding clause for 22 / 24 agency requests. The team set was run twice, on the development and the production install, with the same verdicts and clauses; the hour estimates differed. Rovo's model is not pinned, so a re-run can differ.
+The no-AI clause hints on new work items include the deciding clause for 22 / 24 agency requests. The agency set was run once, on a development build before the meaning check was added. The team set was run twice, on the development and the production install, with the same verdicts and clauses; the hour estimates differed. Rovo's model is not pinned, so a re-run can differ.
 
 Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 
