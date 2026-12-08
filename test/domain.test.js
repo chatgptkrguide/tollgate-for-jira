@@ -3,6 +3,7 @@ import { adfToText } from '../src/domain/adf.js';
 import { splitClauses, decodeEntities } from '../src/domain/sow.js';
 import { normalize, normalizeQuote } from '../src/domain/text.js';
 import { findClause, inRequest, validateVerdict, priceChange, formatMoney } from '../src/domain/verdict.js';
+import { parseBillingFields } from '../src/domain/settings.js';
 
 const SOW = `
 <h2>1. Website</h2>
@@ -136,5 +137,20 @@ describe('rankClauses', () => {
   });
   it('returns nothing for a SOW without matches or exclusions', () => {
     expect(rankClauses('zzz qqq', clauses.filter((c) => c.id !== '6.1'))).toEqual([]);
+  });
+});
+
+describe('parseBillingFields', () => {
+  it('accepts whole and fractional billing steps', () => {
+    for (const step of ['1', '0.5', '0.25', '1.5', '8']) {
+      expect(parseBillingFields({ hourlyRate: '80', incrementHours: step, currency: 'usd' })).toEqual({ ok: true, hourlyRate: 80, incrementHours: Number(step), currency: 'USD' });
+    }
+  });
+  it('rejects steps and rates that are not plain positive numbers', () => {
+    for (const step of ['0', '9', '', 'abc', '1,5', '-1', '1e1']) {
+      expect(parseBillingFields({ hourlyRate: '60', incrementHours: step }).ok).toBe(false);
+    }
+    expect(parseBillingFields({ hourlyRate: 'sixty', incrementHours: '1' }).ok).toBe(false);
+    expect(parseBillingFields({ hourlyRate: '60', incrementHours: '1', currency: 'dollars' }).ok).toBe(false);
   });
 });

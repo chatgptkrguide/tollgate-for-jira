@@ -24,7 +24,7 @@ const SettingsForm = ({ initial }) => {
           <Inline space="space.200">
             <Box>
               <Label labelFor="hourlyRate">Hourly rate</Label>
-              <Textfield {...register('hourlyRate')} id="hourlyRate" type="number" defaultValue={initial.hourlyRate} />
+              <Textfield {...register('hourlyRate')} id="hourlyRate" defaultValue={initial.hourlyRate} pattern="[0-9]+([.][0-9]+)?" />
             </Box>
             <Box>
               <Label labelFor="currency">Currency</Label>
@@ -32,7 +32,7 @@ const SettingsForm = ({ initial }) => {
             </Box>
             <Box>
               <Label labelFor="incrementHours">Billing step (hours)</Label>
-              <Textfield {...register('incrementHours')} id="incrementHours" type="number" defaultValue={initial.incrementHours} />
+              <Textfield {...register('incrementHours')} id="incrementHours" defaultValue={initial.incrementHours} pattern="[0-9]+([.][0-9]+)?" />
             </Box>
           </Inline>
           <Checkbox {...register('postComment')} defaultChecked={initial.postComment} label="Also post each verdict as a comment (everyone who can see the work item, including clients, will see the price)" />

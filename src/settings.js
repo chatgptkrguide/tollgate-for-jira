@@ -4,6 +4,7 @@ import api, { route } from '@forge/api';
 import { getConfig, saveConfig, parsePageId, DEFAULTS } from './lib/config.js';
 import { readConfluencePage } from './lib/atlassian.js';
 import { splitClauses } from './domain/sow.js';
+import { parseBillingFields } from './domain/settings.js';
 import { addSampleData } from './lib/sample.js';
 
 const resolver = new Resolver();
@@ -27,12 +28,9 @@ resolver.define('save', async ({ payload, context }) => {
 
   const pageId = parsePageId(payload.sowPageUrl);
   if (!pageId) return { ok: false, error: 'Paste the Confluence page link of the SOW (it contains /pages/<number>/).' };
-  const hourlyRate = Number(payload.hourlyRate);
-  if (!Number.isFinite(hourlyRate) || hourlyRate < 0 || hourlyRate > 100000) return { ok: false, error: 'Hourly rate must be a number.' };
-  const incrementHours = Number(payload.incrementHours);
-  if (!Number.isFinite(incrementHours) || incrementHours <= 0 || incrementHours > 8) return { ok: false, error: 'Billing step must be between 0 and 8 hours.' };
-  const currency = String(payload.currency ?? 'USD').trim().toUpperCase();
-  if (!/^[A-Z]{3}$/.test(currency)) return { ok: false, error: 'Currency must be a 3-letter code such as USD or KRW.' };
+  const fields = parseBillingFields(payload);
+  if (!fields.ok) return fields;
+  const { hourlyRate, incrementHours, currency } = fields;
 
   let page;
   try {
