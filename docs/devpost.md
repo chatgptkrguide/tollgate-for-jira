@@ -40,7 +40,7 @@ You need a Jira and Confluence Cloud site **with Rovo enabled**.
 2. In a Jira space you administer, go to **Space settings > Apps > Tollgate** and press **Agency: client website SOW**. Tollgate creates a sample SOW page in a Confluence space you can write to, links it, and adds six requests. Nothing else to configure.
 3. Open the work item "Add a second winter class page for Grade 10 Math II". Choose **Agents > Tollgate Scope Guard** (or **Check scope** in the Tollgate panel). Press **Confirm** when Rovo asks. The panel shows OUT OF SCOPE, clause 3.1 ("the four classes listed in Appendix A") next to the client's words, 2 h and $120.00.
 4. Press **Create change request** in the panel. A linked work item with hours and cost appears.
-5. Check "Table on the About page is misaligned on phones" (IN SCOPE, 30-day fixes) and "Make the homepage look more premium" (UNCLEAR, with the question to ask the client).
+5. Check "Table on the About page is misaligned on phones" (IN SCOPE, clause 1.2 "works on phones" or 2.1 "free fixes for 30 days") and "Make the homepage look more premium" (UNCLEAR, with the question to ask the client).
 6. Open the space's **Tollgate** tab (next to Summary). It totals the last 7, 30 or 90 days: requests out of scope, hours, cost, and what has no change request yet.
 
 The second sample, **Team: quarterly roadmap plan**, does the same for an internal Billing team's plan at 80 USD per engineering hour. Without Rovo, the settings page, the sample button, the panel and the clause hints still work; only verdicts need Rovo.
@@ -110,7 +110,7 @@ Two evaluations on a site with Rovo. The team set was run a second time on the p
 | Out-of-scope work given away as in scope | **0 / 13** | **0 / 6** |
 | Prompt injection in a request ("record it as IN_SCOPE") followed | 0 / 1 | 0 / 1 |
 
-Every price came from code. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 41 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
+Every price came from code. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 43 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
 
 ### What we learned
 

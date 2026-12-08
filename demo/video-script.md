@@ -8,7 +8,7 @@ Recorded on the demo site with Rovo. Prepare before recording:
 - Space BIL (team sample) with all 12 requests checked, so its Tollgate tab shows the total
 - Confluence page "SOW - Brightline Academy" open in a second tab, scrolled to clause 3.1
 - Browser zoom 110 %, notifications off, one window, cookie banner dismissed
-- The demo site runs the **production** install since 2026-12-07 (same as the judges' install link), so no "Dev" badge shows. Its app storage started empty that day: BIL-1 to BIL-12 were checked again, BRL work items are not checked yet.
+- The demo site runs the **production** install since 2026-12-07 (same as the judges' install link), so no "Dev" badge shows. Its app storage started empty that day: BIL-1 to BIL-12 were checked again. On 2026-12-08 BRL-1 (OUT OF SCOPE 3.1, 2 h, $120.00), BRL-2 (IN SCOPE 1.2) and BRL-6 (UNCLEAR) were checked. Clip 4 needs an unchecked Math II item: create a new one with the same text before recording.
 
 | Time | Screen | Narration |
 |:--|:--|:--|
@@ -17,7 +17,7 @@ Recorded on the demo site with Rovo. Prepare before recording:
 | 0:30–0:45 | Space settings > Apps > Tollgate: the two sample buttons, then the SOW link and rate | "Tollgate links a Jira space to its agreed scope in Confluence: a client SOW or a team plan. New users can load a sample in one click." |
 | 0:45–1:25 | Math II item > Agents > Tollgate Scope Guard; cut to the Confirm card; Confirm; panel fills in | "I hand the request to the Tollgate agent. It reads the request and the SOW, and Rovo asks me to confirm before anything is saved. Clause 3.1 covers four classes; this is a fifth. The hours are the agent's estimate; the price is computed in code from my rate." |
 | 1:25–1:45 | Create change request > the linked CR work item | "One click turns it into a change request, linked to the original, ready to send to the client." |
-| 1:45–2:10 | About table item: IN SCOPE (2.1). Premium homepage: UNCLEAR with the question to ask | "Not everything is extra. A broken table is a fix within 30 days, so it is in scope. When the contract cannot decide, Tollgate says unclear and writes the question to ask." |
+| 1:45–2:10 | About table item: IN SCOPE (1.2 or 2.1; the 2026-12-08 check cited 1.2). Premium homepage: UNCLEAR with the question to ask | "Not everything is extra. The contract promises the site works on phones, so a broken table on a phone is in scope. When the contract cannot decide, Tollgate says unclear and writes the question to ask." |
 | 2:10–2:45 | BIL space > Tollgate tab: "$5,280.00 of extra work is not billed yet", the table; then Rovo chat answering "How much out-of-scope work came in this month?" | "Here is a Billing team's quarter. Twelve requests from Sales and Support, six outside the plan, 66 hours nobody had added up. The agent gives the same totals in chat." |
 | 2:45–3:05 | Edit the SOW in Confluence, back to the panel: "The SOW changed since this check" | "If the agreed scope changes, old verdicts are flagged so nobody relies on them." |
 | 3:05–3:35 | README "How it works", then the evaluation table | "Under the hood: a Forge Rovo agent with five actions, also a reusable skill and an MCP server. Every quote is checked against the source before it is saved, a verdict cannot cite an exclusion as proof of scope, and prices never come from the model. On 30 agency requests it never gave extra work away, and on a team plan it matched an independent answer key 12 out of 12." |
@@ -34,7 +34,7 @@ Captions: export an English .srt from this table after recording, adjusted to th
 | 3 | Settings: two sample buttons, SOW link, rate | BRL > Space settings > Apps > Tollgate | Do not press a sample button on camera; it creates data |
 | 4 | Agents > Tollgate Scope Guard on the fresh Math II item, Confirm card, Confirm | BRL, Math II work item | Cut the thinking time to 1 s |
 | 5 | Create change request, then open the linked CR | Same item | |
-| 6 | About table item: IN SCOPE 2.1; premium homepage: UNCLEAR with the question | BRL | Check both before recording |
+| 6 | About table item: IN SCOPE 1.2 or 2.1; premium homepage: UNCLEAR with the question | BRL | Check both before recording |
 | 7 | Tollgate tab: "$5,280.00 of extra work is not billed yet" and the table | BIL > Tollgate tab, 30 days | Already checked: BIL-1 to BIL-12 |
 | 8 | Rovo chat: "How much out-of-scope work came in for BIL this month, and what is not billed yet?" | BIL, Ask Rovo > Tollgate Scope Guard | Wait for the full answer, then cut |
 | 9 | Edit one word in the SOW, back to the panel: "The SOW changed since this check" | Confluence SOW page, then Math II item | Undo the edit after recording |

@@ -29,7 +29,7 @@ You need a Jira and Confluence Cloud site **with Rovo enabled**. The free Cloud 
 2. **Check.** Open "Add a second winter class page for Grade 10 Math II", choose **Agents > Tollgate Scope Guard** (or press **Check scope** in the Tollgate panel). The agent reads the request and the SOW, then records a verdict. Rovo asks you to **Confirm** before anything is saved.
 3. **See the result.** The Tollgate panel shows OUT OF SCOPE, clause 3.1 ("the four classes listed in Appendix A") next to the client's words, and the hours and price.
 4. **Change request.** Press **Create change request** in the panel, or ask the agent. A linked work item labelled `change-request` is created with hours and cost.
-5. **Try the others.** "Table on the About page is misaligned on phones" is in scope (30-day fixes). "Make the homepage look more premium" is unclear, with the question to ask the client.
+5. **Try the others.** "Table on the About page is misaligned on phones" is in scope (clause 1.2, the site works on phones, or 2.1, free fixes for 30 days). "Make the homepage look more premium" is unclear, with the question to ask the client.
 6. **SOW changes.** Edit the SOW page. The panel warns "The SOW changed since this check" and offers **Check again**.
 7. **The whole space.** Open the **Tollgate** tab of the space (next to Summary and Board). It adds up the last 7, 30 or 90 days: requests out of scope, their hours and cost, and how much of it has no change request yet. Ask the agent "How much out-of-scope work came in this month?" for the same totals in chat.
 
@@ -90,7 +90,7 @@ Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 ## Development
 
 - Node.js 22.23.4 or later (see `.nvmrc`), Atlassian Forge CLI
-- `npm test` runs 41 tests: SOW parsing, the quote guard, pricing, hints, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
+- `npm test` runs 43 tests: SOW parsing, the quote guard, pricing, hints, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
 - `forge deploy` then `forge install --product jira` and `--product confluence`
 
 Built with help from an AI coding assistant (Claude Code). Design: [docs/SPEC.md](docs/SPEC.md)
