@@ -29,21 +29,21 @@ Rules that apply to the video (Codegeist 2026 official rules, section 4): under 
 
 ## Shot list (record each as its own clip, then cut)
 
-| # | Clip | Where | Notes |
-|:-:|:--|:--|:--|
-| 1 | Panel on the Math II item after the verdict: OUT OF SCOPE, 3.1 quote, request quote, "$120.00 extra" | BRL-39 (already checked), or BRL-40 after clip 4 | Used twice: opening hook (0:00) and the result (1:10) |
-| 2 | Board with the client requests | BRL board | 5 s slow pan |
-| 3 | Settings: two sample buttons, SOW link, rate | BRL > Space settings > Apps > Tollgate | Do not press a sample button on camera; it creates data |
-| 4 | Agents > Tollgate Scope Guard on the fresh Math II item, Confirm card, Confirm | BRL-40 | Cut the thinking time to 1 s |
-| 5 | Create change request, then open the linked CR | BRL-40 (or BRL-39) | BRL-1 already has an old CR (BRL-7); do not use it |
-| 6 | About table item: IN SCOPE 1.2 or 2.1; premium homepage: UNCLEAR with the question | BRL-2, BRL-6 | Already checked 2026-12-08 |
-| 7 | Tollgate tab: "$5,280.00 of extra work is not billed yet" and the table | BIL > Tollgate tab, 30 days | Already checked: BIL-1 to BIL-12 |
-| 8 | Rovo chat: "How much out-of-scope work came in for BIL this month, and what is not billed yet?" | BIL, Ask Rovo > Tollgate Scope Guard | Wait for the full answer, then cut |
-| 9 | Edit one word in the SOW, back to the panel: "The SOW changed since this check" | Confluence page 3080196 "SOW - Brightline Academy", then BRL-39 | Record this last of the BRL clips. The check compares the page version number, so undoing the edit does not clear the warning: every BRL verdict shows it until that item is checked again |
-| 10 | README "How it works" and the evaluation table | GitHub README | Scroll slowly |
-| 11 | End card: logo and the one line | Any editor | 5 s |
+| # | File | Clip | Where | Notes |
+|:-:|:-:|:--|:--|:--|
+| 1 | `04.mov` | Panel on the Math II item after the verdict: OUT OF SCOPE, 3.1 quote, request quote, "$120.00 extra" | BRL-39 (already checked), or BRL-40 after clip 4 | Used twice: opening hook (0:00) and the result (1:10) |
+| 2 | `01.mov` | Board with the client requests | BRL board | 5 s slow pan |
+| 3 | `02.mov` | Settings: two sample buttons, SOW link, rate | BRL > Space settings > Apps > Tollgate | Do not press a sample button on camera; it creates data |
+| 4 | `03.mov` | Agents > Tollgate Scope Guard on the fresh Math II item, Confirm card, Confirm | BRL-40 | Cut the thinking time to 1 s |
+| 5 | `05.mov` | Create change request, then open the linked CR | BRL-40 (or BRL-39) | BRL-1 already has an old CR (BRL-7); do not use it |
+| 6 | `06.mov` | About table item: IN SCOPE 1.2 or 2.1; premium homepage: UNCLEAR with the question | BRL-2, BRL-6 | Already checked 2026-12-08 |
+| 7 | `07.mov` | Tollgate tab: "$5,280.00 of extra work is not billed yet" and the table | BIL > Tollgate tab, 30 days | Already checked: BIL-1 to BIL-12 |
+| 8 | `08.mov` | Rovo chat: "How much out-of-scope work came in for BIL this month, and what is not billed yet?" | BIL, Ask Rovo > Tollgate Scope Guard | Wait for the full answer, then cut |
+| 9 | `09.mov` | Edit one word in the SOW, back to the panel: "The SOW changed since this check" | Confluence page 3080196 "SOW - Brightline Academy", then BRL-39 | Record this last of the BRL clips. The check compares the page version number, so undoing the edit does not clear the warning: every BRL verdict shows it until that item is checked again |
+| 10 | `10.mov` | README "How it works" and the evaluation table | GitHub README | Scroll slowly |
+| 11 | `end-card.png` | End card: logo and the one line | Any editor | 5 s |
 
-Recording order (different from the order in the video): clips 2, 3, 4, 1, 5, 6 in BRL, then 7 and 8 in BIL, then 9, then 10 and 11. Take the gallery screenshots of the BRL panels before clip 9.
+Recording order (different from the order in the video): clips 2, 3, 4, 1, 5, 6 in BRL, then 7 and 8 in BIL, then 9, then 10 and 11. The recordings are saved under that order as `01.mov` to `10.mov` (the File column); clip 11 is a ready-made image, not a recording. Take the gallery screenshots of the BRL panels before clip 9.
 
 ## Recording items (demo site one-atlas-awcp, production install, as of 2026-12-08)
 

@@ -189,13 +189,13 @@ Each check uses Rovo credits on the judge's site. Hours are the model's estimate
 
 | # | Image | Caption | Source |
 |:-:|:--|:--|:--|
-| 1 | Tollgate panel on the Math II item: OUT OF SCOPE, clause 3.1 quote next to the client's words, "$120.00 extra" | A verdict, the sentence that backs it, and a price. | Still from video clip 1. Also the thumbnail. |
-| 2 | Agent session on the work item with Rovo's Confirm card | The agent asks before it saves anything. | Video clip 4 |
+| 1 | Tollgate panel on the Math II item: OUT OF SCOPE, clause 3.1 quote next to the client's words, "$120.00 extra" | A verdict, the sentence that backs it, and a price. | Still from video clip 1 (`04.mov`). Also the thumbnail. |
+| 2 | Agent session on the work item with Rovo's Confirm card | The agent asks before it saves anything. | Video clip 4 (`03.mov`) |
 | 3 | Tollgate tab: "$5,280.00 of extra work is not billed yet", table, and the agent giving the same totals | One number per space: extra work not billed yet. | `docs/img/scope-summary.jpg` (production install, 2026-12-07) |
-| 4 | UNCLEAR verdict on "Make the homepage look more premium" with the question to ask | When the agreement cannot decide, Tollgate writes the question to ask. | Video clip 6 |
-| 5 | Linked change request work item with hours and cost | Extra work becomes a change request in one click. | Video clip 5 |
-| 6 | Settings page with the two sample buttons, scope link and rate | Two one-click samples, so a first check needs no scope document. | Video clip 3 |
-| 7 | "The SOW changed since this check" warning | Verdicts are flagged when the agreement changes. | Video clip 9 |
+| 4 | UNCLEAR verdict on "Make the homepage look more premium" with the question to ask | When the agreement cannot decide, Tollgate writes the question to ask. | Video clip 6 (`06.mov`) |
+| 5 | Linked change request work item with hours and cost | Extra work becomes a change request in one click. | Video clip 5 (`05.mov`) |
+| 6 | Settings page with the two sample buttons, scope link and rate | Two one-click samples, so a first check needs no scope document. | Video clip 3 (`02.mov`) |
+| 7 | "The SOW changed since this check" warning | Verdicts are flagged when the agreement changes. | Video clip 9 (`09.mov`) |
 | 8 | README evaluation table | 42 requests, two scope documents, no extra work given away. | GitHub README |
 | 9 (optional) | An MCP client calling the Tollgate tools | The same check from a third-party agent. | Only with the MCP bonus |
 
