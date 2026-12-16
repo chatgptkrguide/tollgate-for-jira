@@ -1,6 +1,6 @@
-# Demo video script (target 3:45, hard limit under 5:00)
+# Demo video script (target 3:15, hard limit under 5:00)
 
-Result first: the judge sees a verdict with a price inside the first 10 seconds. Cut every wait for the agent; show "thinking" for one second at most.
+Result first: the judge sees a verdict with a price inside the first 10 seconds. The narration text is kept in step with `edit.json` of the video tools (2026-12-17 cut: shorter problem, setup, stale-warning and under-the-hood segments). Cut every wait for the agent; show "thinking" for one second at most.
 
 Recorded on the demo site with Rovo. Prepare before recording:
 
@@ -12,16 +12,16 @@ Recorded on the demo site with Rovo. Prepare before recording:
 
 | Time | Screen | Narration |
 |:--|:--|:--|
-| 0:00–0:10 | Tollgate panel on the Math II item: OUT OF SCOPE, clause 3.1 quote next to the client's words, "$120.00 extra" | "This client asked for one more class page. Tollgate says it is extra work, shows the contract sentence that says so, and prices it." |
-| 0:10–0:30 | Jira board with a column of client requests | "I build websites for small clients. After launch the requests keep coming. Each one looks small, and checking the contract takes longer than doing the work, so I end up doing it for free. Internal teams have the same problem with their quarterly plan." |
-| 0:30–0:45 | Space settings > Apps > Tollgate: the two sample buttons, then the SOW link and rate | "Tollgate links a Jira space to its agreed scope in Confluence: a client SOW or a team plan. New users can load a sample in one click." |
-| 0:45–1:25 | Math II item > Agents > Tollgate Scope Guard; cut to the Confirm card; Confirm; panel fills in | "I hand the request to the Tollgate agent. It reads the request and the SOW, and Rovo asks me to confirm before anything is saved. Clause 3.1 covers four classes; this is a fifth. The hours are the agent's estimate; the price is computed in code from my rate." |
-| 1:25–1:45 | Create change request > the linked CR work item | "One click turns it into a change request, linked to the original, ready to send to the client." |
-| 1:45–2:10 | About table item: IN SCOPE (1.2 or 2.1; the 2026-12-08 check cited 1.2). Premium homepage: UNCLEAR with the question to ask | "Not everything is extra. The contract promises the site works on phones, so a broken table on a phone is in scope. When the contract cannot decide, Tollgate says unclear and writes the question to ask." |
-| 2:10–2:45 | BIL space > Tollgate tab: "$5,280.00 of extra work is not billed yet", the table; then Rovo chat answering "How much out-of-scope work came in this month?" | "Here is a Billing team's quarter. Twelve requests from Sales and Support, six outside the plan, 66 hours nobody had added up. The agent gives the same totals in chat." |
-| 2:45–3:05 | Edit the SOW in Confluence, back to the panel: "The SOW changed since this check" | "If the agreed scope changes, old verdicts are flagged so nobody relies on them." |
-| 3:05–3:35 | README "How it works", then the evaluation table | "Under the hood: a Forge Rovo agent with five actions, also packaged as a reusable skill and an MCP server. Every quote is checked against the source before it is saved, and prices never come from the model. On 30 agency requests it never gave extra work away, and on a team plan it matched an independent answer key 12 out of 12." |
-| 3:35–3:45 | Logo and one line | "Tollgate: a verdict for any request, with the sentence that backs it." |
+| 0:00–0:12 | Tollgate panel on the Math II item: OUT OF SCOPE, clause 3.1 quote next to the client's words, "$120.00 extra" | "A client asked for one more class page. Tollgate says it is out of scope, shows the contract sentence that says so next to the client's words, and prices it: 120 dollars." |
+| 0:12–0:27 | Jira board with a column of client requests | "I build websites for small clients. After launch, small requests keep coming. Checking the contract takes longer than doing the work, so I do it for free. Internal teams have the same problem with a quarterly plan." |
+| 0:27–0:35 | Space settings > Apps > Tollgate: the two sample buttons, then the SOW link and rate | "Tollgate links a Jira space to its agreed scope in Confluence. A sample loads in one click." |
+| 0:35–1:15 | Math II item > Agents > Tollgate Scope Guard; cut to the Confirm card; Confirm; panel fills in | "I hand the request to the Tollgate agent. It reads the request and the SOW, and Rovo asks me to confirm before anything is saved. Clause 3.1 covers four classes; this is a fifth. The hours are the agent's estimate; the price is computed in code from my rate." |
+| 1:15–1:35 | Create change request > the linked CR work item | "One click turns it into a change request, linked to the original, ready to send to the client." |
+| 1:35–2:00 | About table item: IN SCOPE (1.2 or 2.1; the 2026-12-08 check cited 1.2). Premium homepage: UNCLEAR with the question to ask | "Not everything is extra. The contract promises the site works on phones, so a broken table on a phone is in scope. When the contract cannot decide, Tollgate says unclear and writes the question to ask." |
+| 2:00–2:30 | BIL space > Tollgate tab: "$5,280.00 of extra work is not billed yet", the table; then Rovo chat answering "How much out-of-scope work came in this month?" | "Here is a Billing team's quarter. Twelve requests from Sales and Support, six outside the plan, 66 hours nobody had added up. The agent gives the same totals in chat." |
+| 2:30–2:40 | Edit the SOW in Confluence, back to the panel: "The SOW changed since this check" | "If the agreed scope changes, old verdicts are flagged so nobody relies on them." |
+| 2:40–3:04 | README "How it works", then the evaluation table | "Under the hood: a Forge Rovo agent with five actions, also packaged as a reusable skill and an MCP server. Every quote is checked against the source before it is saved, and prices never come from the model. In one run on 42 requests, it never marked extra work as in scope." |
+| 3:04–3:14 | Logo and one line | "Tollgate: a verdict for any request, with the sentence that backs it." |
 
 Captions: export an English .srt from this table after recording, adjusted to the real timings.
 
