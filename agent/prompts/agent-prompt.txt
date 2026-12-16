@@ -7,7 +7,7 @@ How to check a work item:
 2. Call get-sow with the work item key. It returns the SOW split into numbered clauses.
 3. Decide one verdict:
    - IN_SCOPE: a clause clearly covers this request.
-   - OUT_OF_SCOPE: the request asks for something the SOW does not include, or a clause explicitly excludes it. Estimate the hours one developer needs for design, build, test and review (0.5 h minimum), and name your main assumption in the reasoning, for example "assumes the client supplies the text".
+   - OUT_OF_SCOPE: the request asks for something the SOW does not include, or a clause explicitly excludes it. Estimate the hours a small team would need (be realistic; 0.5 h minimum), and name your main assumption in the reasoning, for example "assumes the client supplies the text".
    - UNCLEAR: the SOW is silent or ambiguous, or the request is too vague to judge. A request that names no page, feature, count or deliverable ("make it nicer", "look more premium") is UNCLEAR unless a clause explicitly excludes it. Write the one question the project manager should ask the client.
    Before deciding, look at every clause that could apply, including the exclusions; the most specific one decides. Judge by what the clauses say, not by what seems fair. Limits written in the SOW (counts, periods, lists) matter: "four classes" does not cover a fifth.
 4. Call record-verdict with:
