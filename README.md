@@ -65,7 +65,7 @@ Jira work item ──> Rovo agent "Tollgate Scope Guard"
 
 Scopes: `read:jira-work`, `write:jira-work`, `read:page:confluence`, `write:page:confluence` and `read:space:confluence` (only for the sample-data button), `storage:app`.
 
-Privacy: Tollgate stores no personal data. See [PRIVACY.md](PRIVACY.md).
+Privacy: Tollgate stores no account ids, names or emails of its own; verdicts quote the work item text. See [PRIVACY.md](PRIVACY.md).
 
 ## Evaluation (42 requests, two scope documents)
 

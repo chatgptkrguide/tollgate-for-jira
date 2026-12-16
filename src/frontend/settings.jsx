@@ -60,7 +60,8 @@ const SampleData = ({ onDone }) => {
   const [result, setResult] = useState(null);
   const run = async (kind) => {
     setBusy(kind);
-    const r = await invoke('addSample', { kind });
+    // A rejected call must not leave both buttons stuck on "Adding…".
+    const r = await invoke('addSample', { kind }).catch((e) => ({ ok: false, error: `${e.message}. Reload the page and try again.` }));
     setBusy(null);
     setResult(r);
     if (r.ok) onDone();

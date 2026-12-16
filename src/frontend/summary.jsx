@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'; // eslint-disable-line no-un
 import ForgeReconciler, {
   Box, Button, DynamicTable, Heading, Inline, Link, Lozenge, SectionMessage, Spinner, Stack, Text,
 } from '@forge/react';
-import { invoke } from '@forge/bridge';
+import { invoke, rovo } from '@forge/bridge';
 
 const LOZENGE = {
   IN_SCOPE: { appearance: 'success', label: 'In scope' },
@@ -31,9 +31,23 @@ function headline({ total, unchecked, outOfScope, notBilled }) {
   if (!total) return 'No requests in this period yet';
   if (unchecked.length === total) return 'Nothing checked yet: check a work item to see totals';
   if (notBilled.count) return `${notBilled.amountText} of extra work is not billed yet`;
-  if (outOfScope.count) return 'All extra work has a change request';
+  if (outOfScope.count) return unchecked.length ? 'All extra work found so far has a change request' : 'All extra work has a change request';
   return 'No out-of-scope work found so far';
 }
+
+// Hands the unchecked requests to the agent, which checks up to five and ends with one table.
+const checkUnchecked = (projectKey) => {
+  try {
+    rovo.open({
+      type: 'forge',
+      agentKey: 'tollgate-agent',
+      agentName: 'Tollgate Scope Guard',
+      prompt: `Check the requests in ${projectKey} that are not checked yet`,
+    });
+  } catch {
+    // Rovo is off on this site: the button simply does nothing.
+  }
+};
 
 const App = () => {
   const [days, setDays] = useState(30);
@@ -95,6 +109,11 @@ const App = () => {
           {' '}{data.inScope} in scope, {data.unclear.length} unclear, {data.unchecked.length} not checked, out of {plural(data.total, 'request')}.
         </Text>
         {data.unclear.length ? <Text size="small" color="color.text.subtle">Unclear requests need a question to the requester before anyone starts work: {data.unclear.join(', ')}.</Text> : null}
+        {data.unchecked.length && data.configured ? (
+          <Box>
+            <Button onClick={() => checkUnchecked(data.projectKey)}>{`Check ${plural(Math.min(data.unchecked.length, 5), 'request')} not checked yet`}</Button>
+          </Box>
+        ) : null}
       </Stack>
 
       <Box>

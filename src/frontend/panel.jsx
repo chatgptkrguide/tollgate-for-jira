@@ -73,6 +73,8 @@ const App = () => {
   const watch = (prevCheckedAt, everyMs = 4000, maxTries = 60, visible = true) => {
     stopWatching();
     setWatching(visible);
+    // Keep listening, but give the button back after 30 s in case the user closed Rovo without confirming.
+    if (visible) setTimeout(() => setWatching(false), 30000);
     let tries = 0;
     timer.current = setInterval(async () => {
       tries += 1;
@@ -107,7 +109,13 @@ const App = () => {
     }
   }, []);
 
-  if (loadError) return <SectionMessage appearance="error" title="Tollgate could not load"><Text>{loadError}</Text></SectionMessage>;
+  if (loadError) {
+    return (
+      <SectionMessage appearance="error" title="Tollgate could not load">
+        <Text>Reload the page. If this stays, check that Tollgate is installed in both Jira and Confluence. ({loadError})</Text>
+      </SectionMessage>
+    );
+  }
   if (!state) return <Spinner label="Loading scope check" />;
 
   if (!state.configured) {
@@ -135,7 +143,7 @@ const App = () => {
         {rovoOn ? (
           <Stack space="space.050">
             <Box><Button appearance="primary" onClick={() => check(false)}>Check scope</Button></Box>
-            <Text size="small" color="color.text.subtle">Or open Agents › Tollgate Scope Guard on this work item. This panel updates when the agent saves its verdict.</Text>
+            <Text size="small" color="color.text.subtle">Or open Agents › Tollgate Scope Guard on this work item. This panel updates on its own after you press Confirm in Rovo.</Text>
           </Stack>
         ) : <NoRovo />}
       </Stack>

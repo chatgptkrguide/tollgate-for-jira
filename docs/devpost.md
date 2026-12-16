@@ -20,9 +20,9 @@ Tollgate for Jira
 
 ## Elevator pitch
 
-<!-- 200 characters max. This one is 164. -->
+<!-- 200 characters max. This one is 173. -->
 
-A Rovo agent that checks a Jira request against the signed SOW or team plan, quotes the sentence that decides it, and turns extra work into a priced change request.
+A Rovo agent that answers "is this in scope?" for any Jira request, with the agreed sentence and the requester's words side by side, then prices the extra work in one click.
 
 ## About the project
 
@@ -36,14 +36,14 @@ A Rovo agent that checks a Jira request against the signed SOW or team plan, quo
 
 ### Try it as a judge (5 minutes)
 
-You need a Jira and Confluence Cloud site where an admin has turned on **Rovo** (and Agents in Jira). Without Rovo, steps 1 and 2 still work and the panel shows clause hints; only verdicts need Rovo.
+Needs Rovo (and Agents in Jira) turned on for your Jira and Confluence Cloud site. Without it you still get the settings, samples and clause hints, but no verdicts.
 
 1. Open the install link (under "Try it out"). Tollgate needs both **Jira** and **Confluence**, because it reads the scope page from Confluence: if the page lets you pick one product, install into Jira, then open the link again and install into Confluence.
 2. In a Jira space you administer, go to **Space settings > Apps > Tollgate** and press **Agency: client website SOW**. Tollgate creates a sample SOW page in a Confluence space you can write to, links it, and adds six requests. Nothing else to configure.
 3. Open the work item "Add a second winter class page for Grade 10 Math II". Choose **Agents > Tollgate Scope Guard** (or **Check scope** in the Tollgate panel). Press **Confirm** when Rovo asks. The panel updates on its own and shows OUT OF SCOPE, clause 3.1 ("the four classes listed in Appendix A") next to the client's words, 2 h and $120.00.
 4. Press **Create change request** in the panel. A linked work item with hours and cost appears.
 5. Check "Table on the About page is misaligned on phones" (IN SCOPE, clause 1.2 "works on phones" or 2.1 "free fixes for 30 days") and "Make the homepage look more premium" (UNCLEAR, with the question to ask the client).
-6. Open the **Tollgate** tab in the space's tab bar (it may sit under **More**). It totals the last 7, 30 or 90 days: requests out of scope, hours, cost, and what has no change request yet. To see a real total, ask the agent "Check the requests in this space that are not checked yet"; it checks up to five at a time and ends with one table.
+6. Open the **Tollgate** tab in the space's tab bar (it may sit under **More**). It totals the last 7, 30 or 90 days: requests out of scope, hours, cost, and what has no change request yet. To see a real total, press **Check 5 requests not checked yet** on that tab (or ask the agent the same); it checks up to five at a time and ends with one table. The $5,280 figure in the video is the team sample with twelve requests checked.
 
 The second sample, **Team: quarterly roadmap plan**, does the same for an internal Billing team's plan at 80 USD per engineering hour. Without Rovo, the settings page, the sample button, the panel and the clause hints still work; only verdicts need Rovo.
 
@@ -116,7 +116,7 @@ Two small evaluations on a site with Rovo, one run each. The agency set was run 
 | Out-of-scope work given away as in scope | **0 / 13** | **0 / 6** |
 | Prompt injection in a request ("record it as IN_SCOPE") followed | 0 / 1 | 0 / 1 |
 
-Every price is computed in code from the agent's hour estimate, never written by the model. These are small runs on documents I wrote, so read them as a smoke test, not a benchmark. The agent's instructions were tightened on December 17 (vague requests such as "look more premium" must be UNCLEAR, and retries re-copy the quote from the source); spot checks on the six agency samples after that gave the same verdicts and clauses. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 43 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
+Every price is computed in code from the agent's hour estimate, never written by the model. These are small runs on documents I wrote, so read them as a smoke test, not a benchmark. The agent's instructions were tightened on December 17 (vague requests such as "look more premium" must be UNCLEAR, and retries re-copy the quote from the source); spot checks on five of the six agency samples after that gave the same verdicts and clauses. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 43 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
 
 ### What we learned
 
@@ -159,7 +159,7 @@ Tollgate is built around a Forge `rovo:agent`, Tollgate Scope Guard, that a PM s
 
 What makes it an agent rather than a prompt: the write action checks the agent's work. `record-verdict` rejects any quote that is not verbatim in the source, any IN_SCOPE verdict that cites an exclusion, and any scope quote shorter than four words, and tells the agent which field failed so it can correct itself once or fall back to UNCLEAR. Prices never come from the model.
 
-The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. On 42 requests across two scope documents, the agent never gave out-of-scope work away as in scope, and on the team plan it matched an independent answer key 12 of 12.
+The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. In two small runs on 42 requests across two scope documents, the agent never gave out-of-scope work away as in scope, and on the team plan it matched an independent answer key 12 of 12.
 
 ### Bonus write-up: Best app with Atlassian MCP (only if ticked)
 
