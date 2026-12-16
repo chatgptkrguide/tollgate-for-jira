@@ -70,9 +70,9 @@ const App = () => {
     timer.current = null;
     setWatching(false);
   };
-  const watch = (prevCheckedAt, everyMs = 4000, maxTries = 60) => {
+  const watch = (prevCheckedAt, everyMs = 4000, maxTries = 60, visible = true) => {
     stopWatching();
-    setWatching(true);
+    setWatching(visible);
     let tries = 0;
     timer.current = setInterval(async () => {
       tries += 1;
@@ -86,10 +86,11 @@ const App = () => {
     }, everyMs);
   };
   useEffect(() => stopWatching, []);
-  // A judge may start the agent from the work item's Agents button instead of this panel: keep listening quietly.
+  // The agent may be started from the work item's Agents button, and Jira may redraw this panel when the
+  // Rovo pane opens, which loses a watch started by a click. So every panel listens quietly for 5 minutes.
   useEffect(() => {
-    if (state && state.configured && !state.verdict && !timer.current) watch(null, 6000, 50);
-  }, [state?.configured, Boolean(state?.verdict)]);
+    if (state && state.configured && !timer.current) watch(state.verdict?.checkedAt ?? null, 6000, 50, false);
+  }, [state?.configured, state?.verdict?.checkedAt]);
 
   const check = (recheck) => {
     askAgent(state.issueKey, recheck);
