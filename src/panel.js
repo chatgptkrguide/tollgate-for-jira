@@ -40,6 +40,7 @@ resolver.define('getState', async ({ context }) => {
   return {
     issueKey: key,
     configured: Boolean(config?.sowPageId),
+    sowPageUrl: page && config?.sowPageUrl?.startsWith('http') ? config.sowPageUrl : null,
     verdict: verdict ? { ...verdict, amountText: verdict.amount == null ? null : formatMoney(verdict.amount, verdict.currency) } : null,
     sowChanged: Boolean(verdict && page && (page.id !== verdict.sowPageId || page.version !== verdict.sowVersion)),
     draft: hints ? { candidates: hints } : null,

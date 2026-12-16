@@ -2,7 +2,7 @@
 // The same resource renders in two places: the full issue panel and the narrow sidebar (jira:issueContext).
 // The sidebar shows a compact summary so the page does not repeat the whole verdict twice.
 // React must stay in scope: the Forge bundler uses the classic JSX transform.
-import React, { useEffect, useState } from 'react'; // eslint-disable-line no-unused-vars
+import React, { useEffect, useRef, useState } from 'react'; // eslint-disable-line no-unused-vars
 import ForgeReconciler, {
   Box, Button, Inline, Link, Lozenge, SectionMessage, Spinner, Stack, Text, useProductContext,
 } from '@forge/react';
@@ -60,6 +60,42 @@ const App = () => {
   const [loadError, setLoadError] = useState(null);
 
   const load = () => invoke('getState').then(setState).catch((e) => setLoadError(e.message));
+
+  // The agent saves its verdict in another part of the page (Rovo), so the panel cannot hear about it.
+  // While a check may be running, ask again every few seconds until the verdict changes.
+  const timer = useRef(null);
+  const [watching, setWatching] = useState(false);
+  const stopWatching = () => {
+    if (timer.current) clearInterval(timer.current);
+    timer.current = null;
+    setWatching(false);
+  };
+  const watch = (prevCheckedAt, everyMs = 4000, maxTries = 60) => {
+    stopWatching();
+    setWatching(true);
+    let tries = 0;
+    timer.current = setInterval(async () => {
+      tries += 1;
+      const next = await invoke('getState').catch(() => null);
+      if (next && (next.verdict?.checkedAt ?? null) !== prevCheckedAt) {
+        setState(next);
+        stopWatching();
+      } else if (tries >= maxTries) {
+        stopWatching();
+      }
+    }, everyMs);
+  };
+  useEffect(() => stopWatching, []);
+  // A judge may start the agent from the work item's Agents button instead of this panel: keep listening quietly.
+  useEffect(() => {
+    if (state && state.configured && !state.verdict && !timer.current) watch(null, 6000, 50);
+  }, [state?.configured, Boolean(state?.verdict)]);
+
+  const check = (recheck) => {
+    askAgent(state.issueKey, recheck);
+    watch(state.verdict?.checkedAt ?? null);
+  };
+
   useEffect(() => {
     load();
     // Older hosts may not answer isRovoEnabled; assume Rovo is on rather than hide the buttons.
@@ -97,8 +133,8 @@ const App = () => {
         ) : null}
         {rovoOn ? (
           <Stack space="space.050">
-            <Box><Button appearance="primary" onClick={() => askAgent(state.issueKey, false)}>Check scope</Button></Box>
-            <Text size="small" color="color.text.subtle">Or open Agents › Tollgate Scope Guard on this work item.</Text>
+            <Box><Button appearance="primary" onClick={() => check(false)}>Check scope</Button></Box>
+            <Text size="small" color="color.text.subtle">Or open Agents › Tollgate Scope Guard on this work item. This panel updates when the agent saves its verdict.</Text>
           </Stack>
         ) : <NoRovo />}
       </Stack>
@@ -122,7 +158,11 @@ const App = () => {
       {/* Verdict on its own line so the badge is never cut off in the narrow sidebar */}
       <Stack space="space.050">
         <Box><Lozenge appearance={look.appearance} isBold>{look.label}</Lozenge></Box>
-        <Text size="small" color="color.text.subtle">{clause}</Text>
+        <Text size="small" color="color.text.subtle">
+          {clause}
+          {state.sowPageUrl && !compact ? ' · ' : null}
+          {state.sowPageUrl && !compact ? <Link href={state.sowPageUrl} openNewTab>Open the SOW</Link> : null}
+        </Text>
       </Stack>
 
       {v.verdict === 'OUT_OF_SCOPE' && v.amountText ? (
@@ -152,7 +192,7 @@ const App = () => {
           {v.verdict === 'OUT_OF_SCOPE' && !v.changeRequestKey ? (
             <Button appearance="primary" onClick={createCr} isDisabled={busy}>{busy ? 'Creating…' : 'Create change request'}</Button>
           ) : null}
-          {rovoOn ? <Button appearance="subtle" onClick={() => askAgent(state.issueKey, true)}>Check again</Button> : null}
+          {rovoOn ? <Button appearance="subtle" onClick={() => check(true)} isDisabled={watching}>{watching ? 'Waiting for the agent…' : 'Check again'}</Button> : null}
         </Inline>
       </Stack>
 

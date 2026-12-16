@@ -26,6 +26,15 @@ const head = {
   ],
 };
 
+// The one number that matters first; the empty cases say what to do next instead of sounding finished.
+function headline({ total, unchecked, outOfScope, notBilled }) {
+  if (!total) return 'No requests in this period yet';
+  if (unchecked.length === total) return 'Nothing checked yet: check a work item to see totals';
+  if (notBilled.count) return `${notBilled.amountText} of extra work is not billed yet`;
+  if (outOfScope.count) return 'All extra work has a change request';
+  return 'No out-of-scope work found so far';
+}
+
 const App = () => {
   const [days, setDays] = useState(30);
   const [data, setData] = useState(null);
@@ -79,7 +88,7 @@ const App = () => {
 
       {/* The one number that matters: extra work with a verdict but no change request, which is still being given away. */}
       <Stack space="space.050">
-        <Heading as="h1">{notBilled.count ? `${notBilled.amountText} of extra work is not billed yet` : 'All extra work has a change request'}</Heading>
+        <Heading as="h1">{headline(data)}</Heading>
         <Text>
           {plural(outOfScope.count, 'request')} out of scope ({outOfScope.hours} h, {outOfScope.amountText})
           {notBilled.count ? `; ${notBilled.count} without a change request` : ''}.

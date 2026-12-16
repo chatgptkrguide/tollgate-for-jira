@@ -13,7 +13,7 @@ async function ensureSamplePage(sample) {
   const spaces = await listSpaces();
   if (!spaces.length) throw new Error('No Confluence space found. Create a space in Confluence first, then try again.');
   let lastError;
-  for (const space of spaces.slice(0, 10)) {
+  for (const space of spaces) {
     try {
       const existing = await findPageByTitle(space.id, sample.title);
       if (existing) return { ...existing, spaceName: space.name, reused: true };
@@ -23,12 +23,16 @@ async function ensureSamplePage(sample) {
       lastError = err; // no write access in this space: try the next one
     }
   }
-  throw new Error(`Could not create the sample page in any space you can see (${lastError?.message ?? 'unknown error'}).`);
+  console.error('Sample page not created', lastError?.status ?? '', lastError?.message);
+  throw new Error('You need permission to add pages in at least one Confluence space. Ask a Confluence admin for it, or create a space of your own, then press the button again.');
 }
 
 export async function addSampleData(projectKey, kind = 'agency') {
   const sample = SAMPLES[kind];
   if (!sample) throw new Error(`Unknown sample "${kind}".`);
+  // Check the work item type before anything is written, so a failure leaves the space as it was.
+  const typeId = await pickRequestType(projectKey);
+  if (!typeId) throw new Error('This space has no work item type for requests. Use a Jira space that has Task (or another standard type).');
   const page = await ensureSamplePage(sample);
   const read = await readConfluencePage(page.id);
   const pageUrl = page.base && page.webui ? `${page.base}${page.webui}` : page.id;
@@ -47,7 +51,6 @@ export async function addSampleData(projectKey, kind = 'agency') {
   await saveConfig(projectKey, config);
 
   const have = await projectSummaries(projectKey);
-  const typeId = await pickRequestType(projectKey);
   const created = [];
   for (const r of sample.requests) {
     if (have.has(r.summary)) continue;

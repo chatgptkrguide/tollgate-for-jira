@@ -9,6 +9,7 @@ modules:
         - Check the scope of this work item and price it if it is extra work
         - Create a change request for this work item
         - How much out-of-scope work came in this month, and what is not billed yet?
+        - Check the requests in this space that are not checked yet
       actions:
         - get-scope-summary
         - get-work-item
