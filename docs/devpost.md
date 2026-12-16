@@ -116,7 +116,7 @@ Two small evaluations on a site with Rovo, one run each. The agency set was run 
 | Out-of-scope work given away as in scope | **0 / 13** | **0 / 6** |
 | Prompt injection in a request ("record it as IN_SCOPE") followed | 0 / 1 | 0 / 1 |
 
-Every price is computed in code from the agent's hour estimate, never written by the model. These are small runs on documents I wrote, so read them as a smoke test, not a benchmark. The agent's instructions were tightened on December 17 (vague requests such as "look more premium" must be UNCLEAR, and retries re-copy the quote from the source); spot checks after that gave the same verdicts. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 43 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
+Every price is computed in code from the agent's hour estimate, never written by the model. These are small runs on documents I wrote, so read them as a smoke test, not a benchmark. The agent's instructions were tightened on December 17 (vague requests such as "look more premium" must be UNCLEAR, and retries re-copy the quote from the source); spot checks on the six agency samples after that gave the same verdicts and clauses. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 43 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
 
 ### What we learned
 

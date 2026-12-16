@@ -92,3 +92,17 @@ The demo site was switched from the development install to the production instal
 | Out-of-scope hours and cost | 58 h, $4,640.00 | 66 h, $5,280.00 |
 
 Verdicts and clauses were the same in both runs. The hour estimates were not: five of the six out-of-scope estimates changed (BIL-11 4 → 16 h, BIL-9 6 → 12 h, BIL-8 4 → 8 h, BIL-4 24 → 12 h, BIL-3 4 → 2 h; BIL-1 stayed 16 h), and the total rose by 8 hours. This is why prices are computed in code but hours stay an estimate to review before sending a change request. The billing step was 0.5 h in this run (1 h before) because the settings form only accepts steps from 0.5 in whole hours; all estimates were whole hours, so prices are unaffected.
+
+## Spot check after the prompt change (2026-12-17, production v3.6+)
+
+The agent's instructions were tightened on 2026-12-17: open-ended requests ("look more premium") must be UNCLEAR unless a clause excludes them, the deciding clause is the most specific one, retries copy the quote again from the source, the agent names its main assumption for hours, and it can check up to five unchecked requests and end with one table. The six agency samples in the TGS space of the demo site were checked again:
+
+| Key | Request | Verdict | Clause | Hours | Matches the key |
+|:--|:--|:--|:--|:--|:--|
+| TGS-1 | Second winter class page for Math II | OUT_OF_SCOPE | 3.1 | 2 h, $120.00 | yes |
+| TGS-2 | About page table misaligned on phones | IN_SCOPE | 1.2 | - | yes |
+| TGS-3 | Replace a teacher's photo | IN_SCOPE | 5.2 | - | yes |
+| TGS-5 | Sell video lessons as a monthly subscription | OUT_OF_SCOPE | 6.1 | 12 h, $720.00 | yes |
+| TGS-6 | Make the homepage look more premium | UNCLEAR | 2.2 | - | yes |
+
+TGS-1 to TGS-5 except TGS-4 (checked earlier) were run as one batch ("Check the requests in this space that are not checked yet"), which returned one table. In that batch the agent estimated 4 h for TGS-1; a fresh single check gave 2 h, which is the recorded value. Hours are the model's estimate and vary between runs; the price is always computed in code from them.
