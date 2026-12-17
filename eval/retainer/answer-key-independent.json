@@ -1,0 +1,14 @@
+[
+{"id":"R01","expected":"UNCLEAR","clause":"2.4","alsoAcceptable":["OUT_OF_SCOPE"],"why":"Clinic info is content under 2.4, but a fifth location with working bookings needs new calendar and clinic setup, which edges into new features under 6.1, and the contract does not mention adding clinics."},
+{"id":"R02","expected":"IN_SCOPE","clause":"2.4","alsoAcceptable":[],"why":"A name spelling and a phone number are text edits on an existing screen, one content change under 2.4 and 2.5."},
+{"id":"R03","expected":"OUT_OF_SCOPE","clause":"6.3","alsoAcceptable":[],"why":"A new integration with a practice management system is explicitly excluded by 6.3."},
+{"id":"R04","expected":"IN_SCOPE","clause":"2.5","alsoAcceptable":["UNCLEAR"],"why":"Several edits to one screen requested together count as one change under 2.5, so this is the 8th of 8, though 'small' in 2.3 could be argued against 12 price edits."},
+{"id":"R05","expected":"IN_SCOPE","clause":"1.1","alsoAcceptable":[],"why":"A crash on a flow that worked at handover is a defect under 1.1."},
+{"id":"R06","expected":"UNCLEAR","clause":"6.1","alsoAcceptable":["OUT_OF_SCOPE"],"why":"The hours change is in scope under 2.4 but the new dropdown is a new form field excluded by 6.1, so the request must be split before it can get one verdict."},
+{"id":"R07","expected":"OUT_OF_SCOPE","clause":"6.1","alsoAcceptable":[],"why":"The requester misquotes 6.1, which excludes new features however small, and a waitlist with text messages is a new feature."},
+{"id":"R08","expected":"UNCLEAR","clause":"1.3","alsoAcceptable":["OUT_OF_SCOPE"],"why":"1.3 and 1.2 cover publicly released OS versions only, so a beta is not clearly covered or excluded."},
+{"id":"R09","expected":"IN_SCOPE","clause":"1.4","alsoAcceptable":[],"why":"Patching a critical vulnerability in a third-party library is a security patch under 1.4."},
+{"id":"R10","expected":"OUT_OF_SCOPE","clause":"6.2","alsoAcceptable":[],"why":"Restyling to a new brand and a new app icon is a redesign and new branding, excluded by 6.2."},
+{"id":"R11","expected":"OUT_OF_SCOPE","clause":"6.1","alsoAcceptable":["UNCLEAR"],"why":"The app never blocked this, so it is not a defect under 1.1; blocking it changes how booking works, which 6.1 excludes, unless the handover document says otherwise."},
+{"id":"R12","expected":"UNCLEAR","clause":null,"alsoAcceptable":["OUT_OF_SCOPE"],"why":"A patient data export is not listed as covered or excluded anywhere, so it falls outside the 1.x list but no clause addresses it directly."}
+]

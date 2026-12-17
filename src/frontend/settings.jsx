@@ -69,17 +69,18 @@ const SampleData = ({ onDone }) => {
   return (
     <Stack space="space.100">
       <Heading as="h3">Try it with sample data</Heading>
-      <Text>No scope document yet? Add a fictional one to Confluence, link it here and add six requests to this space.</Text>
+      <Text>No scope document yet? Add a fictional one to Confluence, link it here and add its sample requests to this space.</Text>
       <Inline space="space.100" shouldWrap>
         <Button onClick={() => run('agency')} isDisabled={Boolean(busy)}>{busy === 'agency' ? 'Adding…' : 'Agency: client website SOW'}</Button>
         <Button onClick={() => run('team')} isDisabled={Boolean(busy)}>{busy === 'team' ? 'Adding…' : 'Team: quarterly roadmap plan'}</Button>
+        <Button onClick={() => run('retainer')} isDisabled={Boolean(busy)}>{busy === 'retainer' ? 'Adding…' : 'Retainer: app maintenance'}</Button>
       </Inline>
-      <Text size="small" color="color.text.subtle">The agency sample prices extra work for a client. The team sample costs requests that fall outside an agreed quarterly plan. Each button links this space to its own sample page, so pressing the other one later re-links the space and older verdicts show as out of date.</Text>
+      <Text size="small" color="color.text.subtle">The agency sample prices extra work for a client (6 requests). The team sample costs requests outside an agreed quarterly plan (6). The retainer sample checks a monthly maintenance contract (12). Each button links this space to its own sample page, so pressing the other one later re-links the space and older verdicts show as out of date.</Text>
       {result && !result.ok ? <SectionMessage appearance="error"><Text>{result.error}</Text></SectionMessage> : null}
       {result?.ok ? (
         <SectionMessage appearance="success" title={result.page.reused ? 'Sample SOW linked' : `Sample SOW created in "${result.page.space}"`}>
           <Text><Link href={result.page.url} openNewTab>{result.page.title}</Link></Text>
-          <Text>{result.created.length ? `Added ${result.created.length} requests: ${result.created.map((c) => c.key).join(', ')}.` : 'The sample requests were already in this project.'} Open one and choose Agents, then Tollgate Scope Guard. Check all six to see the totals in the space's Tollgate tab.</Text>
+          <Text>{result.created.length ? `Added ${result.created.length} requests: ${result.created.map((c) => c.key).join(', ')}.` : 'The sample requests were already in this project.'} Open one and choose Agents, then Tollgate Scope Guard. Then press Check 5 requests not checked yet on the space's Tollgate tab to see the totals.</Text>
         </SectionMessage>
       ) : null}
     </Stack>

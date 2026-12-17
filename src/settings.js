@@ -59,7 +59,7 @@ resolver.define('addSample', async ({ payload, context }) => {
   const projectKey = context.extension?.project?.key;
   if (!(await canAdminister(projectKey))) return { ok: false, error: 'Only project admins can add sample data.' };
   try {
-    return { ok: true, ...(await addSampleData(projectKey, payload?.kind === 'team' ? 'team' : 'agency')) };
+    return { ok: true, ...(await addSampleData(projectKey, ['team', 'retainer'].includes(payload?.kind) ? payload.kind : 'agency')) };
   } catch (err) {
     console.error('Tollgate sample data failed', err.status ?? '', err.message);
     return { ok: false, error: err.message };

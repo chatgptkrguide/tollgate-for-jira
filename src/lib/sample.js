@@ -51,16 +51,20 @@ export async function addSampleData(projectKey, kind = 'agency') {
   await saveConfig(projectKey, config);
 
   const have = await projectSummaries(projectKey);
+  // Four at a time: a 12-request sample stays well inside the resolver time limit, and the order stays readable.
   const created = [];
-  for (const r of sample.requests) {
-    if (have.has(r.summary)) continue;
-    const issue = await createIssue({
-      project: { key: projectKey },
-      issuetype: { id: typeId },
-      summary: r.summary,
-      description: paragraphDoc(r.description),
-    });
-    created.push({ key: issue.key, summary: r.summary });
+  const todo = sample.requests.filter((r) => !have.has(r.summary));
+  for (let i = 0; i < todo.length; i += 4) {
+    const batch = await Promise.all(todo.slice(i, i + 4).map(async (r) => {
+      const issue = await createIssue({
+        project: { key: projectKey },
+        issuetype: { id: typeId },
+        summary: r.summary,
+        description: paragraphDoc(r.description),
+      });
+      return { key: issue.key, summary: r.summary };
+    }));
+    created.push(...batch);
   }
   return { page: { title: read.title, url: pageUrl, space: page.spaceName, reused: page.reused }, config, created };
 }

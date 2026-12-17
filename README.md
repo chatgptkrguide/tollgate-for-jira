@@ -48,7 +48,7 @@ Jira work item ──> Rovo agent "Tollgate Scope Guard"
               issue panel, sidebar, Tollgate tab (UI Kit) <── Forge app storage
 ```
 
-- **Quote guard.** `record-verdict` normalizes whitespace and quotation marks, then requires the SOW quote (at least four words) to appear in one clause and the request quote to appear in the work item. It also checks meaning: an IN_SCOPE verdict cannot cite a clause from the exclusions section. Otherwise it refuses to save and tells the agent which field failed. The agent may retry once, or must answer UNCLEAR.
+- **Quote guard.** `record-verdict` normalizes whitespace and quotation marks, then requires the SOW quote (at least four words) to appear in one clause and the request quote to appear in the work item. It also checks meaning: an IN_SCOPE verdict cannot cite a clause from the exclusions section. Otherwise it refuses to save and tells the agent which field failed. The agent may retry once, or must answer UNCLEAR. The panel then shows **Quotes verified** and how many drafts were sent back first, and the Tollgate tab counts them for the space, so you can see that code, not the model, had the last word.
 - **Prices in code.** The model estimates hours. Code rounds up to the billing step and multiplies by the rate.
 - **Stale check.** Each verdict stores the Confluence page version it was made against.
 - **Verdicts users cannot edit.** Verdicts and prices are kept in Forge app storage, which users cannot write. The Jira issue property `tollgate.verdict` is only a public copy without prices, and the app never reads it back.

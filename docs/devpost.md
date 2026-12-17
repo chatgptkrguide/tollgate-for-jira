@@ -68,7 +68,8 @@ Tollgate links a Jira space to its agreed scope: a client SOW or a team's quarte
 
 Around the agent:
 
-- **Batch check:** ask the agent to check the requests in a space that are not checked yet. It reads the scope once, checks up to five work items, and ends with one table of verdicts, clauses, hours and prices.
+- **Batch check:** press **Check 5 requests not checked yet** on the Tollgate tab, or ask the agent. It reads the scope once, checks up to five work items, and ends with one table of verdicts, clauses, hours and prices.
+- **Model proposes, code verifies:** before a verdict is saved, Tollgate's code checks that both quotes appear word for word in the scope page and the work item, and that an in-scope verdict does not lean on an exclusion. If not, it sends the draft back to the agent with the field that failed. The panel shows **Quotes verified** and how many drafts were sent back; the Tollgate tab counts them for the whole space.
 - **The panel follows the agent:** after you confirm in Rovo, the verdict, both quotes and the price appear in the panel without reloading, with a link to the scope page.
 - **Tollgate tab** on each space: a headline such as "$5,280.00 of extra work is not billed yet" (the team sample), with every request, verdict, clause and amount. Ask the agent "How much out-of-scope work came in this month?" and it gives the same totals in chat.
 - **Clause hints without AI:** new work items get the likely clauses from a keyword match, so the PM sees them before running a check.
