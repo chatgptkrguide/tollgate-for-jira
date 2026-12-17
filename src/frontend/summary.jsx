@@ -1,6 +1,6 @@
 // Tollgate project page (UI Kit): what came in, what was extra, and how much extra work has no change request yet.
 // React must stay in scope: the Forge bundler uses the classic JSX transform.
-import React, { useEffect, useState } from 'react'; // eslint-disable-line no-unused-vars
+import React, { useEffect, useRef, useState } from 'react'; // eslint-disable-line no-unused-vars
 import ForgeReconciler, {
   Box, Button, DynamicTable, Heading, Inline, Link, Lozenge, SectionMessage, Spinner, Stack, Text,
 } from '@forge/react';
@@ -53,6 +53,29 @@ const App = () => {
   const [days, setDays] = useState(30);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
+  const [watching, setWatching] = useState(false);
+  const timer = useRef(null);
+  useEffect(() => () => clearInterval(timer.current), []);
+
+  // After handing requests to the agent, follow the verdicts in as they are saved (up to 4 minutes).
+  const checkAndFollow = () => {
+    checkUnchecked(data.projectKey);
+    const target = (data.guard?.checked ?? 0) + Math.min(5, data.unchecked.length);
+    let tries = 0;
+    clearInterval(timer.current);
+    setWatching(true);
+    // Give the button back after a minute in case Rovo was closed without confirming; the tab keeps listening.
+    setTimeout(() => setWatching(false), 60000);
+    timer.current = setInterval(async () => {
+      tries += 1;
+      const next = await invoke('getSummary', { days }).catch(() => null);
+      if (next && !next.error) setData(next);
+      if (tries >= 40 || (next?.guard?.checked ?? 0) >= target) {
+        clearInterval(timer.current);
+        setWatching(false);
+      }
+    }, 6000);
+  };
 
   useEffect(() => {
     setData(null);
@@ -116,7 +139,7 @@ const App = () => {
         ) : null}
         {data.unchecked.length && data.configured ? (
           <Box>
-            <Button onClick={() => checkUnchecked(data.projectKey)}>{`Check ${plural(Math.min(data.unchecked.length, 5), 'request')} not checked yet`}</Button>
+            <Button onClick={checkAndFollow} isDisabled={watching}>{watching ? 'Checking: this tab updates as verdicts are saved' : `Check ${plural(Math.min(data.unchecked.length, 5), 'request')} not checked yet`}</Button>
           </Box>
         ) : null}
       </Stack>

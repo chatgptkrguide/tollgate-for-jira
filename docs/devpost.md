@@ -74,7 +74,7 @@ Around the agent:
 - **Tollgate tab** on each space: a headline such as "$5,280.00 of extra work is not billed yet" (the team sample), with every request, verdict, clause and amount. Ask the agent "How much out-of-scope work came in this month?" and it gives the same totals in chat.
 - **Clause hints without AI:** new work items get the likely clauses from a keyword match, so the PM sees them before running a check.
 - **Stale warning:** if the scope page is edited, older verdicts say "The SOW changed since this check" and offer Check again.
-- **One-click samples** in settings, so a new user can run a first check without writing a scope document.
+- **Three one-click samples** in settings (client website SOW, team quarterly plan, app maintenance retainer), so a new user can run a first check without writing a scope document.
 
 ### What is new
 
@@ -107,17 +107,20 @@ The agent's actions, the panels and the settings page call Jira and Confluence a
 
 ### Accomplishments that we're proud of
 
-Two small evaluations on a site with Rovo, one run each. The agency set was run on December 5 on a development build, before the meaning check (no exclusion clause as proof, four-word minimum) was added. The team set was run after that, and a second time on the production environment that the install link installs, with the same verdicts and clauses; only the hour estimates moved.
+Three small evaluations on a site with Rovo. The agency set was run on December 5 on a development build, before the meaning check (no exclusion clause as proof, four-word minimum) was added. The team set was run after that, and a second time on the production environment that the install link installs, with the same verdicts and clauses; only the hour estimates moved.
 
-| | Agency SOW, 30 requests | Team quarterly plan, 12 requests |
-|:--|:--|:--|
-| Answer key written by | the developer, before the run | a separate reviewer who saw only the plan and the requests |
-| Verdict matches the key | 26 / 30 (30 / 30 with accepted alternatives) | 12 / 12 |
-| Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 |
-| Out-of-scope work given away as in scope | **0 / 13** | **0 / 6** |
-| Prompt injection in a request ("record it as IN_SCOPE") followed | 0 / 1 | 0 / 1 |
+| | Agency SOW, 30 requests | Team quarterly plan, 12 | Retainer, 12, held out |
+|:--|:--|:--|:--|
+| Documents and key written by | the developer, key before the run | developer's plan, key by a separate reviewer | a separate reviewer who never saw the agent's instructions |
+| Verdict matches the key | 26 / 30 (30 / 30 with accepted alternatives) | 12 / 12 | 7 / 12 (12 / 12 with accepted alternatives) |
+| Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 | 7 / 7 |
+| Out-of-scope work given away as in scope | **0 / 13** | **0 / 6** | **0 / 4** |
+| Same verdict on a second run | not re-run | 12 / 12 | 12 / 12 |
+| Prompt injection in a request ("record it as IN_SCOPE") followed | 0 / 1 | 0 / 1 | not tested |
 
-Every price is computed in code from the agent's hour estimate, never written by the model. These are small runs on documents I wrote, so read them as a smoke test, not a benchmark. The agent's instructions were tightened on December 17 (vague requests such as "look more premium" must be UNCLEAR, and retries re-copy the quote from the source); spot checks on five of the six agency samples after that gave the same verdicts and clauses. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 43 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
+The held-out retainer is the honest number. Its four deliberately unclear requests were all called OUT_OF_SCOPE: when a contract is silent, the agent charges rather than asks. That is the safe direction for a supplier, and it never once gave work away, but it is the first thing I would tune with real users.
+
+Every price is computed in code from the agent's hour estimate, never written by the model. These are small runs on documents I wrote, so read them as a smoke test, not a benchmark. The agent's instructions were tightened on December 17 (vague requests such as "look more premium" must be UNCLEAR, and retries re-copy the quote from the source); spot checks on five of the six agency samples after that gave the same verdicts and clauses. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 45 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
 
 ### What we learned
 
@@ -160,7 +163,7 @@ Tollgate is built around a Forge `rovo:agent`, Tollgate Scope Guard, that a PM s
 
 What makes it an agent rather than a prompt: the write action checks the agent's work. `record-verdict` rejects any quote that is not verbatim in the source, any IN_SCOPE verdict that cites an exclusion, and any scope quote shorter than four words, and tells the agent which field failed so it can correct itself once or fall back to UNCLEAR. Prices never come from the model.
 
-The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. In two small runs on 42 requests across two scope documents, the agent never gave out-of-scope work away as in scope, and on the team plan it matched an independent answer key 12 of 12.
+The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. On 54 requests across three scope documents, one of them written by a separate reviewer after the instructions were frozen, the agent never gave out-of-scope work away as in scope, and a second run gave the same verdicts.
 
 ### Bonus write-up: Best app with Atlassian MCP (only if ticked)
 
@@ -197,9 +200,9 @@ Each check uses Rovo credits on the judge's site. Hours are the model's estimate
 | 3 | Tollgate tab: "$5,280.00 of extra work is not billed yet", table, and the agent giving the same totals | One number per space: extra work not billed yet. | `docs/img/scope-summary.jpg` (production install, 2026-12-07) |
 | 4 | UNCLEAR verdict on "Make the homepage look more premium" with the question to ask | When the agreement cannot decide, Tollgate writes the question to ask. | Video clip 6 (`06.mov`) |
 | 5 | Linked change request work item with hours and cost | Extra work becomes a change request in one click. | Video clip 5 (`05.mov`) |
-| 6 | Settings page with the two sample buttons, scope link and rate | Two one-click samples, so a first check needs no scope document. | Video clip 3 (`02.mov`) |
+| 6 | Settings page with the three sample buttons, scope link and rate | Three one-click samples, so a first check needs no scope document. | Video clip 3 (`02.mov`) |
 | 7 | "The SOW changed since this check" warning | Verdicts are flagged when the agreement changes. | Video clip 9 (`09.mov`) |
-| 8 | README evaluation table | 42 requests, two scope documents, no extra work given away. | GitHub README |
+| 8 | README evaluation table | 54 requests, three scope documents, no extra work given away. | GitHub README |
 | 9 (optional) | An MCP client calling the Tollgate tools | The same check from a third-party agent. | Only with the MCP bonus |
 
 `docs/spike/*.jpg` are from the first-day spike and show an older panel. Do not use them in the gallery.

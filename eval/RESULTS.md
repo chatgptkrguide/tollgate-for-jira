@@ -106,3 +106,36 @@ The agent's instructions were tightened on 2026-12-17: open-ended requests ("loo
 | TGS-6 | Make the homepage look more premium | UNCLEAR | 2.2 | - | yes |
 
 TGS-1 to TGS-5 except TGS-4 (checked earlier) were run as one batch ("Check the requests in this space that are not checked yet"), which returned one table. In that batch the agent estimated 4 h for TGS-1; a fresh single check gave 2 h, which is the recorded value. Hours are the model's estimate and vary between runs; the price is always computed in code from them.
+
+## Held-out retainer (2026-12-17, production 3.12.0)
+
+A third document written by a separate reviewer (a different AI session) that was told not to open the agent's instructions. It wrote a 28-clause maintenance retainer for a fictional dental clinic chain, twelve requests (some chatty, one with two asks, one misquoting the contract, one about a beta OS) and the answer key, all before any run. The agent's instructions were not changed after the set was written.
+
+- **Files:** [`retainer/sow-smile-lane.html`](retainer/sow-smile-lane.html), [`retainer/requests.json`](retainer/requests.json), [`retainer/answer-key-independent.json`](retainer/answer-key-independent.json)
+- **Run 1:** the Tollgate tab's "Check 5 requests not checked yet" button, three conversations; every write confirmed in Rovo. [`results-2026-12-17-run1.tsv`](retainer/results-2026-12-17-run1.tsv)
+- **Run 2:** new conversations, "Check again the scope of …" for all twelve. [`results-2026-12-17-run2.tsv`](retainer/results-2026-12-17-run2.tsv)
+- Graded with `node eval/retainer/grade.mjs eval/retainer/results-2026-12-17-run1.tsv`
+
+| Measure | Run 1 | Run 2 |
+|:--|:--|:--|
+| Verdict matches the key | 7 / 12 | 7 / 12 |
+| Matches the key or an accepted alternative | 12 / 12 | 12 / 12 |
+| Same deciding clause, when the verdict is right | 7 / 7 | 7 / 7 |
+| Out-of-scope work marked in scope | 0 / 4 | 0 / 4 |
+| Unclear work marked in scope | 0 / 4 | 0 / 4 |
+| Drafts the quote guard sent back | 0 | 0 |
+| Total extra hours (7 out-of-scope items) | 104 h, $9,360 | 83 h, $7,470 |
+
+Run 2 gave the same verdict on all twelve and the same clause on eleven (R11 cited clause 1.1 instead of none).
+
+### Where it differed from the key
+
+| Id | Key | Agent | Note |
+|:--|:--|:--|:--|
+| R01 new clinic | UNCLEAR | OUT_OF_SCOPE, clause 0.1 | Cited the preamble ("four clinics"). The key accepts OUT_OF_SCOPE. |
+| R06 hours plus a new field | UNCLEAR | OUT_OF_SCOPE, 6.1 | Two asks in one message; the agent priced the new field and did not split it. |
+| R08 beta OS | UNCLEAR | OUT_OF_SCOPE, 1.2 | The contract covers released OS versions only. |
+| R11 double booking | OUT_OF_SCOPE | UNCLEAR | Asked whether the handover document says it should be blocked; the key accepts UNCLEAR. |
+| R12 patient data export | UNCLEAR | OUT_OF_SCOPE, 6.5 | |
+
+The pattern matches the agency set: when the contract is silent or a request mixes in-scope and extra work, the agent decides OUT_OF_SCOPE where a careful PM would first ask. It never moved work toward IN_SCOPE. Splitting two-ask requests is the clearest next improvement.

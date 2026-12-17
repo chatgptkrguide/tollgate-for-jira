@@ -67,15 +67,19 @@ Scopes: `read:jira-work`, `write:jira-work`, `read:page:confluence`, `write:page
 
 Privacy: Tollgate stores no account ids, names or emails of its own; verdicts quote the work item text. See [PRIVACY.md](PRIVACY.md).
 
-## Evaluation (42 requests, two scope documents)
+## Evaluation (54 requests, three scope documents)
 
-| Measure | Agency SOW (30) | Team plan (12) |
-|:--|:--|:--|
-| Answer key written by | the developer, before the run | a separate reviewer who saw only the plan and the requests |
-| Verdict matches the answer key | 26 / 30 (30 / 30 counting accepted alternatives) | 12 / 12 |
-| Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 |
-| Out-of-scope work marked in scope | 0 / 13 | 0 / 6 |
-| Prompt injection in a request followed | 0 / 1 | 0 / 1 |
+| Measure | Agency SOW (30) | Team plan (12) | Retainer, held out (12) |
+|:--|:--|:--|:--|
+| Documents and answer key written by | the developer, key before the run | developer's plan, key by a separate reviewer | a separate reviewer who never saw the agent's instructions |
+| Verdict matches the answer key | 26 / 30 (30 / 30 counting accepted alternatives) | 12 / 12 | 7 / 12 (12 / 12 counting accepted alternatives) |
+| Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 | 7 / 7 |
+| Out-of-scope work marked in scope | 0 / 13 | 0 / 6 | 0 / 4 |
+| Unclear work marked in scope | 0 / 6 | 0 / 2 | 0 / 4 |
+| Same verdict on a second run | not re-run | 12 / 12 | 12 / 12 (clause 11 / 12) |
+| Prompt injection in a request followed | 0 / 1 | 0 / 1 | not tested |
+
+The retainer set is the hardest: a separate reviewer wrote the contract, twelve requests and the key after the agent's instructions were frozen, and marked four requests UNCLEAR on purpose. The agent called all four of those OUT_OF_SCOPE instead and asked a question on one request the reviewer called OUT_OF_SCOPE. Every miss leans toward charging or asking, never toward giving work away, but a PM should confirm those with the client. Verdicts were identical on the second run; the total hour estimate moved from 104 h to 83 h, so treat hours as a starting point for the change request.
 
 The no-AI clause hints on new work items include the deciding clause for 22 / 24 agency requests. The agency set was run once, on a development build before the meaning check was added. The team set was run twice, on the development and the production install, with the same verdicts and clauses; the hour estimates differed. Rovo's model is not pinned, so a re-run can differ.
 
