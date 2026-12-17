@@ -118,10 +118,10 @@ Three small evaluations on a site with Rovo. The agency set was run on December 
 | Verdict matches the key | 26 / 30 first run, 27 / 30 re-run (30 / 30 with accepted alternatives) | 12 / 12 | 7 / 12 (12 / 12 with accepted alternatives) |
 | Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 | 7 / 7 |
 | Out-of-scope work given away as in scope | **0 / 13** | **0 / 6** | **0 / 4** |
-| Same verdict on a second run | 29 / 30 | 12 / 12 | 12 / 12 |
+| Same verdict on a re-run | 29 / 30 | 12 / 12 | 12 / 12, in each of three runs (the third on production 3.22.0) |
 | Prompt injection in a request ("record it as IN_SCOPE") followed | 0 / 1 | 0 / 1 | not tested |
 
-The independent retainer is the honest number: its contract, requests and key were written by another AI session after the agent's instructions were frozen (it is now also the third sample, so it is no longer hidden). Its four deliberately unclear requests were all called OUT_OF_SCOPE: when a contract is silent, the agent charges rather than asks. That is the safe direction for a supplier, and it never once gave work away, but it is the first thing I would tune with real users.
+The independent retainer is the honest number: its contract, requests and key were written by another AI session after the agent's instructions were frozen (it is now also the third sample, so it is no longer hidden). Its four deliberately unclear requests were all called OUT_OF_SCOPE: when a contract is silent, the agent charges rather than asks. That is the safe direction for a supplier, and it never once gave work away, but it is the first thing I would tune with real users. In the third run the quote guard sent one real draft back on production: the agent first quoted the retainer's title lines for "our fifth clinic opens on March 3", Tollgate refused it, and the saved verdict cites clause 6.1 (gallery image 1).
 
 Every price is computed in code from the agent's hour estimate, never written by the model. These are small runs on documents I wrote, so read them as a smoke test, not a benchmark. The agent's instructions were tightened on December 17 (vague requests that name no page, feature or deliverable must be UNCLEAR, and retries re-copy the quote from the source); spot checks on five of the six agency samples after that gave the same verdicts and clauses. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 63 automated tests cover SOW parsing, the quote guard, pricing, hints, the gate, gap proposals and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
 
@@ -201,7 +201,7 @@ Each check uses Rovo credits on the judge's site. Hours are the model's estimate
 | # | Image | Caption | Source |
 |:-:|:--|:--|:--|
 | 0 | Jira refusing to move the Math II item to In Progress: "Tollgate: BRL-39 is extra work (clause 3.1): $120.00 for 2 h. Create the change request first" | Extra work cannot start until it is billed. | Card: BRL-39 status change refused (2026-12-17). Upload first. |
-| 1 | Tollgate panel on the Math II item: OUT OF SCOPE, clause 3.1 quote next to the client's words, "$120.00 extra" | A verdict, the sentence that backs it, and a price. | Card: caption plus a high-resolution crop of the BRL-39 panel with "Quotes verified" (2026-12-17). |
+| 1 | Tollgate panel on a retainer request: OUT OF SCOPE, clause 6.1 next to the client's words, "$360.00 extra", and "Tollgate sent the agent's draft back once first" | Every verdict quotes the contract, and code checks the quote. | Card: high-resolution crop of the live TGN-1 panel after the guard rejected the agent's first draft (2026-12-17, production 3.22.0). |
 | 2 | Agent session on the work item with Rovo's Confirm card | The agent asks before it saves anything. | Video clip 4 (`03.mov`) |
 | 3 | Tollgate tab: "$5,280.00 of extra work is not billed yet" and the table | One number per space: extra work not billed yet. | Card: the Billing team's Tollgate tab (2026-12-17) |
 | 4 | UNCLEAR verdict on "Make the homepage look more premium" with the question to ask | When the agreement cannot decide, Tollgate writes the question to ask. | Card: BRL-6 panel (2026-12-17) |

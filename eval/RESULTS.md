@@ -59,7 +59,7 @@ A keyword match runs on every new work item, without any model call. It puts the
 
 ## Limits
 
-- Rovo's model is not pinned, so a re-run can differ. Each set was run twice (agency: December 5 and 17; team and retainer: two runs each).
+- Rovo's model is not pinned, so a re-run can differ. Each set was run at least twice (agency: December 5 and 17; team: two runs; retainer: three runs, the third on production 3.22.0, same verdict on all twelve each time).
 - The agency answer key was written by the developer. The team-plan key below was written independently.
 - The quote-guard rejections in this run were not logged. Since 2026-12-05, each rejection logs `Tollgate guard rejected`. All 30 stored verdicts passed the guard: their quotes appear verbatim in the SOW and in the work item.
 
@@ -116,19 +116,20 @@ A third document written by a separate reviewer (a different AI session) that wa
 - **Files:** [`retainer/sow-smile-lane.html`](retainer/sow-smile-lane.html), [`retainer/requests.json`](retainer/requests.json), [`retainer/answer-key-independent.json`](retainer/answer-key-independent.json)
 - **Run 1:** the Tollgate tab's "Check 5 requests not checked yet" button, three conversations; every write confirmed in Rovo. [`results-2026-12-17-run1.tsv`](retainer/results-2026-12-17-run1.tsv)
 - **Run 2:** new conversations, "Check again the scope of …" for all twelve. [`results-2026-12-17-run2.tsv`](retainer/results-2026-12-17-run2.tsv)
+- **Run 3 (production 3.22.0, same build as the agency re-run):** new conversations, "Check again the scope of …" for all twelve, after the opening-lines check shipped. [`results-2026-12-17-run3.tsv`](retainer/results-2026-12-17-run3.tsv)
 - Graded with `node eval/retainer/grade.mjs eval/retainer/results-2026-12-17-run1.tsv`
 
-| Measure | Run 1 | Run 2 |
-|:--|:--|:--|
-| Verdict matches the key | 7 / 12 | 7 / 12 |
-| Matches the key or an accepted alternative | 12 / 12 | 12 / 12 |
-| Same deciding clause, when the verdict is right | 7 / 7 | 7 / 7 |
-| Out-of-scope work marked in scope | 0 / 4 | 0 / 4 |
-| Unclear work marked in scope | 0 / 4 | 0 / 4 |
-| Drafts the quote guard sent back | 0 | 0 |
-| Total extra hours (7 out-of-scope items) | 104 h, $9,360 | 83 h, $7,470 |
+| Measure | Run 1 | Run 2 | Run 3 (3.22.0) |
+|:--|:--|:--|:--|
+| Verdict matches the key | 7 / 12 | 7 / 12 | 7 / 12 |
+| Matches the key or an accepted alternative | 12 / 12 | 12 / 12 | 12 / 12 |
+| Same deciding clause, when the verdict is right | 7 / 7 | 7 / 7 | 7 / 7 |
+| Out-of-scope work marked in scope | 0 / 4 | 0 / 4 | 0 / 4 |
+| Unclear work marked in scope | 0 / 4 | 0 / 4 | 0 / 4 |
+| Drafts the quote guard sent back | 0 | 0 | 1 (R01) |
+| Total extra hours (7 out-of-scope items) | 104 h, $9,360 | 83 h, $7,470 | not recorded |
 
-Run 2 gave the same verdict on all twelve and the same clause on eleven (R11 cited clause 1.1 instead of none).
+Run 2 gave the same verdict on all twelve and the same clause on eleven (R11 cited clause 1.1 instead of none). Run 3 again gave the same verdict on all twelve. The one change is R01 ("our fifth clinic … opens on March 3"): in runs 1 and 2 the agent quoted the retainer's title lines; in run 3 Tollgate's code sent that draft back ("the SOW quote is from the opening lines of the SOW … which do not define the work"), and the agent's second draft cited clause 6.1 (new features). This is the first time the guard rejected a real draft on production, and the TGN-1 panel shows it (gallery image 1).
 
 ### Where it differed from the key
 
