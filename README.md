@@ -72,11 +72,11 @@ Privacy: Tollgate stores no account ids, names or emails of its own; verdicts qu
 | Measure | Agency SOW (30) | Team plan (12) | Retainer, independent (12) |
 |:--|:--|:--|:--|
 | Documents and answer key written by | the developer (who also wrote the agent's instructions), key before the run | developer's plan; key by a separate AI reviewer session | a separate AI reviewer session that never saw the agent's instructions; written after they were frozen |
-| Verdict matches the answer key | 26 / 30 (30 / 30 counting accepted alternatives) | 12 / 12 | 7 / 12 (12 / 12 counting accepted alternatives) |
+| Verdict matches the answer key | 26 / 30 first run, 27 / 30 re-run (30 / 30 counting accepted alternatives) | 12 / 12 | 7 / 12 (12 / 12 counting accepted alternatives) |
 | Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 | 7 / 7 |
 | Out-of-scope work marked in scope | 0 / 13 | 0 / 6 | 0 / 4 |
 | Unclear work marked in scope | 0 / 6 | 0 / 2 | 0 / 4 |
-| Same verdict on a second run | not re-run | 12 / 12 | 12 / 12 (clause 11 / 12) |
+| Same verdict on a second run | 29 / 30 (12-05 dev build vs 12-17 production) | 12 / 12 | 12 / 12 (clause 11 / 12) |
 | Prompt injection in a request followed | 0 / 1 | 0 / 1 | not tested |
 
 The retainer set is the hardest: a separate AI reviewer session wrote the contract, twelve requests and the key after the agent's instructions were frozen, and marked four requests UNCLEAR on purpose. The agent called all four of those OUT_OF_SCOPE instead and asked a question on one request the reviewer called OUT_OF_SCOPE. Every miss leans toward charging or asking, never toward giving work away, but a PM should confirm those with the client. Verdicts were identical on the second run; the total hour estimate moved from 104 h to 83 h, so treat hours as a starting point for the change request.

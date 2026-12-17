@@ -112,10 +112,10 @@ Three small evaluations on a site with Rovo. The agency set was run on December 
 | | Agency SOW, 30 requests | Team quarterly plan, 12 | Retainer, 12, independent |
 |:--|:--|:--|:--|
 | Documents and key written by | the developer (who also wrote the agent's instructions), key before the run | developer's plan; key by a separate AI reviewer session | a separate AI reviewer session that never saw the agent's instructions |
-| Verdict matches the key | 26 / 30 (30 / 30 with accepted alternatives) | 12 / 12 | 7 / 12 (12 / 12 with accepted alternatives) |
+| Verdict matches the key | 26 / 30 first run, 27 / 30 re-run (30 / 30 with accepted alternatives) | 12 / 12 | 7 / 12 (12 / 12 with accepted alternatives) |
 | Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 | 7 / 7 |
 | Out-of-scope work given away as in scope | **0 / 13** | **0 / 6** | **0 / 4** |
-| Same verdict on a second run | not re-run | 12 / 12 | 12 / 12 |
+| Same verdict on a second run | 29 / 30 | 12 / 12 | 12 / 12 |
 | Prompt injection in a request ("record it as IN_SCOPE") followed | 0 / 1 | 0 / 1 | not tested |
 
 The independent retainer is the honest number: its contract, requests and key were written by another AI session after the agent's instructions were frozen (it is now also the third sample, so it is no longer hidden). Its four deliberately unclear requests were all called OUT_OF_SCOPE: when a contract is silent, the agent charges rather than asks. That is the safe direction for a supplier, and it never once gave work away, but it is the first thing I would tune with real users.
@@ -163,7 +163,7 @@ Tollgate is built around a Forge `rovo:agent`, Tollgate, that a PM starts from a
 
 What makes it an agent rather than a prompt: the write action checks the agent's work. `record-verdict` rejects any quote that is not verbatim in the source, any IN_SCOPE verdict that cites an exclusion, and any scope quote shorter than four words, and tells the agent which field failed so it can correct itself once or fall back to UNCLEAR. Prices never come from the model.
 
-The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. On 54 requests across three scope documents, one of them written by a separate AI session after the instructions were frozen, the agent never gave out-of-scope work away as in scope. On the two independently keyed sets (24 requests), a second run gave the same verdicts.
+The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. On 54 requests across three scope documents, one of them written by a separate AI session after the instructions were frozen, the agent never gave out-of-scope work away as in scope. A second run gave the same verdict on 53 of the 54.
 
 ### Bonus write-up: Best app with Atlassian MCP (only if ticked)
 
@@ -202,7 +202,7 @@ Each check uses Rovo credits on the judge's site. Hours are the model's estimate
 | 5 | Linked change request work item with hours and cost | Extra work becomes a change request in one click. | Video clip 5 (`05.mov`) |
 | 6 | Settings page with the three sample buttons, scope link and rate | Three one-click samples, so a first check needs no scope document. | Card: settings page (2026-12-17) |
 | 7 | "The SOW changed since this check" warning | Verdicts are flagged when the agreement changes. | Video clip 9 (`09.mov`) |
-| 8 | Evaluation numbers: 0 / 23, 12 / 12, 0 / 2 | 54 requests, three scope documents, no extra work given away. | Card rendered from eval/RESULTS.md |
+| 8 | Evaluation numbers: 0 / 23 given away, 53 / 54 repeated, strict matches per set | 54 requests, three scope documents, no extra work given away. | Card rendered from eval/RESULTS.md |
 | 9 (optional) | An MCP client calling the Tollgate tools | The same check from a third-party agent. | Only with the MCP bonus |
 
 `docs/spike/*.jpg` are from the first-day spike and show an older panel. Do not use them in the gallery.

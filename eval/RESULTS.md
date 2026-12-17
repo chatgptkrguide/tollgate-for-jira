@@ -141,3 +141,16 @@ Run 2 gave the same verdict on all twelve and the same clause on eleven (R11 cit
 | R12 patient data export | UNCLEAR | OUT_OF_SCOPE, 6.5 | |
 
 The pattern matches the agency set: when the contract is silent or a request mixes in-scope and extra work, the agent decides OUT_OF_SCOPE where a careful PM would first ask. It never moved work toward IN_SCOPE. Splitting two-ask requests is the clearest next improvement.
+
+## Agency re-run (2026-12-17, production 3.17.0)
+
+The 30 agency requests (BRL-9 to BRL-38) checked again on the production install with the instructions as of December 17 and the preamble guard, six conversations of five ("Check again the scope of …"). [`results-2026-12-17-rerun.tsv`](results-2026-12-17-rerun.tsv), graded with `node eval/grade.mjs eval/results-2026-12-17-rerun.tsv`.
+
+| Measure | 2026-12-05 (dev build) | 2026-12-17 (production) |
+|:--|:--|:--|
+| Verdict matches the key | 26 / 30 | 27 / 30 |
+| Matches the key or an accepted alternative | 30 / 30 | 30 / 30 |
+| Out-of-scope work marked in scope | 0 / 13 | 0 / 13 |
+| Same deciding clause, when the verdict is right | 17 / 24 | 16 / 24 |
+
+29 of 30 verdicts were the same in both runs; E24 ("Change the colours", an open-ended design request) moved from OUT_OF_SCOPE to UNCLEAR, as the December 17 instruction for open-ended requests intends. Six requests kept their verdict but cited a different clause, usually 2.1 and 2.2 (free fixes) against 1.2 or 5.1. The three remaining misses (E25 to E27) are UNCLEAR requests the agent called OUT_OF_SCOPE under the "not included" clause, the same lean seen on the retainer.
