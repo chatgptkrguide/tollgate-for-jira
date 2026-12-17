@@ -55,10 +55,9 @@ const GuardNote = ({ guard }) => {
   const n = guard?.sentBack ?? 0;
   return (
     <Stack space="space.050">
-      <Inline space="space.075" alignBlock="center">
-        <Lozenge appearance="success">Quotes verified</Lozenge>
-        <Text size="small" color="color.text.subtle">Both quotes were found word for word before the verdict was saved. The price is computed in code, not by the model.</Text>
-      </Inline>
+      {/* Badge on its own line: next to text, UI Kit shrinks it to "Quotes…" */}
+      <Box><Lozenge appearance="success">Quotes verified</Lozenge></Box>
+      <Text size="small" color="color.text.subtle">Both quotes were found word for word before the verdict was saved. The price is computed in code, not by the model.</Text>
       {n ? (
         <Text size="small" color="color.text.subtle">
           {`Tollgate sent the agent's draft back ${n === 1 ? 'once' : `${n} times`} first: ${guard.reasons[0] ?? 'a quote did not match'}.`}
