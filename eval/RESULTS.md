@@ -116,7 +116,7 @@ A third document written by a separate reviewer (a different AI session) that wa
 - **Files:** [`retainer/sow-smile-lane.html`](retainer/sow-smile-lane.html), [`retainer/requests.json`](retainer/requests.json), [`retainer/answer-key-independent.json`](retainer/answer-key-independent.json)
 - **Run 1:** the Tollgate tab's "Check 5 requests not checked yet" button, three conversations; every write confirmed in Rovo. [`results-2026-12-17-run1.tsv`](retainer/results-2026-12-17-run1.tsv)
 - **Run 2:** new conversations, "Check again the scope of …" for all twelve. [`results-2026-12-17-run2.tsv`](retainer/results-2026-12-17-run2.tsv)
-- **Run 3 (production 3.22.0, same build as the agency re-run):** new conversations, "Check again the scope of …" for all twelve, after the opening-lines check shipped. [`results-2026-12-17-run3.tsv`](retainer/results-2026-12-17-run3.tsv)
+- **Run 3 (production 3.22.0):** new conversations, "Check again the scope of …" for all twelve, after the opening-lines check shipped. [`results-2026-12-17-run3.tsv`](retainer/results-2026-12-17-run3.tsv)
 - Graded with `node eval/retainer/grade.mjs eval/retainer/results-2026-12-17-run1.tsv`
 
 | Measure | Run 1 | Run 2 | Run 3 (3.22.0) |
