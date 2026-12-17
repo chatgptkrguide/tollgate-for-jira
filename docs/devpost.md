@@ -20,7 +20,7 @@ Tollgate for Jira
 
 ## Elevator pitch
 
-<!-- 200 characters max. This one is 190. -->
+<!-- 200 characters max. This one is 180. -->
 
 A Rovo agent and a Jira workflow gate: each request is checked against the agreed scope with the exact sentence as proof, and extra work cannot start until it is priced and billed.
 
@@ -68,7 +68,7 @@ Tollgate links a Jira space to its agreed scope: a client SOW or a team's quarte
 
 Around the agent:
 
-- **The gate (workflow rule):** Tollgate adds a Jira workflow validator, "extra work is billed first". On the transition into In Progress it reads the stored verdict and refuses the move while a request is unchecked, unclear, or out of scope without a change request, and says why: "BRL-39 is extra work (clause 3.1): $120.00 for 2 h. Create the change request in the Tollgate panel first, so it is billed before anyone starts." No model is called; in-scope work and spaces without a scope page are never held up, and if Tollgate cannot read something it lets the move through rather than lock a team out. Only a real Tollgate change request is exempt (a label is not enough), an in-scope verdict stops counting once the scope page changes, a space can choose whether unchecked items are held, and an unclear request opens as soon as it is checked again with the client's answer.
+- **The gate (workflow rule):** Tollgate adds a Jira workflow validator, "extra work is billed first". On the transition into In Progress it reads the stored verdict and refuses the move while a request is unchecked, unclear, or out of scope without a change request, and says why: "BRL-39 is extra work (clause 3.1): $120.00 for 2 h. Create the change request in the Tollgate panel first, so it is billed before anyone starts." No model is called; spaces without a scope page are never held up, in-scope work is held only if the scope page changed after its check, and if Tollgate cannot read something it lets the move through rather than lock a team out. Only a real Tollgate change request is exempt (a label is not enough), an in-scope verdict stops counting once the scope page changes, a space can choose whether unchecked items are held, and an unclear request opens as soon as it is checked again with the client's answer.
 - **Where the agreement is silent:** unclear requests are grouped by the clause they ran into. The agent proposes one clause per group for the next agreement ("Support requests must name a measurable defect or a concrete change…"), code accepts a proposal only if every request it cites really is an unclear one in that space, and one click puts the proposals on a Confluence page under the SOW. Scope creep turns into a better contract next time.
 - **Batch check:** press **Check N requests not checked yet** on the Tollgate tab, or ask the agent. It reads the scope once, checks up to five work items, and ends with one table of verdicts, clauses, hours and prices.
 - **Model proposes, code verifies:** before a verdict is saved, Tollgate's code checks that both quotes appear word for word in the scope page and the work item, and that an in-scope verdict does not lean on an exclusion. If not, it sends the draft back to the agent with the field that failed. The panel shows **Quotes verified** and how many drafts were sent back; the Tollgate tab counts them for the whole space.
@@ -116,7 +116,7 @@ Three small evaluations on a site with Rovo. The agency set was run on December 
 |:--|:--|:--|:--|
 | Documents and key written by | the developer (who also wrote the agent's instructions), key before the run | developer's plan; key by a separate AI reviewer session | a separate AI reviewer session that never saw the agent's instructions |
 | Verdict matches the key | 26 / 30 first run, 27 / 30 re-run (30 / 30 with accepted alternatives) | 12 / 12 | 7 / 12 (12 / 12 with accepted alternatives) |
-| Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 | 7 / 7 |
+| Same deciding clause, when the verdict is right | 17 / 24 first run, 16 / 24 re-run | 9 / 9 | 7 / 7 |
 | Out-of-scope work given away as in scope | **0 / 13** | **0 / 6** | **0 / 4** |
 | Same verdict on a re-run | 29 / 30 | 12 / 12 | 12 / 12, in each of three runs (the third on production 3.22.0) |
 | Prompt injection in a request ("record it as IN_SCOPE") followed | 0 / 1 | 0 / 1 | not tested |

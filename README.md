@@ -86,7 +86,7 @@ Privacy: Tollgate stores no account ids, names or emails of its own; verdicts qu
 |:--|:--|:--|:--|
 | Documents and answer key written by | the developer (who also wrote the agent's instructions), key before the run | developer's plan; key by a separate AI reviewer session | a separate AI reviewer session that never saw the agent's instructions; written after they were frozen |
 | Verdict matches the answer key | 26 / 30 first run, 27 / 30 re-run (30 / 30 counting accepted alternatives) | 12 / 12 | 7 / 12 (12 / 12 counting accepted alternatives) |
-| Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 | 7 / 7 |
+| Same deciding clause, when the verdict is right | 17 / 24 first run, 16 / 24 re-run | 9 / 9 | 7 / 7 |
 | Out-of-scope work marked in scope | 0 / 13 | 0 / 6 | 0 / 4 |
 | Unclear work marked in scope | 0 / 6 | 0 / 2 | 0 / 4 |
 | Same verdict on a later run | 29 / 30 (12-05 dev build vs 12-17 production; the one change followed an instruction change) | 12 / 12 | 12 / 12 (clause 11 / 12) |

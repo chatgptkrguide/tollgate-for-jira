@@ -32,7 +32,7 @@ Rules that apply to the video (Codegeist 2026 official rules, section 4): under 
 
 | # | File | Clip | Where | Notes |
 |:-:|:-:|:--|:--|:--|
-| 1 | `04.mov` | Panel on the Math II item after the verdict: OUT OF SCOPE, 3.1 quote, request quote, "$120.00 extra" | BRL-39 (already checked), or BRL-40 after clip 4 | Used twice: opening hook (0:00) and the result (1:10) |
+| 1 | `04.mov` | Panel on the Math II item after the verdict: OUT OF SCOPE, 3.1 quote, request quote, "$120.00 extra" | BRL-39 (already checked), or BRL-40 after clip 4 | The verdict result inside the 0:45–1:25 check scene |
 | 2 | `01.mov` | Board with the client requests | BRL board | 5 s slow pan |
 | 3 | `02.mov` | Settings: three sample buttons, SOW link, rate | BRL > Space settings > Apps > Tollgate | Do not press a sample button on camera; it creates data |
 | 4 | `03.mov` | Agents > Tollgate on the fresh Math II item, Confirm card, Confirm | BRL-40 | Cut the thinking time to 1 s |
@@ -47,7 +47,7 @@ Rules that apply to the video (Codegeist 2026 official rules, section 4): under 
 | 14 | `13.mov` | Tollgate tab, scroll to "Where the agreement is silent" with the proposed clauses; click the page link | BRL > Tollgate tab | Proposals already saved on 2026-12-17; do not press Propose again on camera |
 | 11 | `end-card.png` | End card: logo and the one line | Any editor | 5 s |
 
-Recording order (different from the order in the video): clips 12 (`11.mov`), 2, 3, 4, 1, 5, 13 (`12.mov`), 6, 14 (`13.mov`) in BRL, then 7 and 8 in BIL, then 9, then 10 and 11. The recordings are saved under that order as `01.mov` to `10.mov` (the File column); clip 11 is a ready-made image, not a recording. Take the gallery screenshots of the BRL panels before clip 9.
+Recording order (different from the order in the video): clips 12 (`11.mov`), 2, 3, 4, 1, 5, 13 (`12.mov`), 6, 14 (`13.mov`) in BRL, then 7 and 8 in BIL, then 9, then 10 and 11. The recordings are saved under the names in the File column (`01.mov` to `13.mov`); clip 11 is a ready-made image, not a recording. Take the gallery screenshots of the BRL panels before clip 9.
 
 ## Recording items (demo site one-atlas-awcp, production install, as of 2026-12-08)
 
