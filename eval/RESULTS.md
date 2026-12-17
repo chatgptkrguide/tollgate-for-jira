@@ -111,7 +111,7 @@ TGS-1 to TGS-5 except TGS-4 (checked earlier) were run as one batch ("Check the 
 
 ## Independent retainer (2026-12-17, production 3.12.0)
 
-A third document written by a separate reviewer (a different AI session) that was told not to open the agent's instructions. It wrote a 28-clause maintenance retainer for a fictional dental clinic chain, twelve requests (some chatty, one with two asks, one misquoting the contract, one about a beta OS) and the answer key, all before any run. The agent's instructions were not changed after the set was written.
+A third document written by a separate reviewer (a different AI session) that was told not to open the agent's instructions. It wrote a 28-clause maintenance retainer for a fictional dental clinic chain, twelve requests (some chatty, one with two asks, one misquoting the contract, one about a beta OS) and the answer key, all before any run. The agent's instructions were not changed after the set was written. One code check was added afterwards (December 17): quotes from a document's opening lines can no longer decide scope, which would have sent R01's draft back.
 
 - **Files:** [`retainer/sow-smile-lane.html`](retainer/sow-smile-lane.html), [`retainer/requests.json`](retainer/requests.json), [`retainer/answer-key-independent.json`](retainer/answer-key-independent.json)
 - **Run 1:** the Tollgate tab's "Check 5 requests not checked yet" button, three conversations; every write confirmed in Rovo. [`results-2026-12-17-run1.tsv`](retainer/results-2026-12-17-run1.tsv)

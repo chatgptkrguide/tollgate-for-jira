@@ -131,9 +131,13 @@ const App = () => {
       <Stack space="space.050">
         <Heading as="h1">{headline(data)}</Heading>
         <Text>
-          {plural(outOfScope.count, 'request')} out of scope ({outOfScope.hours} h, {outOfScope.amountText})
-          {notBilled.count ? `; ${notBilled.count} without a change request` : ''}.
-          {' '}{data.inScope} in scope, {data.unclear.length} unclear, {data.unchecked.length} not checked, out of {plural(data.total, 'request')}.
+          {[
+            `${plural(outOfScope.count, 'request')} out of scope (${outOfScope.hours} h, ${outOfScope.amountText})${notBilled.count ? `, ${notBilled.count} without a change request` : ''}`,
+            `${data.inScope} in scope`,
+            `${data.unclear.length} unclear`,
+            data.unchecked.length ? `${data.unchecked.length} not checked yet` : null,
+          ].filter(Boolean).join(' · ')}
+          {`. ${plural(data.total, 'request')} in this period.`}
         </Text>
         {data.unclear.length ? <Text size="small" color="color.text.subtle">Unclear requests need a question to the requester before anyone starts work: {data.unclear.join(', ')}.</Text> : null}
         {data.guard?.checked ? (
