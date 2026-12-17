@@ -166,6 +166,16 @@ describe('tollgate and gaps (service)', () => {
     expect((await service.checkGate('BRL-1')).result).toBe(true);
   });
 
+  it('an in-scope verdict opens the gate only while the scope page is unchanged', async () => {
+    kv.set('verdict:BRL-1', { verdict: 'IN_SCOPE', sowPageId: '42', sowVersion: 3 });
+    expect((await service.checkGate('BRL-1')).result).toBe(true);
+    kv.set('verdict:BRL-1', { verdict: 'IN_SCOPE', sowPageId: '42', sowVersion: 2 });
+    const r = await service.checkGate('BRL-1');
+    expect(r.result).toBe(false);
+    expect(r.errorMessage).toContain('version 2 to 3');
+    kv.delete('verdict:BRL-1');
+  });
+
   it('a change-request label alone does not open the gate', async () => {
     ITEM.labels = ['change-request', 'tollgate'];
     ITEM.linkedKeys = ['BRL-5'];

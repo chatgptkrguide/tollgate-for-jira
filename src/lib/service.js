@@ -247,7 +247,17 @@ export async function checkGate(issueKey) {
   // Exempt only a real Tollgate change request: a linked item whose stored verdict names this key as its change request.
   const isChangeRequest = !verdict && item.labels.includes('change-request')
     && (await Promise.all((item.linkedKeys ?? []).map((k) => getVerdict(k)))).some((v) => v?.changeRequestKey === item.key);
-  return gateDecision({ issueKey, isChangeRequest, holdUnchecked: config.gateUnchecked !== false, configured: true, verdict, money: formatMoney });
+  // Only an in-scope verdict can be outdated in a way that lets unbilled work through; read the page just for those.
+  let sowChanged = null;
+  if (verdict?.verdict === 'IN_SCOPE') {
+    try {
+      const page = await readConfluencePage(config.sowPageId, { asApp: true });
+      if (page.id !== verdict.sowPageId || page.version !== verdict.sowVersion) sowChanged = { from: verdict.sowVersion ?? null, to: page.version };
+    } catch {
+      sowChanged = null; // cannot read the page: do not lock the team out
+    }
+  }
+  return gateDecision({ issueKey, isChangeRequest, holdUnchecked: config.gateUnchecked !== false, configured: true, verdict, sowChanged, money: formatMoney });
 }
 
 // ---------- ADF builders (Jira rich text) ----------

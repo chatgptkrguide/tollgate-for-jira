@@ -13,6 +13,13 @@ describe('gateDecision', () => {
   it('never holds up a proven Tollgate change request', () => {
     expect(gateDecision({ ...base, isChangeRequest: true, verdict: null }).result).toBe(true);
   });
+  it('holds an in-scope item when the agreement changed after the check', () => {
+    const v = { verdict: 'IN_SCOPE' };
+    expect(gateDecision({ ...base, verdict: v }).result).toBe(true);
+    const r = gateDecision({ ...base, verdict: v, sowChanged: { from: 1, to: 2 } });
+    expect(r.result).toBe(false);
+    expect(r.errorMessage).toContain('version 1 to 2');
+  });
   it('lets unchecked items through when the space turned that off', () => {
     expect(gateDecision({ ...base, holdUnchecked: false, verdict: null }).result).toBe(true);
     expect(gateDecision({ ...base, holdUnchecked: false, verdict: { verdict: 'OUT_OF_SCOPE' } }).result).toBe(false);
