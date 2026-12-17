@@ -52,3 +52,17 @@ export async function getScopeSummary(payload) {
   if (!/^[A-Z][A-Z0-9_]+$/.test(projectKey)) return { error: 'Give a project key such as BRL.' };
   return safely(() => service.getScopeSummary(projectKey, payload?.days));
 }
+
+const projectKeyFrom = (payload) => String(payload?.projectKey ?? issueKeyFrom(payload)?.split('-')[0] ?? '').trim().toUpperCase();
+
+export async function getScopeGaps(payload) {
+  const projectKey = projectKeyFrom(payload);
+  if (!/^[A-Z][A-Z0-9_]+$/.test(projectKey)) return { error: 'Give a project key such as BRL.' };
+  return safely(() => service.getScopeGaps(projectKey));
+}
+
+export async function proposeClause(payload) {
+  const projectKey = projectKeyFrom(payload);
+  if (!/^[A-Z][A-Z0-9_]+$/.test(projectKey)) return { error: 'Give a project key such as BRL.' };
+  return safely(() => service.proposeClause({ ...payload, projectKey }));
+}

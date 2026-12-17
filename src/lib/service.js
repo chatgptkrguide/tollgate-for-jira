@@ -2,14 +2,16 @@
 // Each returns plain JSON the agent can read; errors are returned, not thrown,
 // so the agent can explain them instead of failing silently.
 import { getConfig } from './config.js';
-import { getVerdict, saveVerdict, publicCopy, acquireCrLock, releaseCrLock, noteRejection, takeRejections } from './store.js';
+import { getVerdict, saveVerdict, publicCopy, acquireCrLock, releaseCrLock, noteRejection, takeRejections, getProposals, saveProposals } from './store.js';
 import {
   readWorkItem, readConfluencePage, getIssueProperty, setIssueProperty, addComment,
-  createIssue, linkIssues, pickChangeRequestType, canBrowseProject, listWorkItems,
+  createIssue, linkIssues, pickChangeRequestType, canBrowseProject, listWorkItems, findPageByTitle, createConfluencePage,
 } from './atlassian.js';
 import { splitClauses } from '../domain/sow.js';
 import { validateVerdict, priceChange, formatMoney, guardReason } from '../domain/verdict.js';
 import { summarize } from '../domain/summary.js';
+import { findGaps, validateProposal, MAX_PROPOSALS } from '../domain/gaps.js';
+import { gateDecision } from '../domain/gate.js';
 
 export const VERDICT_PROPERTY = 'tollgate.verdict';
 export const DRAFT_PROPERTY = 'tollgate.draft';
@@ -173,6 +175,76 @@ export async function createChangeRequest(issueKey) {
   } finally {
     await releaseCrLock(issueKey);
   }
+}
+
+// ---------- Gaps in the agreement ----------
+
+const GAP_DAYS = 90;
+
+/** Unclear requests grouped by the clause they ran into, plus the clauses already proposed to close them. */
+export async function getScopeGaps(projectKey) {
+  if (!(await canBrowseProject(projectKey))) return { error: `You cannot see project ${projectKey}, or it does not exist.` };
+  const items = await listWorkItems(projectKey, GAP_DAYS);
+  const verdicts = new Map(await Promise.all(items.map(async (i) => [i.key, await getVerdict(i.key)])));
+  const proposals = await getProposals(projectKey);
+  return {
+    projectKey,
+    days: GAP_DAYS,
+    gaps: findGaps(items, verdicts),
+    proposals,
+    nextStep: 'For each gap, write one clause for the next agreement that would have decided those requests, in the style of the scope page, and call propose-clause once per gap.',
+  };
+}
+
+/** Store a proposed clause after checking that every request it cites really is an undecided one in this project. */
+export async function proposeClause(input) {
+  const projectKey = String(input?.projectKey ?? '').trim().toUpperCase();
+  if (!(await canBrowseProject(projectKey))) return { saved: false, error: `You cannot see project ${projectKey}, or it does not exist.` };
+  const keys = String(input?.issueKeys ?? '').toUpperCase().match(/[A-Z][A-Z0-9_]+-\d+/g) ?? [];
+  const verdicts = new Map(await Promise.all(keys.map(async (k) => [k, await getVerdict(k)])));
+  const check = validateProposal(input, { projectKey, verdicts });
+  if (!check.ok) return { saved: false, errors: check.errors, hint: 'Fix the listed fields and call propose-clause again.' };
+
+  const id = check.value.issueKeys.slice().sort().join(',');
+  const proposal = { id, ...check.value, createdAt: new Date().toISOString() };
+  // A new proposal for the same requests replaces the old one.
+  const list = [proposal, ...(await getProposals(projectKey)).filter((p) => p.id !== id)].slice(0, MAX_PROPOSALS);
+  await saveProposals(projectKey, list);
+  return { saved: true, projectKey, issueKeys: proposal.issueKeys, proposals: list.length };
+}
+
+/** Put the proposed clauses on a Confluence page under the scope page, as the user, for the next agreement. */
+export async function draftAmendmentPage(projectKey) {
+  const sow = await loadSow(projectKey);
+  if (sow.error) return { error: sow.error };
+  const proposals = await getProposals(projectKey);
+  if (!proposals.length) return { error: 'No proposed clauses yet. Ask the Tollgate agent to find the gaps first.' };
+  if (!sow.page.spaceId) return { error: 'Could not tell which Confluence space the scope page is in.' };
+  const day = new Date().toISOString().slice(0, 10);
+  const title = `Proposed clauses for ${sow.page.title} (Tollgate, ${day})`.slice(0, 250);
+  const existing = await findPageByTitle(sow.page.spaceId, title);
+  if (existing) return { created: false, url: existing.base && existing.webui ? existing.base + existing.webui : null, title };
+  const page = await createConfluencePage(sow.page.spaceId, title, amendmentStorage(sow.page.title, proposals), sow.page.id);
+  return { created: true, url: page.base && page.webui ? page.base + page.webui : null, title };
+}
+
+const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function amendmentStorage(sowTitle, proposals) {
+  const rows = proposals.map((p) => `<tr><td>${esc(p.proposedClause)}</td><td>${esc(p.issueKeys.join(', '))}</td><td>${esc(p.reason)}</td></tr>`).join('');
+  return `<p>Requests that ${esc(sowTitle)} could not decide, and a clause for each that would have decided them. Drafted by the Tollgate agent from the questions it had to ask; review before it goes into the next agreement.</p>`
+    + `<table><tbody><tr><th>Proposed clause</th><th>Requests it decides</th><th>Why</th></tr>${rows}</tbody></table>`;
+}
+
+// ---------- The tollgate: workflow validator ----------
+
+/** Decide a transition. Runs as the app (Jira calls it without a user session for the app); reads stored verdicts only. */
+export async function checkGate(issueKey) {
+  const projectKey = String(issueKey).split('-')[0];
+  const config = await getConfig(projectKey);
+  if (!config?.sowPageId) return { result: true };
+  const [item, verdict] = await Promise.all([readWorkItem(issueKey, { asApp: true }), getVerdict(issueKey)]);
+  return gateDecision({ issueKey, labels: item.labels, configured: true, verdict, money: formatMoney });
 }
 
 // ---------- ADF builders (Jira rich text) ----------

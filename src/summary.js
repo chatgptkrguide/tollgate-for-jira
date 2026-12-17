@@ -1,6 +1,6 @@
 // Resolver for the Tollgate project page: the scope roll-up for the current project.
 import Resolver from '@forge/resolver';
-import { getScopeSummary } from './lib/service.js';
+import { getScopeSummary, getScopeGaps, draftAmendmentPage } from './lib/service.js';
 import { getConfig } from './lib/config.js';
 
 const resolver = new Resolver();
@@ -13,6 +13,24 @@ resolver.define('getSummary', async ({ payload, context }) => {
   } catch (err) {
     console.error('Tollgate summary failed', err.status ?? '', err.message);
     return { error: err.message };
+  }
+});
+
+resolver.define('getGaps', async ({ context }) => {
+  try {
+    return await getScopeGaps(context.extension?.project?.key);
+  } catch (err) {
+    console.error('Tollgate gaps failed', err.status ?? '', err.message);
+    return { error: err.message };
+  }
+});
+
+resolver.define('draftAmendment', async ({ context }) => {
+  try {
+    return await draftAmendmentPage(context.extension?.project?.key);
+  } catch (err) {
+    console.error('Tollgate amendment page failed', err.status ?? '', err.message);
+    return { error: err.status === 403 ? 'You cannot add pages in the scope page\'s Confluence space.' : err.message };
   }
 });
 

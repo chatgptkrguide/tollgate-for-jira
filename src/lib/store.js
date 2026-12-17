@@ -32,6 +32,11 @@ export async function takeRejections(issueKey) {
   if (r) await kvs.delete(rejectKey(issueKey));
   return r ?? null;
 }
+// Clauses the agent proposed to close gaps in a project's agreement (newest first).
+const proposalKey = (projectKey) => `proposals:${String(projectKey).toUpperCase()}`;
+export const getProposals = async (projectKey) => (await kvs.get(proposalKey(projectKey))) ?? [];
+export const saveProposals = (projectKey, list) => kvs.set(proposalKey(projectKey), list);
+
 export const saveVerdict = (issueKey, record) => kvs.set(key(issueKey), record);
 
 /** The part of a verdict that is safe to show anyone who can see the work item through the REST API. */

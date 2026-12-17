@@ -10,12 +10,15 @@ modules:
         - Create a change request for this work item
         - How much out-of-scope work came in this month, and what is not billed yet?
         - Check the requests in this space that are not checked yet
+        - Where is our agreement unclear? Propose clauses to close the gaps
       actions:
         - get-scope-summary
         - get-work-item
         - get-sow
         - record-verdict
         - create-change-request
+        - get-scope-gaps
+        - propose-clause
       skills:
         - tollgate-scope-check
   rovo:skill:
@@ -29,6 +32,8 @@ modules:
           - get-sow
           - record-verdict
           - create-change-request
+          - get-scope-gaps
+          - propose-clause
   rovo:mcp:
     - key: tollgate-mcp
       name: Tollgate scope check
@@ -133,6 +138,56 @@ modules:
           type: string
           required: false
           description: The out-of-scope work item key. Leave empty to use the work item you are working on.
+    - key: get-scope-gaps
+      name: Get scope gaps
+      function: getScopeGaps
+      actionVerb: GET
+      description: List the requests of the last 90 days that the agreed scope could not decide (UNCLEAR), grouped by the clause they ran into, with the questions asked and any clauses already proposed.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example BRL. Leave empty to use the project of the work item you are on.
+    - key: propose-clause
+      name: Propose a clause
+      function: proposeClause
+      actionVerb: CREATE
+      description: Save one proposed clause for the next agreement that would decide a group of UNCLEAR requests. Rejected unless every cited work item is in the project and has an UNCLEAR verdict.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example BRL.
+        issueKeys:
+          title: Work item keys
+          type: string
+          required: true
+          description: The UNCLEAR work items this clause would decide, comma separated, for example "BRL-6, BRL-31".
+        proposedClause:
+          title: Proposed clause
+          type: string
+          required: true
+          description: One clause of 20 to 600 characters, written in the style of the scope page, that would have decided these requests.
+        reason:
+          title: Reason
+          type: string
+          required: false
+          description: One sentence on which question this clause answers.
+        basedOnClauseId:
+          title: Clause it extends
+          type: string
+          required: false
+          description: The id of the existing clause these requests ran into, if any, for example 2.2.
+  jira:workflowValidator:
+    - key: tollgate-gate
+      name: "Tollgate: extra work is billed first"
+      description: Stops a work item from moving on while it is unchecked, unclear, or out of scope without a change request. Add it to the transition that starts work.
+      function: gateValidator
+      projectTypes:
+        - company-managed
+        - team-managed
   jira:issuePanel:
     - key: tollgate-panel
       title: Tollgate scope check
@@ -173,6 +228,12 @@ modules:
   function:
     - key: onWorkItemCreated
       handler: triggers.onWorkItemCreated
+    - key: gateValidator
+      handler: gate.validate
+    - key: getScopeGaps
+      handler: actions.getScopeGaps
+    - key: proposeClause
+      handler: actions.proposeClause
     - key: getWorkItem
       handler: actions.getWorkItem
     - key: getSow

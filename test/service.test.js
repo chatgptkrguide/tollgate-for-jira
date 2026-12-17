@@ -27,7 +27,7 @@ ITEM.requestText = `${ITEM.summary}\n${ITEM.description}`;
 
 vi.mock('../src/lib/atlassian.js', () => ({
   readWorkItem: async () => structuredClone(ITEM),
-  readConfluencePage: async () => ({ id: '42', title: 'SOW', version: 3, storage: SAMPLES.agency.storage }),
+  readConfluencePage: async () => ({ id: '42', title: 'SOW', spaceId: '9', version: 3, storage: SAMPLES.agency.storage }),
   getIssueProperty: async (key, prop) => props.get(`${key}/${prop}`) ?? null,
   setIssueProperty: async (key, prop, value) => { props.set(`${key}/${prop}`, structuredClone(value)); },
   addComment: async () => {},
@@ -41,7 +41,11 @@ vi.mock('../src/lib/atlassian.js', () => ({
   linkIssues: async () => {},
   pickChangeRequestType: async () => '1',
   canBrowseProject: async () => browse,
+  listWorkItems: async () => [{ key: 'BRL-1', summary: ITEM.summary, created: '2026-12-17' }, { key: 'BRL-2', summary: 'Make it nicer', created: '2026-12-17' }],
+  findPageByTitle: async () => null,
+  createConfluencePage: async (spaceId, title, storage, parentId) => { pages.push({ spaceId, title, storage, parentId }); return { id: '77', webui: '/p/77', base: 'https://x' }; },
 }));
+const pages = [];
 
 const service = await import('../src/lib/service.js');
 
@@ -148,5 +152,33 @@ describe('getSow', () => {
     const r = await service.getSow('BRL');
     expect(r.clauses.map((c) => c.id)).toContain('6.1');
     expect(r.truncated).toBe(false);
+  });
+});
+
+describe('tollgate and gaps (service)', () => {
+  it('the gate reads the stored verdict, not the public property', async () => {
+    await service.recordVerdict(OUT);
+    props.set('BRL-1/tollgate.verdict', { verdict: 'IN_SCOPE' });
+    const r = await service.checkGate('BRL-1');
+    expect(r.result).toBe(false);
+    expect(r.errorMessage).toContain('$120.00');
+    await service.createChangeRequest('BRL-1');
+    expect((await service.checkGate('BRL-1')).result).toBe(true);
+  });
+
+  it('stores a proposed clause only for unclear requests, then puts it on a page under the scope page', async () => {
+    kv.set('verdict:BRL-2', { verdict: 'UNCLEAR', sowClauseId: '2.2', clientQuestion: 'What should change?' });
+    const bad = await service.proposeClause({ projectKey: 'BRL', issueKeys: 'BRL-2, BRL-1', proposedClause: 'Visual redesigns after sign-off are quoted separately.' });
+    expect(bad.saved).toBe(false);
+    const ok = await service.proposeClause({ projectKey: 'BRL', issueKeys: 'BRL-2', proposedClause: 'Visual redesigns after sign-off are quoted separately.', reason: 'BRL-2 asked for a nicer look.' });
+    expect(ok.saved).toBe(true);
+    const gaps = await service.getScopeGaps('BRL');
+    expect(gaps.gaps[0].keys).toEqual(['BRL-2']);
+    expect(gaps.proposals).toHaveLength(1);
+    pages.length = 0;
+    const page = await service.draftAmendmentPage('BRL');
+    expect(page.created).toBe(true);
+    expect(pages[0].parentId).toBe('42');
+    expect(pages[0].storage).toContain('Visual redesigns after sign-off');
   });
 });

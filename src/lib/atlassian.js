@@ -121,6 +121,7 @@ export async function readConfluencePage(pageId, { asApp = false } = {}) {
   return {
     id: page.id,
     title: page.title,
+    spaceId: page.spaceId ?? null,
     version: page.version?.number ?? null,
     storage: page.body?.storage?.value ?? '',
     webui: page._links?.webui ?? null,
@@ -144,13 +145,13 @@ export async function findPageByTitle(spaceId, title) {
   return page ? { id: page.id, webui: page._links?.webui ?? null, base: body._links?.base ?? null } : null;
 }
 
-export async function createConfluencePage(spaceId, title, storage) {
+export async function createConfluencePage(spaceId, title, storage, parentId = null) {
   const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages`, {
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-    body: JSON.stringify({ spaceId, status: 'current', title, body: { representation: 'storage', value: storage } }),
+    body: JSON.stringify({ spaceId, status: 'current', title, ...(parentId ? { parentId } : {}), body: { representation: 'storage', value: storage } }),
   });
-  const page = await json(res, 'Creating the sample SOW page');
+  const page = await json(res, `Creating the Confluence page "${title}"`);
   return { id: page.id, webui: page._links?.webui ?? null, base: page._links?.base ?? null };
 }
 

@@ -49,6 +49,83 @@ const checkUnchecked = (projectKey) => {
   }
 };
 
+// Asks the agent to turn the unclear requests into clauses for the next agreement.
+const proposeClauses = (projectKey) => {
+  try {
+    rovo.open({
+      type: 'forge',
+      agentKey: 'tollgate-agent',
+      agentName: 'Tollgate',
+      prompt: `Where is the agreement for ${projectKey} unclear? Propose a clause for each gap`,
+    });
+  } catch {
+    // Rovo is off on this site.
+  }
+};
+
+// Requests the agreement could not decide, grouped by clause, with the clause the agent proposed for each group.
+const Gaps = ({ projectKey, rovoOn }) => {
+  const [gaps, setGaps] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [page, setPage] = useState(null);
+  const poll = useRef(null);
+  useEffect(() => () => clearInterval(poll.current), []);
+  const load = () => invoke('getGaps').then((r) => { if (r && !r.error) setGaps(r); return r; }).catch(() => null);
+  useEffect(() => { load(); }, []);
+
+  if (!gaps || !gaps.gaps.length) return null;
+  const count = gaps.gaps.reduce((n, g) => n + g.keys.length, 0);
+  const proposalFor = (g) => gaps.proposals.find((p) => p.issueKeys.some((k) => g.keys.includes(k)));
+
+  const follow = () => {
+    proposeClauses(projectKey);
+    const before = gaps.proposals.length;
+    let tries = 0;
+    clearInterval(poll.current);
+    setBusy(true);
+    setTimeout(() => setBusy(false), 60000);
+    poll.current = setInterval(async () => {
+      tries += 1;
+      const next = await load();
+      if (tries >= 30 || (next?.proposals?.length ?? 0) >= before + gaps.gaps.length) { clearInterval(poll.current); setBusy(false); }
+    }, 6000);
+  };
+  const makePage = async () => {
+    setBusy(true);
+    const r = await invoke('draftAmendment').catch((e) => ({ error: e.message }));
+    setPage(r);
+    setBusy(false);
+  };
+
+  return (
+    <Stack space="space.150">
+      <Heading as="h2">Where the agreement is silent</Heading>
+      <Text>{`${plural(count, 'request')} in the last ${gaps.days} days could not be decided from the agreement, so each one needed a question before work could start. A clause in the next agreement would settle them.`}</Text>
+      {gaps.gaps.map((g) => {
+        const p = proposalFor(g);
+        return (
+          <Stack key={g.clauseId ?? 'none'} space="space.050">
+            <Text weight="bold">{`${g.clauseId ? `Clause ${g.clauseId}${g.heading ? ` · ${g.heading}` : ''}` : 'No clause covers it'}: ${plural(g.keys.length, 'request')}`}</Text>
+            <Text size="small" color="color.text.subtle">{g.requests.map((r) => `${r.key} ${r.summary}`).join(' · ')}</Text>
+            {p ? (
+              <Inline space="space.100" alignBlock="start">
+                <Lozenge appearance="new">Proposed clause</Lozenge>
+                <Text>{p.proposedClause}</Text>
+              </Inline>
+            ) : null}
+          </Stack>
+        );
+      })}
+      <Inline space="space.100" shouldWrap>
+        {rovoOn ? <Button onClick={follow} isDisabled={busy}>{busy ? 'Drafting: proposals appear here as they are saved' : gaps.proposals.length ? 'Propose again with Tollgate' : 'Propose clauses with Tollgate'}</Button> : null}
+        {gaps.proposals.length ? <Button appearance="subtle" onClick={makePage} isDisabled={busy}>Put the proposals on a Confluence page</Button> : null}
+      </Inline>
+      {page?.error ? <Text color="color.text.danger">{page.error}</Text> : null}
+      {page?.url ? <Text>{page.created ? 'Created ' : 'Already created today: '}<Link href={page.url} openNewTab>{page.title}</Link></Text> : null}
+    </Stack>
+  );
+};
+
 const App = () => {
   const [days, setDays] = useState(30);
   const [data, setData] = useState(null);
@@ -156,6 +233,7 @@ const App = () => {
         <DynamicTable head={head} rows={rows} rowsPerPage={20} emptyView={`No requests in the last ${days} days.`} />
       </Box>
       {data.truncated ? <Text size="small" color="color.text.subtle">Showing the newest 100 requests.</Text> : null}
+      <Gaps projectKey={data.projectKey} rovoOn={rovoOn} />
     </Stack>
   );
 };
