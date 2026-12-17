@@ -195,14 +195,14 @@ Each check uses Rovo credits on the judge's site. Hours are the model's estimate
 
 | # | Image | Caption | Source |
 |:-:|:--|:--|:--|
-| 1 | Tollgate panel on the Math II item: OUT OF SCOPE, clause 3.1 quote next to the client's words, "$120.00 extra" | A verdict, the sentence that backs it, and a price. | Still from video clip 1 (`04.mov`). Also the thumbnail. |
+| 1 | Tollgate panel on the Math II item: OUT OF SCOPE, clause 3.1 quote next to the client's words, "$120.00 extra" | A verdict, the sentence that backs it, and a price. | Card: caption plus a high-resolution crop of the BRL-39 panel with "Quotes verified" (2026-12-17). |
 | 2 | Agent session on the work item with Rovo's Confirm card | The agent asks before it saves anything. | Video clip 4 (`03.mov`) |
-| 3 | Tollgate tab: "$5,280.00 of extra work is not billed yet", table, and the agent giving the same totals | One number per space: extra work not billed yet. | `docs/img/scope-summary.jpg` (production install, 2026-12-07) |
-| 4 | UNCLEAR verdict on "Make the homepage look more premium" with the question to ask | When the agreement cannot decide, Tollgate writes the question to ask. | Video clip 6 (`06.mov`) |
+| 3 | Tollgate tab: "$5,280.00 of extra work is not billed yet", table, and the agent giving the same totals | One number per space: extra work not billed yet. | Card: the Billing team's Tollgate tab (2026-12-17) |
+| 4 | UNCLEAR verdict on "Make the homepage look more premium" with the question to ask | When the agreement cannot decide, Tollgate writes the question to ask. | Card: BRL-6 panel (2026-12-17) |
 | 5 | Linked change request work item with hours and cost | Extra work becomes a change request in one click. | Video clip 5 (`05.mov`) |
-| 6 | Settings page with the three sample buttons, scope link and rate | Three one-click samples, so a first check needs no scope document. | Video clip 3 (`02.mov`) |
+| 6 | Settings page with the three sample buttons, scope link and rate | Three one-click samples, so a first check needs no scope document. | Card: settings page (2026-12-17) |
 | 7 | "The SOW changed since this check" warning | Verdicts are flagged when the agreement changes. | Video clip 9 (`09.mov`) |
-| 8 | README evaluation table | 54 requests, three scope documents, no extra work given away. | GitHub README |
+| 8 | Evaluation numbers: 0 / 23, 12 / 12, 0 / 2 | 54 requests, three scope documents, no extra work given away. | Card rendered from eval/RESULTS.md |
 | 9 (optional) | An MCP client calling the Tollgate tools | The same check from a third-party agent. | Only with the MCP bonus |
 
 `docs/spike/*.jpg` are from the first-day spike and show an older panel. Do not use them in the gallery.
