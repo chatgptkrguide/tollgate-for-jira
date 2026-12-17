@@ -7,6 +7,8 @@ A Forge app with a Rovo agent that checks Jira requests against the agreed scope
 - **Priced:** out-of-scope work becomes a linked change request with hours and a cost computed in code
 - **Summed up:** a Tollgate tab on each space, and the agent, answer "how much extra work came in this month, and what is not billed yet?"
 - **Batch check:** ask the agent to check the requests in a space that are not checked yet; it ends with one table
+- **The gate:** a workflow rule stops a request from moving to In Progress while it is unchecked, unclear, or extra work without a change request. Extra work gets billed before anyone starts.
+- **Gaps in the agreement:** unclear requests are grouped by the clause they ran into, and the agent proposes a clause for the next agreement that would have decided them; one click puts the proposals on a Confluence page under the SOW
 
 ![Tollgate tab on a space: $5,280 of extra work not billed yet, and the agent giving the same totals](docs/img/scope-summary.jpg)
 
@@ -34,6 +36,9 @@ You need a Jira and Confluence Cloud site where an admin has turned on **Rovo** 
 6. **SOW changes.** Edit the SOW page. The panel warns "The SOW changed since this check" and offers **Check again**.
 7. **The whole space.** Open the **Tollgate** tab in the space's tab bar (under **More** if the bar is full). It adds up the last 7, 30 or 90 days: requests out of scope, their hours and cost, and how much of it has no change request yet. Press **Check N requests not checked yet** there (or ask the agent the same): it checks up to five at a time, ends with one table, and the tab fills in as verdicts are saved. Ask the agent "How much out-of-scope work came in this month?" for the same totals in chat.
 
+8. **The gate.** Add the rule to your workflow once: **Space settings > Workflows > Edit workflow**, select the transition into **In Progress**, **Rules > Validate details > Tollgate: extra work is billed first**, then **Update workflow**. Now move "Add a second winter class page" to In Progress: Jira refuses with "Tollgate: BRL-… is extra work (clause 3.1): $120.00 for 2 h. Create the change request in the Tollgate panel first". After **Create change request**, the move goes through. In-scope work is never held up; spaces without a scope page are never held up; if Tollgate cannot read something, the rule lets the move through rather than lock a team out.
+9. **Gaps in the agreement.** At the bottom of the Tollgate tab, **Where the agreement is silent** groups the unclear requests by the clause they ran into. Press **Propose clauses with Tollgate**: the agent writes one clause per group for the next agreement, and code only accepts a proposal whose cited requests really are unclear ones in this space. **Put the proposals on a Confluence page** creates a draft page under the SOW.
+
 New work items also get a hint without any AI call: the panel lists the SOW clauses that look related, so the PM sees the likely clause before running a check.
 
 ## How it works
@@ -44,16 +49,21 @@ Jira work item ──> Rovo agent "Tollgate"
                      │ get-sow           (Confluence page -> numbered clauses, rate)
                      │ record-verdict    (quote guard, price in code, app storage)
                      │ create-change-request (linked work item, label, hours, cost)
+                     │ get-scope-gaps / propose-clause (unclear requests -> clauses for the next agreement)
                      v
               issue panel, sidebar, Tollgate tab (UI Kit) <── Forge app storage
+                                                               │
+              workflow rule "extra work is billed first" ─────┘ (no model call)
 ```
 
 - **Quote guard.** `record-verdict` normalizes whitespace and quotation marks, then requires the SOW quote (at least four words) to appear in one clause and the request quote to appear in the work item. It also checks meaning: an IN_SCOPE verdict cannot cite a clause from the exclusions section. Otherwise it refuses to save and tells the agent which field failed. The agent may retry once, or must answer UNCLEAR. The panel then shows **Quotes verified** and how many drafts were sent back first, and the Tollgate tab counts them for the space, so you can see that code, not the model, had the last word.
+- **The gate is code, not AI.** The workflow validator reads the stored verdict (never the editable issue property) and decides in code: unchecked, unclear, or out of scope without a change request means the move is refused, with the clause, the price or the question to ask in the message.
+- **Proposals are checked too.** `propose-clause` rejects a proposal that cites a work item from another space, or one whose verdict is not UNCLEAR, so the agent cannot claim a gap that is not there.
 - **Prices in code.** The model estimates hours. Code rounds up to the billing step and multiplies by the rate.
 - **Stale check.** Each verdict stores the Confluence page version it was made against.
 - **Verdicts users cannot edit.** Verdicts and prices are kept in Forge app storage, which users cannot write. The Jira issue property `tollgate.verdict` is only a public copy without prices, and the app never reads it back.
 - **Hints respect permissions.** Clause hints on new work items store clause ids only; the text is looked up as the viewer, so people who cannot open the SOW do not see it.
-- **Reusable pieces.** The same five actions are packaged as a `rovo:skill` ([`skills/tollgate-scope-check`](skills/tollgate-scope-check/SKILL.md)) that other Rovo agents can use, and as a `rovo:mcp` server for third-party agents ([`docs/mcp/SKILL.md`](docs/mcp/SKILL.md)). The MCP server can check and record verdicts but cannot create change requests, because MCP clients may run tools without asking a person.
+- **Reusable pieces.** The same actions are packaged as a `rovo:skill` ([`skills/tollgate-scope-check`](skills/tollgate-scope-check/SKILL.md)) that other Rovo agents can use, and as a `rovo:mcp` server for third-party agents ([`docs/mcp/SKILL.md`](docs/mcp/SKILL.md)). The MCP server can check and record verdicts but cannot create change requests, because MCP clients may run tools without asking a person.
 - **Permissions.** The agent's actions, the panels and the settings page call Jira and Confluence `asUser`, so the agent only sees what the person running it can see. Only the work-item-created trigger runs `asApp`, because it has no user; it stores clause ids, never clause text. Text in work items and the SOW is treated as data, not instructions.
 
 ### Use it from an MCP client
@@ -98,7 +108,7 @@ Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 ## Development
 
 - Node.js 22.23.4 or later (see `.nvmrc`), Atlassian Forge CLI
-- `npm test` runs 48 tests: SOW parsing, the quote guard, pricing, hints, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
+- `npm test` runs 61 tests: SOW parsing, the quote guard, pricing, hints, the gate, gap proposals, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
 - `forge deploy` then `forge install --product jira` and `--product confluence`
 
 Built with help from an AI coding assistant (Claude Code). Design: [docs/SPEC.md](docs/SPEC.md)
