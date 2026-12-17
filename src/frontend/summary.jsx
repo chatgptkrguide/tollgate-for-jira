@@ -107,12 +107,7 @@ const Gaps = ({ projectKey, rovoOn }) => {
           <Stack key={g.clauseId ?? 'none'} space="space.050">
             <Text weight="bold">{`${g.clauseId ? `Clause ${g.clauseId}${g.heading ? ` · ${g.heading}` : ''}` : 'No clause covers it'}: ${plural(g.keys.length, 'request')}`}</Text>
             <Text size="small" color="color.text.subtle">{g.requests.map((r) => `${r.key} ${r.summary}`).join(' · ')}</Text>
-            {p ? (
-              <Inline space="space.100" alignBlock="start">
-                <Lozenge appearance="new">Proposed clause</Lozenge>
-                <Text>{p.proposedClause}</Text>
-              </Inline>
-            ) : null}
+            {p ? <Text>{`Proposed clause: ${p.proposedClause}`}</Text> : null}
           </Stack>
         );
       })}

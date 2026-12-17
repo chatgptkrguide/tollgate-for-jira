@@ -12,7 +12,7 @@ export function findGaps(items, verdicts) {
     const v = verdicts.get(item.key);
     if (v?.verdict !== 'UNCLEAR') continue;
     const id = v.sowClauseId ?? null;
-    const g = groups.get(id) ?? { clauseId: id, heading: v.sowClauseHeading ?? null, keys: [], requests: [] };
+    const g = groups.get(id) ?? { clauseId: id, heading: v.sowClauseHeading ? String(v.sowClauseHeading).replace(/^\d+(\.\d+)*\.?\s+/, '') : null, keys: [], requests: [] };
     g.keys.push(item.key);
     g.requests.push({ key: item.key, summary: item.summary, question: v.clientQuestion ?? null, requestQuote: v.requestQuote ?? null });
     groups.set(id, g);

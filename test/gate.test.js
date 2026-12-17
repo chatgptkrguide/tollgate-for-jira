@@ -40,7 +40,7 @@ describe('gateDecision', () => {
 describe('findGaps', () => {
   const items = ['BRL-6', 'BRL-31', 'BRL-32', 'BRL-36', 'BRL-9'].map((key) => ({ key, summary: `s ${key}` }));
   const verdicts = new Map([
-    ['BRL-6', { verdict: 'UNCLEAR', sowClauseId: '2.2', sowClauseHeading: 'Support', clientQuestion: 'q6' }],
+    ['BRL-6', { verdict: 'UNCLEAR', sowClauseId: '2.2', sowClauseHeading: '2. Support', clientQuestion: 'q6' }],
     ['BRL-31', { verdict: 'UNCLEAR', sowClauseId: '2.2', clientQuestion: 'q31' }],
     ['BRL-32', { verdict: 'UNCLEAR', sowClauseId: '2.2' }],
     ['BRL-36', { verdict: 'UNCLEAR', sowClauseId: null }],
