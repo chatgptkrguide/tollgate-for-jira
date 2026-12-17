@@ -192,6 +192,8 @@ Tollgate is a Forge app (manifest and Forge modules, runtime `nodejs24.x`) built
 8. **Gaps:** on the Tollgate tab, **Propose clauses with Tollgate**, confirm in Rovo. Expected: a proposed clause under each group of unclear requests; **Put the proposals on a Confluence page** creates a page under the SOW.
 9. **Own scope document (optional):** paste a Confluence page link in the settings page, set the rate and billing step, press **Save**. Numbered paragraphs such as `3.1` become clauses.
 
+**No Rovo on your site?** Steps 2 and 3 still work: each work item's panel lists the SOW clauses that look related (no AI) and says Rovo is off, and the Tollgate tab lists the sample requests. The verdicts, change requests and gate are in the demo video. (Dry-run on a second site without Rovo on 2026-12-17: install with Confluence ticked, sample button, panel and tab all worked.)
+
 Each check uses Rovo credits on the judge's site. Hours are the model's estimate, and Rovo's model is not pinned, so a re-run can differ.
 
 ## Image gallery
