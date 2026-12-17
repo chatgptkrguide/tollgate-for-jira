@@ -2,7 +2,7 @@
 
 Three sets: an agency SOW (30 requests, keyed by the developer), a team quarterly plan (12, keyed by a separate AI reviewer session) and an independent maintenance retainer (12, contract, requests and key all written by a separate AI session after the agent's instructions were frozen; see the last section). The first section below is the agency set.
 
-Run on 2026-12-05 on the demo site, development deploy, Rovo agent "Tollgate Scope Guard".
+Run on 2026-12-05 on the demo site, development deploy, Rovo agent "Tollgate Scope Guard" (renamed "Tollgate" on 2026-12-17).
 
 - **SOW:** [`demo/sow-brightline.html`](../demo/sow-brightline.html), a fictional academy website plus video lessons
   - 17 numbered clauses and a 4-item appendix
@@ -59,7 +59,7 @@ A keyword match runs on every new work item, without any model call. It puts the
 
 ## Limits
 
-- One run per set. Rovo's model is not pinned, so a re-run can differ.
+- Rovo's model is not pinned, so a re-run can differ. Each set was run twice (agency: December 5 and 17; team and retainer: two runs each).
 - The agency answer key was written by the developer. The team-plan key below was written independently.
 - The quote-guard rejections in this run were not logged. Since 2026-12-05, each rejection logs `Tollgate guard rejected`. All 30 stored verdicts passed the guard: their quotes appear verbatim in the SOW and in the work item.
 

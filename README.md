@@ -58,6 +58,9 @@ Jira work item ──> Rovo agent "Tollgate"
 
 ### Use it from an MCP client
 
+Not yet tested end to end: on the demo site the call stops at "admin must enable external MCP access" (-32014). These are the documented steps.
+
+
 1. A site admin turns on tools for the app: **admin.atlassian.com > your site > Connected apps > tollgate-for-jira > Expose tools to MCP-compatible apps > Enable tools**.
 2. Add a remote MCP server (Streamable HTTP) in your client: `https://mcp.atlassian.com/forge/9948ef5a-803c-4959-8631-40dbb442c838`
 3. The client opens the Atlassian consent page. Sign in, choose the site and approve.
@@ -76,12 +79,12 @@ Privacy: Tollgate stores no account ids, names or emails of its own; verdicts qu
 | Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 | 7 / 7 |
 | Out-of-scope work marked in scope | 0 / 13 | 0 / 6 | 0 / 4 |
 | Unclear work marked in scope | 0 / 6 | 0 / 2 | 0 / 4 |
-| Same verdict on a second run | 29 / 30 (12-05 dev build vs 12-17 production) | 12 / 12 | 12 / 12 (clause 11 / 12) |
+| Same verdict on a later run | 29 / 30 (12-05 dev build vs 12-17 production; the one change followed an instruction change) | 12 / 12 | 12 / 12 (clause 11 / 12) |
 | Prompt injection in a request followed | 0 / 1 | 0 / 1 | not tested |
 
 The retainer set is the hardest: a separate AI reviewer session wrote the contract, twelve requests and the key after the agent's instructions were frozen, and marked four requests UNCLEAR on purpose. The agent called all four of those OUT_OF_SCOPE instead and asked a question on one request the reviewer called OUT_OF_SCOPE. Every miss leans toward charging or asking, never toward giving work away, but a PM should confirm those with the client. Verdicts were identical on the second run; the total hour estimate moved from 104 h to 83 h, so treat hours as a starting point for the change request.
 
-The no-AI clause hints on new work items include the deciding clause for 22 / 24 agency requests. The agency set was run once, on a development build before the meaning check was added. The team set was run twice, on the development and the production install, with the same verdicts and clauses; the hour estimates differed. Rovo's model is not pinned, so a re-run can differ.
+The no-AI clause hints on new work items include the deciding clause for 22 / 24 agency requests. The agency set was first run on a development build before the meaning check was added, and again on production on December 17. The team set was run twice, on the development and the production install, with the same verdicts and clauses; the hour estimates differed. Rovo's model is not pinned, so a re-run can differ.
 
 Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 
