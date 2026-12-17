@@ -3,12 +3,13 @@ import { readFileSync } from 'node:fs';
 import { SAMPLES } from '../src/domain/sample.js';
 import { splitClauses, isExclusion } from '../src/domain/sow.js';
 
-const demo = (p) => readFileSync(new URL(`../demo/${p}`, import.meta.url), 'utf8');
+const demo = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
 describe('sample data', () => {
   it.each([
-    ['agency', 'sow-brightline.html', 'requests.json'],
-    ['team', 'plan-billing.html', 'requests-team.json'],
+    ['agency', 'demo/sow-brightline.html', 'demo/requests.json'],
+    ['team', 'demo/plan-billing.html', 'eval/team/requests.json'],
+    ['retainer', 'eval/retainer/sow-smile-lane.html', 'eval/retainer/requests.json'],
   ])('%s sample matches the demo files (run scripts/build-sample.mjs after editing them)', (kind, page, reqs) => {
     expect(SAMPLES[kind].storage).toBe(demo(page));
     expect(SAMPLES[kind].requests.map((r) => r.summary)).toEqual(JSON.parse(demo(reqs)).map((r) => r.summary));

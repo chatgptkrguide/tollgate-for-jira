@@ -99,6 +99,23 @@ describe('quote guard', () => {
   });
 });
 
+describe('preamble guard', () => {
+  const doc = splitClauses('<h1>Retainer: Smile Lane</h1>\n<p>Client: Smile Lane Dental, four clinics (fictional).</p>\n<h2>1. Maintenance</h2>\n<p>1.1 We fix defects in the iOS app and the Android app.</p>');
+  const requestText = 'Please add our fifth clinic to the app';
+  const base = { requestQuote: 'add our fifth clinic', reasoning: 'x', estimatedHours: 4, clientQuestion: 'Which clinic?' };
+
+  it('marks the opening lines as preamble, not numbered clauses', () => {
+    expect(doc.find((c) => c.text.startsWith('Client')).preamble).toBe(true);
+    expect(doc.find((c) => c.id === '1.1').preamble).toBeUndefined();
+  });
+
+  it('refuses a scope decision quoted from the preamble but allows UNCLEAR', () => {
+    const quote = 'Smile Lane Dental, four clinics';
+    expect(validateVerdict({ ...base, verdict: 'OUT_OF_SCOPE', sowQuote: quote }, { clauses: doc, requestText }).errors.join(' ')).toMatch(/opening lines/);
+    expect(validateVerdict({ ...base, verdict: 'UNCLEAR', sowQuote: quote }, { clauses: doc, requestText }).ok).toBe(true);
+  });
+});
+
 describe('priceChange', () => {
   it('rounds up to the billing step', () => {
     expect(priceChange(3.2, { hourlyRate: 60 })).toEqual({ billedHours: 3.5, amount: 210 });

@@ -15,10 +15,11 @@ const SAMPLES = {
     label: 'Team plan: quarterly roadmap',
     title: 'Q1 plan - Billing team (Tollgate sample)',
     storage: read('demo/plan-billing.html'),
-    requests: requests('demo/requests-team.json'),
+    // All twelve requests of the team evaluation, so the Tollgate tab shows the totals from the video.
+    requests: requests('eval/team/requests.json'),
     rate: { hourlyRate: 80, currency: 'USD', incrementHours: 1 },
   },
-  // Written by a separate reviewer who never saw the agent's instructions; also the held-out evaluation set.
+  // Written by a separate reviewer who never saw the agent's instructions; also the independent evaluation set.
   retainer: {
     label: 'Retainer: app maintenance',
     title: 'Retainer - Smile Lane Dental (Tollgate sample)',

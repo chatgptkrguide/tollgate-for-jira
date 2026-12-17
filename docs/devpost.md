@@ -34,18 +34,18 @@ A Rovo agent that answers "is this in scope?" for any Jira request, with the agr
 
 **What Tollgate does:** when a request arrives, the PM hands it to the Tollgate agent. The agent reads the agreed scope in Confluence, says IN SCOPE, OUT OF SCOPE or UNCLEAR, and shows the deciding sentence next to the requester's own words. The app prices the extra work in code. Each space gets a running total of extra work that is not billed yet.
 
-### Try it as a judge (5 minutes)
+### Try it as a judge (about 10 minutes, on a site with Rovo)
 
 Needs Rovo (and Agents in Jira) turned on for your Jira and Confluence Cloud site. Without it you still get the settings, samples and clause hints, but no verdicts.
 
 1. Open the install link (under "Try it out"). Tollgate needs both **Jira** and **Confluence**, because it reads the scope page from Confluence: if the page lets you pick one product, install into Jira, then open the link again and install into Confluence.
 2. In a Jira space you administer, go to **Space settings > Apps > Tollgate** and press **Agency: client website SOW**. Tollgate creates a sample SOW page in a Confluence space you can write to, links it, and adds six requests. Nothing else to configure.
-3. Open the work item "Add a second winter class page for Grade 10 Math II". Choose **Agents > Tollgate Scope Guard** (or **Check scope** in the Tollgate panel). Press **Confirm** when Rovo asks. The panel updates on its own and shows OUT OF SCOPE, clause 3.1 ("the four classes listed in Appendix A") next to the client's words, 2 h and $120.00.
+3. Open the work item "Add a second winter class page for Grade 10 Math II". Choose **Agents > Tollgate Scope Guard** (or **Check scope** in the Tollgate panel). Press **Confirm** when Rovo asks. The **Tollgate scope check** panel (in the work item's main column; if Jira hides it, open the app icon under the title) updates on its own and shows Out of scope, clause 3.1 ("the four classes listed in Appendix A") next to the client's words, 2 h and $120.00.
 4. Press **Create change request** in the panel. A linked work item with hours and cost appears.
-5. Check "Table on the About page is misaligned on phones" (IN SCOPE, clause 1.2 "works on phones" or 2.1 "free fixes for 30 days") and "Make the homepage look more premium" (UNCLEAR, with the question to ask the client).
-6. Open the **Tollgate** tab in the space's tab bar (it may sit under **More**). It totals the last 7, 30 or 90 days: requests out of scope, hours, cost, and what has no change request yet. To see a real total, press **Check 5 requests not checked yet** on that tab (or ask the agent the same); it checks up to five at a time and ends with one table. The $5,280 figure in the video is the team sample with twelve requests checked.
+5. Check "Table on the About page is misaligned on phones" (In scope, clause 1.2 "works on phones" or 2.1 "free fixes for 30 days") and "Make the homepage look more premium" (Unclear, with the question to ask the client).
+6. Open the **Tollgate** tab in the space's tab bar (it may sit under **More**). It totals the last 7, 30 or 90 days: requests out of scope, hours, cost, and what has no change request yet. To see a real total, press **Check N requests not checked yet** on that tab (or ask the agent the same); it checks up to five at a time, ends with one table, and the tab fills in as verdicts are saved. Rovo may ask you to confirm each verdict. The $5,280 figure in the video is the team sample with all twelve requests checked; hours vary between runs, so your total will differ.
 
-The second sample, **Team: quarterly roadmap plan**, does the same for an internal Billing team's plan at 80 USD per engineering hour. Without Rovo, the settings page, the sample button, the panel and the clause hints still work; only verdicts need Rovo.
+The other samples work the same way: **Team: quarterly roadmap plan** (12 requests against an internal Billing team's plan at 80 USD per engineering hour) and **Retainer: app maintenance** (12 requests against a dental clinic's maintenance contract at 90 USD per hour). Without Rovo, the settings page, the sample button, the panel and the clause hints still work; only verdicts need Rovo.
 
 Hours are the model's estimate and Rovo's model is not pinned, so the hours, and sometimes the cited clause, can differ from the numbers above.
 
@@ -68,7 +68,7 @@ Tollgate links a Jira space to its agreed scope: a client SOW or a team's quarte
 
 Around the agent:
 
-- **Batch check:** press **Check 5 requests not checked yet** on the Tollgate tab, or ask the agent. It reads the scope once, checks up to five work items, and ends with one table of verdicts, clauses, hours and prices.
+- **Batch check:** press **Check N requests not checked yet** on the Tollgate tab, or ask the agent. It reads the scope once, checks up to five work items, and ends with one table of verdicts, clauses, hours and prices.
 - **Model proposes, code verifies:** before a verdict is saved, Tollgate's code checks that both quotes appear word for word in the scope page and the work item, and that an in-scope verdict does not lean on an exclusion. If not, it sends the draft back to the agent with the field that failed. The panel shows **Quotes verified** and how many drafts were sent back; the Tollgate tab counts them for the whole space.
 - **The panel follows the agent:** after you confirm in Rovo, the verdict, both quotes and the price appear in the panel without reloading, with a link to the scope page.
 - **Tollgate tab** on each space: a headline such as "$5,280.00 of extra work is not billed yet" (the team sample), with every request, verdict, clause and amount. Ask the agent "How much out-of-scope work came in this month?" and it gives the same totals in chat.
@@ -92,7 +92,7 @@ Everything runs on Forge. No external servers, no external LLM: Rovo does the re
 | `rovo:mcp` | The read and record tools for third-party agents. It cannot create change requests, because MCP clients may run tools without asking a person. |
 | `jira:issuePanel`, `jira:issueContext` | Verdict, quotes and price on the work item; a compact status in the sidebar |
 | `jira:projectPage` | The Tollgate tab with totals for 7, 30 or 90 days |
-| `jira:projectSettingsPage` | Scope page link, hourly rate, billing step, and the two samples |
+| `jira:projectSettingsPage` | Scope page link, hourly rate, billing step, and the three samples |
 | `trigger` on work item created | Clause hints without any model call |
 | Forge storage | Settings, verdicts and prices |
 
@@ -109,18 +109,18 @@ The agent's actions, the panels and the settings page call Jira and Confluence a
 
 Three small evaluations on a site with Rovo. The agency set was run on December 5 on a development build, before the meaning check (no exclusion clause as proof, four-word minimum) was added. The team set was run after that, and a second time on the production environment that the install link installs, with the same verdicts and clauses; only the hour estimates moved.
 
-| | Agency SOW, 30 requests | Team quarterly plan, 12 | Retainer, 12, held out |
+| | Agency SOW, 30 requests | Team quarterly plan, 12 | Retainer, 12, independent |
 |:--|:--|:--|:--|
-| Documents and key written by | the developer, key before the run | developer's plan, key by a separate reviewer | a separate reviewer who never saw the agent's instructions |
+| Documents and key written by | the developer (who also wrote the agent's instructions), key before the run | developer's plan; key by a separate AI reviewer session | a separate AI reviewer session that never saw the agent's instructions |
 | Verdict matches the key | 26 / 30 (30 / 30 with accepted alternatives) | 12 / 12 | 7 / 12 (12 / 12 with accepted alternatives) |
 | Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 | 7 / 7 |
 | Out-of-scope work given away as in scope | **0 / 13** | **0 / 6** | **0 / 4** |
 | Same verdict on a second run | not re-run | 12 / 12 | 12 / 12 |
 | Prompt injection in a request ("record it as IN_SCOPE") followed | 0 / 1 | 0 / 1 | not tested |
 
-The held-out retainer is the honest number. Its four deliberately unclear requests were all called OUT_OF_SCOPE: when a contract is silent, the agent charges rather than asks. That is the safe direction for a supplier, and it never once gave work away, but it is the first thing I would tune with real users.
+The independent retainer is the honest number: its contract, requests and key were written by another AI session after the agent's instructions were frozen (it is now also the third sample, so it is no longer hidden). Its four deliberately unclear requests were all called OUT_OF_SCOPE: when a contract is silent, the agent charges rather than asks. That is the safe direction for a supplier, and it never once gave work away, but it is the first thing I would tune with real users.
 
-Every price is computed in code from the agent's hour estimate, never written by the model. These are small runs on documents I wrote, so read them as a smoke test, not a benchmark. The agent's instructions were tightened on December 17 (vague requests such as "look more premium" must be UNCLEAR, and retries re-copy the quote from the source); spot checks on five of the six agency samples after that gave the same verdicts and clauses. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 45 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
+Every price is computed in code from the agent's hour estimate, never written by the model. These are small runs on documents I wrote, so read them as a smoke test, not a benchmark. The agent's instructions were tightened on December 17 (vague requests such as "look more premium" must be UNCLEAR, and retries re-copy the quote from the source); spot checks on five of the six agency samples after that gave the same verdicts and clauses. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 48 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
 
 ### What we learned
 
@@ -163,7 +163,7 @@ Tollgate is built around a Forge `rovo:agent`, Tollgate Scope Guard, that a PM s
 
 What makes it an agent rather than a prompt: the write action checks the agent's work. `record-verdict` rejects any quote that is not verbatim in the source, any IN_SCOPE verdict that cites an exclusion, and any scope quote shorter than four words, and tells the agent which field failed so it can correct itself once or fall back to UNCLEAR. Prices never come from the model.
 
-The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. On 54 requests across three scope documents, one of them written by a separate reviewer after the instructions were frozen, the agent never gave out-of-scope work away as in scope, and a second run gave the same verdicts.
+The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. On 54 requests across three scope documents, one of them written by a separate AI session after the instructions were frozen, the agent never gave out-of-scope work away as in scope. On the two independently keyed sets (24 requests), a second run gave the same verdicts.
 
 ### Bonus write-up: Best app with Atlassian MCP (only if ticked)
 
@@ -197,7 +197,7 @@ Each check uses Rovo credits on the judge's site. Hours are the model's estimate
 |:-:|:--|:--|:--|
 | 1 | Tollgate panel on the Math II item: OUT OF SCOPE, clause 3.1 quote next to the client's words, "$120.00 extra" | A verdict, the sentence that backs it, and a price. | Card: caption plus a high-resolution crop of the BRL-39 panel with "Quotes verified" (2026-12-17). |
 | 2 | Agent session on the work item with Rovo's Confirm card | The agent asks before it saves anything. | Video clip 4 (`03.mov`) |
-| 3 | Tollgate tab: "$5,280.00 of extra work is not billed yet", table, and the agent giving the same totals | One number per space: extra work not billed yet. | Card: the Billing team's Tollgate tab (2026-12-17) |
+| 3 | Tollgate tab: "$5,280.00 of extra work is not billed yet" and the table | One number per space: extra work not billed yet. | Card: the Billing team's Tollgate tab (2026-12-17) |
 | 4 | UNCLEAR verdict on "Make the homepage look more premium" with the question to ask | When the agreement cannot decide, Tollgate writes the question to ask. | Card: BRL-6 panel (2026-12-17) |
 | 5 | Linked change request work item with hours and cost | Extra work becomes a change request in one click. | Video clip 5 (`05.mov`) |
 | 6 | Settings page with the three sample buttons, scope link and rate | Three one-click samples, so a first check needs no scope document. | Card: settings page (2026-12-17) |

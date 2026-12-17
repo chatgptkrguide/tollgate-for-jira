@@ -52,6 +52,10 @@ export function validateVerdict(input, { clauses, requestText }) {
     if (!clause) errors.push('sowQuote is not a verbatim sentence from the SOW (copy it exactly from get-sow)');
     else if (words(input.sowQuote) < MIN_SOW_QUOTE_WORDS) errors.push(`sowQuote must be at least ${MIN_SOW_QUOTE_WORDS} words of the clause, enough to show what it covers`);
     // Meaning check: a sentence from the exclusions can only show that work is NOT covered.
+    // The opening lines name the parties and dates; they do not say what the work covers.
+    else if (clause.preamble && verdict !== 'UNCLEAR') {
+      errors.push('sowQuote is from the opening lines of the SOW (title, parties, dates), which do not define the work. Quote the numbered clause that covers or excludes it, or use UNCLEAR');
+    }
     else if (verdict === 'IN_SCOPE' && isExclusion(clause)) {
       errors.push(`sowQuote is from "${clause.heading}", which lists what the SOW excludes, so it cannot show the request is in scope. Quote the clause that covers it, or use OUT_OF_SCOPE or UNCLEAR`);
     }

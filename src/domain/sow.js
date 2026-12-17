@@ -82,7 +82,8 @@ export function splitClauses(storage) {
     let id = numbered ? numbered[1] : `${sectionLabel}.${item}`;
     while (used.has(id)) id = `${id}'`;
     used.add(id);
-    clauses.push({ id, heading, text: line });
+    // Lines before the first numbered section (title, parties, dates) are kept for context but cannot decide scope.
+    clauses.push(sectionLabel === '0' && !numbered ? { id, heading, text: line, preamble: true } : { id, heading, text: line });
   }
   return clauses;
 }

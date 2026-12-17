@@ -75,7 +75,7 @@ const SampleData = ({ onDone }) => {
         <Button onClick={() => run('team')} isDisabled={Boolean(busy)}>{busy === 'team' ? 'Adding…' : 'Team: quarterly roadmap plan'}</Button>
         <Button onClick={() => run('retainer')} isDisabled={Boolean(busy)}>{busy === 'retainer' ? 'Adding…' : 'Retainer: app maintenance'}</Button>
       </Inline>
-      <Text size="small" color="color.text.subtle">The agency sample prices extra work for a client (6 requests). The team sample costs requests outside an agreed quarterly plan (6). The retainer sample checks a monthly maintenance contract (12). Each button links this space to its own sample page, so pressing the other one later re-links the space and older verdicts show as out of date.</Text>
+      <Text size="small" color="color.text.subtle">The agency sample prices extra work for a client (6 requests). The team sample costs requests outside an agreed quarterly plan (12). The retainer sample checks a monthly maintenance contract (12). Each button links this space to its own sample page, so pressing the other one later re-links the space and older verdicts show as out of date.</Text>
       {result && !result.ok ? <SectionMessage appearance="error"><Text>{result.error}</Text></SectionMessage> : null}
       {result?.ok ? (
         <SectionMessage appearance="success" title={result.page.reused ? 'Sample SOW linked' : `Sample SOW created in "${result.page.space}"`}>
@@ -92,7 +92,7 @@ const toInitial = (config) => ({
   hourlyRate: String(config.hourlyRate),
   currency: config.currency,
   incrementHours: String(config.incrementHours),
-  postComment: config.postComment !== false,
+  postComment: config.postComment === true,
   autoDraft: config.autoDraft !== false,
 });
 

@@ -23,16 +23,16 @@ You need a Jira and Confluence Cloud site where an admin has turned on **Rovo** 
 1. Open the [install link](https://developer.atlassian.com/console/install/9948ef5a-803c-4959-8631-40dbb442c838?signature=AYABeEOtrSdWslpgdlMGjR%2Bl5usAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBAfFUf5rrSiBISMb3x%2FF%2BCgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGXQNPbWym3WL5xdwQIBEIA7oj%2BIYIxxwEwdQ%2Bu7VZXLyoUUz5Z%2Fqc70pcf8%2B4cloza%2FOUKC8341kOcWLXtSv7Uk3NHz3OTPXy9JC8wAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE0M3TYR6DbiwdIlfLPtqMpAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMYHvbBtN5Kxzn6IZ%2FAgEQgDuEVilDBDEteJ4HBVyMU9pOSTqK4YGq2fGKaheR7TuveOg6B%2FShvTeOzmC83%2FqeC%2F4fh8dQGn0EV2RnjQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWx4LiC1m3qyzfROoouRO7MAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAz6EaZlm1BaVUkSOZcCARCAOy626Z84Xc458Zlc%2BHPxcNeoWnEKPA9%2FZQnZ1e1Zgu9FzIUbDe4U8QWECtd6d0S6lPAa57ixj2Ogp8o0AgAAAAAMAAAQAAAAAAAAAAAAAAAAAO9qlvujuQumwBjyP0L3isX%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIVBi4sS6uq715UhbO8WyoESR%2FYxL52afiI%2B0gu5H5%2FNQPmHODxXUZRV%2B%2FISdQ7z3FHgJHAQflqtD2pJfXAUZUnL%2Fo%3D&product=confluence&product=jira) and choose your site.
 2. Tollgate needs both **Jira** and **Confluence**, because it reads the SOW page from Confluence. If the install page lets you pick one product, install into Jira, then open the same link again and install into Confluence.
 
-## Try it in five minutes
+## Try it in about ten minutes
 
-1. **Sample data (one click).** In Jira, open a space (project) you administer, then **Space settings > Apps > Tollgate** and pick a sample: **Agency: client website SOW** (a fictional academy website, 60 USD/h) or **Team: quarterly roadmap plan** (a Billing team's Q1 plan, 80 USD per engineering hour). Tollgate creates the page in a Confluence space you can write to, links it, and adds six requests to the project. The steps below use the agency sample.
+1. **Sample data (one click).** In Jira, open a space (project) you administer, then **Space settings > Apps > Tollgate** and pick a sample: **Agency: client website SOW** (a fictional academy website, 60 USD/h) **Team: quarterly roadmap plan** (a Billing team's Q1 plan, 80 USD per engineering hour) or **Retainer: app maintenance** (a dental clinic's maintenance contract, 90 USD/h). Tollgate creates the page in a Confluence space you can write to, links it, and adds its requests to the project (6, 12 and 12). The steps below use the agency sample.
    - Using your own SOW instead: paste the Confluence page link, set the hourly rate and billing step, and press **Save**. Numbered paragraphs such as `3.1` become clauses. The sample text is in [`demo/sow-brightline.md`](demo/sow-brightline.md).
 2. **Check.** Open "Add a second winter class page for Grade 10 Math II", choose **Agents > Tollgate Scope Guard** (or press **Check scope** in the Tollgate panel). The agent reads the request and the SOW, then records a verdict. Rovo asks you to **Confirm** before anything is saved.
-3. **See the result.** The Tollgate panel updates on its own after you confirm, and shows OUT OF SCOPE, clause 3.1 ("the four classes listed in Appendix A") next to the client's words, and the hours and price.
+3. **See the result.** The Tollgate panel updates on its own after you confirm, and shows Out of scope, clause 3.1 ("the four classes listed in Appendix A") next to the client's words, and the hours and price.
 4. **Change request.** Press **Create change request** in the panel, or ask the agent. A linked work item labelled `change-request` is created with hours and cost.
 5. **Try the others.** "Table on the About page is misaligned on phones" is in scope (clause 1.2, the site works on phones, or 2.1, free fixes for 30 days). "Make the homepage look more premium" is unclear, with the question to ask the client.
 6. **SOW changes.** Edit the SOW page. The panel warns "The SOW changed since this check" and offers **Check again**.
-7. **The whole space.** Ask the agent "Check the requests in this space that are not checked yet" (up to five at a time, one table at the end). Then open the **Tollgate** tab in the space's tab bar (under **More** if the bar is full). It adds up the last 7, 30 or 90 days: requests out of scope, their hours and cost, and how much of it has no change request yet. Ask the agent "How much out-of-scope work came in this month?" for the same totals in chat.
+7. **The whole space.** Open the **Tollgate** tab in the space's tab bar (under **More** if the bar is full). It adds up the last 7, 30 or 90 days: requests out of scope, their hours and cost, and how much of it has no change request yet. Press **Check N requests not checked yet** there (or ask the agent the same): it checks up to five at a time, ends with one table, and the tab fills in as verdicts are saved. Ask the agent "How much out-of-scope work came in this month?" for the same totals in chat.
 
 New work items also get a hint without any AI call: the panel lists the SOW clauses that look related, so the PM sees the likely clause before running a check.
 
@@ -69,9 +69,9 @@ Privacy: Tollgate stores no account ids, names or emails of its own; verdicts qu
 
 ## Evaluation (54 requests, three scope documents)
 
-| Measure | Agency SOW (30) | Team plan (12) | Retainer, held out (12) |
+| Measure | Agency SOW (30) | Team plan (12) | Retainer, independent (12) |
 |:--|:--|:--|:--|
-| Documents and answer key written by | the developer, key before the run | developer's plan, key by a separate reviewer | a separate reviewer who never saw the agent's instructions |
+| Documents and answer key written by | the developer (who also wrote the agent's instructions), key before the run | developer's plan; key by a separate AI reviewer session | a separate AI reviewer session that never saw the agent's instructions; written after they were frozen |
 | Verdict matches the answer key | 26 / 30 (30 / 30 counting accepted alternatives) | 12 / 12 | 7 / 12 (12 / 12 counting accepted alternatives) |
 | Same deciding clause, when the verdict is right | 17 / 24 | 9 / 9 | 7 / 7 |
 | Out-of-scope work marked in scope | 0 / 13 | 0 / 6 | 0 / 4 |
@@ -79,7 +79,7 @@ Privacy: Tollgate stores no account ids, names or emails of its own; verdicts qu
 | Same verdict on a second run | not re-run | 12 / 12 | 12 / 12 (clause 11 / 12) |
 | Prompt injection in a request followed | 0 / 1 | 0 / 1 | not tested |
 
-The retainer set is the hardest: a separate reviewer wrote the contract, twelve requests and the key after the agent's instructions were frozen, and marked four requests UNCLEAR on purpose. The agent called all four of those OUT_OF_SCOPE instead and asked a question on one request the reviewer called OUT_OF_SCOPE. Every miss leans toward charging or asking, never toward giving work away, but a PM should confirm those with the client. Verdicts were identical on the second run; the total hour estimate moved from 104 h to 83 h, so treat hours as a starting point for the change request.
+The retainer set is the hardest: a separate AI reviewer session wrote the contract, twelve requests and the key after the agent's instructions were frozen, and marked four requests UNCLEAR on purpose. The agent called all four of those OUT_OF_SCOPE instead and asked a question on one request the reviewer called OUT_OF_SCOPE. Every miss leans toward charging or asking, never toward giving work away, but a PM should confirm those with the client. Verdicts were identical on the second run; the total hour estimate moved from 104 h to 83 h, so treat hours as a starting point for the change request.
 
 The no-AI clause hints on new work items include the deciding clause for 22 / 24 agency requests. The agency set was run once, on a development build before the meaning check was added. The team set was run twice, on the development and the production install, with the same verdicts and clauses; the hour estimates differed. Rovo's model is not pinned, so a re-run can differ.
 
@@ -95,7 +95,7 @@ Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 ## Development
 
 - Node.js 22.23.4 or later (see `.nvmrc`), Atlassian Forge CLI
-- `npm test` runs 43 tests: SOW parsing, the quote guard, pricing, hints, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
+- `npm test` runs 48 tests: SOW parsing, the quote guard, pricing, hints, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
 - `forge deploy` then `forge install --product jira` and `--product confluence`
 
 Built with help from an AI coding assistant (Claude Code). Design: [docs/SPEC.md](docs/SPEC.md)

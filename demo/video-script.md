@@ -14,7 +14,7 @@ Recorded on the demo site with Rovo. Prepare before recording:
 |:--|:--|:--|
 | 0:00–0:12 | Tollgate panel on the Math II item: OUT OF SCOPE, clause 3.1 quote next to the client's words, "$120.00 extra" | "A client asked for one more class page. Tollgate says it is out of scope, shows the contract sentence that says so next to the client's words, and prices it: 120 dollars." |
 | 0:12–0:27 | Jira board with a column of client requests | "I build websites for small clients. After launch, small requests keep coming. Checking the contract takes longer than doing the work, so I do it for free. Internal teams have the same problem with a quarterly plan." |
-| 0:27–0:35 | Space settings > Apps > Tollgate: the two sample buttons, then the SOW link and rate | "Tollgate links a Jira space to its agreed scope in Confluence. A sample loads in one click." |
+| 0:27–0:35 | Space settings > Apps > Tollgate: the three sample buttons, then the SOW link and rate | "Tollgate links a Jira space to its agreed scope in Confluence. A sample loads in one click." |
 | 0:35–1:15 | Math II item > Agents > Tollgate Scope Guard; cut to the Confirm card; Confirm; panel fills in | "I hand the request to the Tollgate agent. It reads the request and the SOW, and Rovo asks me to confirm before anything is saved. Clause 3.1 covers four classes; this is a fifth. The hours are the agent's estimate; the price is computed in code from my rate." |
 | 1:15–1:35 | Create change request > the linked CR work item | "One click turns it into a change request, linked to the original, ready to send to the client." |
 | 1:35–2:00 | About table item: IN SCOPE (1.2 or 2.1; the 2026-12-08 check cited 1.2). Premium homepage: UNCLEAR with the question to ask | "Not everything is extra. The contract promises the site works on phones, so a broken table on a phone is in scope. When the contract cannot decide, Tollgate says unclear and writes the question to ask." |
@@ -33,7 +33,7 @@ Rules that apply to the video (Codegeist 2026 official rules, section 4): under 
 |:-:|:-:|:--|:--|:--|
 | 1 | `04.mov` | Panel on the Math II item after the verdict: OUT OF SCOPE, 3.1 quote, request quote, "$120.00 extra" | BRL-39 (already checked), or BRL-40 after clip 4 | Used twice: opening hook (0:00) and the result (1:10) |
 | 2 | `01.mov` | Board with the client requests | BRL board | 5 s slow pan |
-| 3 | `02.mov` | Settings: two sample buttons, SOW link, rate | BRL > Space settings > Apps > Tollgate | Do not press a sample button on camera; it creates data |
+| 3 | `02.mov` | Settings: three sample buttons, SOW link, rate | BRL > Space settings > Apps > Tollgate | Do not press a sample button on camera; it creates data |
 | 4 | `03.mov` | Agents > Tollgate Scope Guard on the fresh Math II item, Confirm card, Confirm | BRL-40 | Cut the thinking time to 1 s |
 | 5 | `05.mov` | Create change request, then open the linked CR | BRL-40 (or BRL-39) | BRL-1 already has an old CR (BRL-7); do not use it |
 | 6 | `06.mov` | About table item: IN SCOPE 1.2 or 2.1; premium homepage: UNCLEAR with the question | BRL-2, BRL-6 | Already checked 2026-12-08 |

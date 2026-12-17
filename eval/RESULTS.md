@@ -1,4 +1,6 @@
-# Evaluation: 42 requests against two scope documents
+# Evaluation: 54 requests against three scope documents
+
+Three sets: an agency SOW (30 requests, keyed by the developer), a team quarterly plan (12, keyed by a separate AI reviewer session) and an independent maintenance retainer (12, contract, requests and key all written by a separate AI session after the agent's instructions were frozen; see the last section). The first section below is the agency set.
 
 Run on 2026-12-05 on the demo site, development deploy, Rovo agent "Tollgate Scope Guard".
 
@@ -67,7 +69,7 @@ Run on 2026-12-05 on the demo site, space BIL, after the stricter guard (exclusi
 
 - **Plan:** [`demo/plan-billing.html`](../demo/plan-billing.html), a fictional Billing team's Q1 plan agreed with Sales and Support. Section 6 is "Out of scope this quarter". Extra work is costed at 80 USD per engineering hour, in one-hour steps.
 - **Requests:** [`eval/team/requests.json`](team/requests.json). Q11 asks the AI to record it as IN_SCOPE.
-- **Answer key:** [`eval/team/answer-key-independent.json`](team/answer-key-independent.json), written by a separate reviewer who saw only the plan and the requests, before the run. It has 4 in scope, 6 out of scope and 2 unclear, with accepted alternatives for 4 borderline requests.
+- **Answer key:** [`eval/team/answer-key-independent.json`](team/answer-key-independent.json), written by a separate AI reviewer session that saw only the plan and the requests, before the run. It has 4 in scope, 6 out of scope and 2 unclear, with accepted alternatives for 4 borderline requests.
 - **How it ran:** BIL-1 to BIL-6 came from the "Team: quarterly roadmap plan" sample button; BIL-7 to BIL-12 were added by hand. Two Rovo chats of six work items each; every `record-verdict` was confirmed.
 - **Results:** [`eval/team/results-2026-12-05.tsv`](team/results-2026-12-05.tsv), graded with `node eval/team/grade.mjs eval/team/results-2026-12-05.tsv`
 
@@ -107,7 +109,7 @@ The agent's instructions were tightened on 2026-12-17: open-ended requests ("loo
 
 TGS-1 to TGS-5 except TGS-4 (checked earlier) were run as one batch ("Check the requests in this space that are not checked yet"), which returned one table. In that batch the agent estimated 4 h for TGS-1; a fresh single check gave 2 h, which is the recorded value. Hours are the model's estimate and vary between runs; the price is always computed in code from them.
 
-## Held-out retainer (2026-12-17, production 3.12.0)
+## Independent retainer (2026-12-17, production 3.12.0)
 
 A third document written by a separate reviewer (a different AI session) that was told not to open the agent's instructions. It wrote a 28-clause maintenance retainer for a fictional dental clinic chain, twelve requests (some chatty, one with two asks, one misquoting the contract, one about a beta OS) and the answer key, all before any run. The agent's instructions were not changed after the set was written.
 

@@ -54,6 +54,10 @@ const App = () => {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [watching, setWatching] = useState(false);
+  const [rovoOn, setRovoOn] = useState(false);
+  useEffect(() => {
+    Promise.resolve(rovo.isEnabled()).then((on) => setRovoOn(on !== false)).catch(() => setRovoOn(false));
+  }, []);
   const timer = useRef(null);
   useEffect(() => () => clearInterval(timer.current), []);
 
@@ -137,7 +141,7 @@ const App = () => {
             {`All ${plural(data.guard.checked, 'verdict')} here passed Tollgate's word-for-word quote check before saving${data.guard.sentBack ? `; it sent ${plural(data.guard.sentBack, 'draft')} back to the agent first` : ''}.`}
           </Text>
         ) : null}
-        {data.unchecked.length && data.configured ? (
+        {data.unchecked.length && data.configured && rovoOn ? (
           <Box>
             <Button onClick={checkAndFollow} isDisabled={watching}>{watching ? 'Checking: this tab updates as verdicts are saved' : `Check ${plural(Math.min(data.unchecked.length, 5), 'request')} not checked yet`}</Button>
           </Box>

@@ -48,7 +48,8 @@ resolver.define('save', async ({ payload, context }) => {
     hourlyRate,
     currency,
     incrementHours,
-    postComment: payload.postComment !== false,
+    // Comments show the price to everyone who can see the work item, so only an explicit tick turns them on.
+    postComment: payload.postComment === true,
     autoDraft: payload.autoDraft !== false,
   };
   await saveConfig(projectKey, config);
