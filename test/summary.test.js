@@ -20,6 +20,12 @@ describe('summarize', () => {
     expect(s.unchecked).toEqual(['P-5']);
   });
 
+  it('counts checked verdicts and drafts the guard sent back', () => {
+    const withGuard = new Map(verdicts);
+    withGuard.set('P-3', { verdict: 'IN_SCOPE', guard: { sentBack: 2, reasons: [] } });
+    expect(summarize(items, withGuard).guard).toEqual({ checked: 4, sentBack: 2 });
+  });
+
   it('handles a project with no verdicts', () => {
     const s = summarize(items, new Map());
     expect(s.outOfScope.amount).toBe(0);

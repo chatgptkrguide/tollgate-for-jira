@@ -20,6 +20,18 @@ export async function acquireCrLock(issueKey) {
 export const releaseCrLock = (issueKey) => kvs.delete(`crlock:${String(issueKey).toUpperCase()}`);
 
 export const getVerdict = (issueKey) => kvs.get(key(issueKey));
+
+// Drafts the guard sent back since the last saved verdict, so the panel can show that code, not the model, had the last word.
+const rejectKey = (issueKey) => `reject:${String(issueKey).toUpperCase()}`;
+export async function noteRejection(issueKey, errors) {
+  const prev = (await kvs.get(rejectKey(issueKey))) ?? { count: 0 };
+  await kvs.set(rejectKey(issueKey), { count: prev.count + 1, errors: errors.slice(0, 3) }, { ttl: { value: 1, unit: 'HOURS' } });
+}
+export async function takeRejections(issueKey) {
+  const r = await kvs.get(rejectKey(issueKey));
+  if (r) await kvs.delete(rejectKey(issueKey));
+  return r ?? null;
+}
 export const saveVerdict = (issueKey, record) => kvs.set(key(issueKey), record);
 
 /** The part of a verdict that is safe to show anyone who can see the work item through the REST API. */

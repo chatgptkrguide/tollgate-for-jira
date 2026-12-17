@@ -32,6 +32,8 @@ export function summarize(items, verdicts) {
     // Extra work that has a verdict but no change request yet: the money still at risk of being given away.
     notBilled: { count: open.length, hours: sum(open, 'billedHours'), amount: sum(open, 'amount'), keys: open.map((r) => r.key) },
     currency,
+    // Drafts the quote guard sent back before the checked verdicts above were saved.
+    guard: { checked: rows.length - rows.filter((r) => !r.verdict).length, sentBack: items.reduce((s, i) => s + (verdicts.get(i.key)?.guard?.sentBack ?? 0), 0) },
     rows,
   };
 }

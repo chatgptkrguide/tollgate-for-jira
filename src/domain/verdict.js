@@ -28,6 +28,15 @@ export function inRequest(quote, requestText) {
  * Validate a verdict proposed by the agent.
  * @returns {{ok: true, value: object} | {ok: false, errors: string[]}}
  */
+/** A guard error in plain words for the panel: field names out, the fix hint in brackets dropped. */
+export function guardReason(error) {
+  return String(error)
+    .replace(/\s*\([^)]*\)\s*$/, '')
+    .replace(/^requestQuote/, 'the request quote')
+    .replace(/^sowQuote/, 'the SOW quote')
+    .replace(/verbatim (sentence|phrase)/, 'word-for-word $1');
+}
+
 export function validateVerdict(input, { clauses, requestText }) {
   const errors = [];
   const verdict = String(input.verdict ?? '').trim().toUpperCase().replace(/[\s-]+/g, '_');

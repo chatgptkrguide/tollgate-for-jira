@@ -67,6 +67,19 @@ describe('recordVerdict', () => {
     expect(kv.has('verdict:BRL-1')).toBe(false);
   });
 
+  it('records how often the guard sent a draft back, then clears the count', async () => {
+    await service.recordVerdict({ ...OUT, sowQuote: 'Pages for four winter classes from the appendix' });
+    await service.recordVerdict({ ...OUT, requestQuote: 'a page for Math II please' });
+    const ok = await service.recordVerdict(OUT);
+    expect(ok.saved).toBe(true);
+    const stored = kv.get('verdict:BRL-1');
+    expect(stored.guard.sentBack).toBe(2);
+    expect(stored.guard.reasons[0]).toMatch(/^the request quote is not a word-for-word phrase/);
+    expect(kv.has('reject:BRL-1')).toBe(false);
+    await service.recordVerdict(OUT);
+    expect(kv.get('verdict:BRL-1').guard.sentBack).toBe(0);
+  });
+
   it('rejects IN_SCOPE backed by an exclusion clause', async () => {
     const r = await service.recordVerdict({ ...OUT, verdict: 'IN_SCOPE', sowQuote: 'New pages not listed above, new features' });
     expect(r.saved).toBe(false);

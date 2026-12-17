@@ -2,13 +2,13 @@
 // Each returns plain JSON the agent can read; errors are returned, not thrown,
 // so the agent can explain them instead of failing silently.
 import { getConfig } from './config.js';
-import { getVerdict, saveVerdict, publicCopy, acquireCrLock, releaseCrLock } from './store.js';
+import { getVerdict, saveVerdict, publicCopy, acquireCrLock, releaseCrLock, noteRejection, takeRejections } from './store.js';
 import {
   readWorkItem, readConfluencePage, getIssueProperty, setIssueProperty, addComment,
   createIssue, linkIssues, pickChangeRequestType, canBrowseProject, listWorkItems,
 } from './atlassian.js';
 import { splitClauses } from '../domain/sow.js';
-import { validateVerdict, priceChange, formatMoney } from '../domain/verdict.js';
+import { validateVerdict, priceChange, formatMoney, guardReason } from '../domain/verdict.js';
 import { summarize } from '../domain/summary.js';
 
 export const VERDICT_PROPERTY = 'tollgate.verdict';
@@ -96,6 +96,7 @@ export async function recordVerdict(input, { source = 'agent' } = {}) {
   if (!check.ok) {
     // One line per rejection so `forge logs | grep "guard rejected"` counts them in evaluations.
     console.warn('Tollgate guard rejected', item.key, check.errors.join(' | '));
+    await noteRejection(item.key, check.errors);
     return {
       saved: false,
       errors: check.errors,
@@ -107,7 +108,7 @@ export async function recordVerdict(input, { source = 'agent' } = {}) {
   const price = v.verdict === 'OUT_OF_SCOPE'
     ? priceChange(v.estimatedHours, { hourlyRate: sow.config.hourlyRate, incrementHours: sow.config.incrementHours })
     : null;
-  const previous = await getVerdict(item.key);
+  const [previous, rejected] = await Promise.all([getVerdict(item.key), takeRejections(item.key)]);
   const record = {
     ...v,
     issueKey: item.key,
@@ -123,6 +124,8 @@ export async function recordVerdict(input, { source = 'agent' } = {}) {
     source,
     // a CR already created for this item survives a re-check
     changeRequestKey: previous?.changeRequestKey ?? null,
+    // what the guard sent back before this verdict passed: shown in the panel as proof that code checked it
+    guard: { sentBack: rejected?.count ?? 0, reasons: (rejected?.errors ?? []).map(guardReason) },
   };
   await saveVerdict(item.key, record);
   await setIssueProperty(item.key, VERDICT_PROPERTY, publicCopy(record));

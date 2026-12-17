@@ -109,6 +109,11 @@ const App = () => {
           {' '}{data.inScope} in scope, {data.unclear.length} unclear, {data.unchecked.length} not checked, out of {plural(data.total, 'request')}.
         </Text>
         {data.unclear.length ? <Text size="small" color="color.text.subtle">Unclear requests need a question to the requester before anyone starts work: {data.unclear.join(', ')}.</Text> : null}
+        {data.guard?.checked ? (
+          <Text size="small" color="color.text.subtle">
+            {`All ${plural(data.guard.checked, 'verdict')} here passed Tollgate's word-for-word quote check before saving${data.guard.sentBack ? `; it sent ${plural(data.guard.sentBack, 'draft')} back to the agent first` : ''}.`}
+          </Text>
+        ) : null}
         {data.unchecked.length && data.configured ? (
           <Box>
             <Button onClick={() => checkUnchecked(data.projectKey)}>{`Check ${plural(Math.min(data.unchecked.length, 5), 'request')} not checked yet`}</Button>
