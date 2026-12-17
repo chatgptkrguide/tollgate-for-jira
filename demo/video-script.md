@@ -21,12 +21,12 @@ Recorded on the demo site with Rovo. Prepare before recording:
 | 2:14–2:44 | BIL space > Tollgate tab: "$5,280.00 of extra work is not billed yet", the table; then Rovo chat answering "How much out-of-scope work came in this month?" | "Here is a Billing team's quarter. Twelve requests from Sales and Support, six outside the plan, 66 hours nobody had added up. The agent gives the same totals in chat." |
 | 2:44–3:02 | BRL > Tollgate tab, bottom: "Where the agreement is silent", unclear requests grouped by clause with a proposed clause under each; the Confluence page it made | "Requests the contract could not decide are not wasted. Tollgate groups them by clause, the agent drafts a clause for each, and code checks every request it cites. One click puts them on a page for the next contract." |
 | 3:02–3:12 | Edit the SOW in Confluence, back to the panel: "The SOW changed since this check" | "If the agreed scope changes, old verdicts are flagged so nobody relies on them." |
-| 3:12–3:39 | README "How it works", then the evaluation table | "Under the hood: a Forge Rovo agent with seven actions, a Jira workflow rule, a reusable skill and an MCP server. Every quote is checked against the source before it is saved, prices and the gate never come from the model. On 54 requests across three contracts, it never marked extra work as in scope." |
+| 3:12–3:39 | MCP Inspector (open-source MCP client): connected to Tollgate's MCP server, Tools list, `get-scope-summary` for BRL returns the unbilled total; then the evaluation card | "The same check runs outside Jira. Here an open MCP client signs in through Atlassian, calls Tollgate's tools and gets the same unbilled total. Under the hood, every quote is checked against the contract before it is saved, and prices never come from the model. On 54 requests across three contracts, it never gave extra work away." |
 | 3:39–3:49 | Logo and one line | "Tollgate: extra work is checked, priced and billed before anyone starts." |
 
 Captions: export an English .srt from this table after recording, adjusted to the real timings.
 
-Rules that apply to the video (Codegeist 2026 official rules, section 4): under five minutes, uploaded to YouTube and publicly visible, shows the app working, and no third-party trademarks or copyrighted music. Record without music. In clip 10 keep the browser chrome and the GitHub header out of frame, or show the README from a local Markdown preview.
+Rules that apply to the video (Codegeist 2026 official rules, section 4): under five minutes, uploaded to YouTube and publicly visible, shows the app working, and no third-party trademarks or copyrighted music. Record without music. In clip 10 show only the MCP Inspector page (open source, Linux Foundation project); keep the browser chrome out of frame. Do not show a commercial AI client's branding.
 
 ## Shot list (record each as its own clip, then cut)
 
@@ -41,7 +41,7 @@ Rules that apply to the video (Codegeist 2026 official rules, section 4): under 
 | 7 | `07.mov` | Tollgate tab: "$5,280.00 of extra work is not billed yet" and the table | BIL > Tollgate tab, 30 days | Already checked: BIL-1 to BIL-12 |
 | 8 | `08.mov` | Rovo chat: "How much out-of-scope work came in for BIL this month, and what is not billed yet?" | BIL, Ask Rovo > Tollgate | Wait for the full answer, then cut |
 | 9 | `09.mov` | Edit one word in the SOW, back to the panel: "The SOW changed since this check" | Confluence page 3080196 "SOW - Brightline Academy", then BRL-39 | Record this last of the BRL clips. The check compares the page version number, so undoing the edit does not clear the warning: every BRL verdict shows it until that item is checked again |
-| 10 | `10.mov` | README "How it works" and the evaluation table | GitHub README | Scroll slowly |
+| 10 | `10.mov` | MCP Inspector: Tools tab, `get-scope-summary`, Project key `BRL`, Execute, the JSON result with `notBilled` | Run `zsh ~/Desktop/프로젝트/Codegeist\ Tollgate/영상/mcp-demo.sh`, switch the server on, Accept the Atlassian consent (site one-atlas-awcp) | Record from the Tools tab, about 15 s |
 | 12 | `11.mov` | BRL-39: Backlog > In Progress, Jira refuses with Tollgate's message | BRL-39 (no change request) | Hold 3 s on the message. Nothing changes: the item stays in Backlog |
 | 13 | `12.mov` | BRL-40 after its change request: Backlog > In Progress goes through | BRL-40, after clip 5 | Record right after clip 5 |
 | 14 | `13.mov` | Tollgate tab, scroll to "Where the agreement is silent" with the proposed clauses; click the page link | BRL > Tollgate tab | Proposals already saved on 2026-12-17; do not press Propose again on camera |
