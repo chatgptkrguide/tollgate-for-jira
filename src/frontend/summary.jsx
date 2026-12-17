@@ -41,7 +41,7 @@ const checkUnchecked = (projectKey) => {
     rovo.open({
       type: 'forge',
       agentKey: 'tollgate-agent',
-      agentName: 'Tollgate Scope Guard',
+      agentName: 'Tollgate',
       prompt: `Check the requests in ${projectKey} that are not checked yet`,
     });
   } catch {

@@ -17,7 +17,7 @@ const LOZENGE = {
 const askAgent = (issueKey, recheck) => rovo.open({
   type: 'forge',
   agentKey: 'tollgate-agent',
-  agentName: 'Tollgate Scope Guard',
+  agentName: 'Tollgate',
   prompt: recheck ? `Check the scope of ${issueKey} again; the SOW may have changed.` : `Is ${issueKey} in scope?`,
 });
 
@@ -160,7 +160,7 @@ const App = () => {
         {rovoOn ? (
           <Stack space="space.050">
             <Box><Button appearance="primary" onClick={() => check(false)}>Check scope</Button></Box>
-            <Text size="small" color="color.text.subtle">Or open Agents › Tollgate Scope Guard on this work item. This panel updates on its own after you press Confirm in Rovo.</Text>
+            <Text size="small" color="color.text.subtle">Or open Agents › Tollgate on this work item. This panel updates on its own after you press Confirm in Rovo.</Text>
           </Stack>
         ) : <NoRovo />}
       </Stack>

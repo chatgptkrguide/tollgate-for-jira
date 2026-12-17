@@ -32,7 +32,7 @@ One-line pitch: "Every new Jira request gets a scope verdict with the SOW senten
 
 ```
 Jira work item ──(trigger created/updated)──> mark pending (issue property)
-Rovo chat / @mention / Work item surface ──> rovo:agent "Tollgate Scope Guard"
+Rovo chat / @mention / Work item surface ──> rovo:agent "Tollgate"
       actions (Forge functions):
         get-work-item       GET     issue summary, description (ADF->text), comments
         get-sow             GET     Confluence page body (storage->sections with ids), rate, hours/day
@@ -53,7 +53,7 @@ Fallback if Rovo is unusable on the dev site (credits/plan): Forge LLM via `@for
 modules:
   rovo:agent:
     - key: tollgate-agent
-      name: Tollgate Scope Guard        # <= 30 chars
+      name: Tollgate        # <= 30 chars
       description: Checks Jira requests against the Confluence SOW and drafts change requests.
       prompt: resource:agent-resource;prompts/agent-prompt.txt   # needs Forge CLI >= 10.6.0
       conversationStarters:

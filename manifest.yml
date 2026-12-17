@@ -1,7 +1,7 @@
 modules:
   rovo:agent:
     - key: tollgate-agent
-      name: Tollgate Scope Guard
+      name: Tollgate
       description: Checks client requests in Jira against the agreed scope (SOW) in Confluence, quotes the clause that decides it, and prices out-of-scope work as a change request.
       prompt: resource:agent-resource;prompts/agent-prompt.txt
       conversationStarters:
@@ -31,7 +31,7 @@ modules:
           - create-change-request
   rovo:mcp:
     - key: tollgate-mcp
-      name: Tollgate scope guard
+      name: Tollgate scope check
       tools:
         - get-scope-summary
         - get-work-item

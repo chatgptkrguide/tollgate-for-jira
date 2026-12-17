@@ -80,7 +80,7 @@ const SampleData = ({ onDone }) => {
       {result?.ok ? (
         <SectionMessage appearance="success" title={result.page.reused ? 'Sample SOW linked' : `Sample SOW created in "${result.page.space}"`}>
           <Text><Link href={result.page.url} openNewTab>{result.page.title}</Link></Text>
-          <Text>{result.created.length ? `Added ${result.created.length} requests: ${result.created.map((c) => c.key).join(', ')}.` : 'The sample requests were already in this project.'} Open one and choose Agents, then Tollgate Scope Guard. Then press Check 5 requests not checked yet on the space's Tollgate tab to see the totals.</Text>
+          <Text>{result.created.length ? `Added ${result.created.length} requests: ${result.created.map((c) => c.key).join(', ')}.` : 'The sample requests were already in this project.'} Open one and choose Agents, then Tollgate. Then press Check 5 requests not checked yet on the space's Tollgate tab to see the totals.</Text>
         </SectionMessage>
       ) : null}
     </Stack>

@@ -27,7 +27,7 @@ You need a Jira and Confluence Cloud site where an admin has turned on **Rovo** 
 
 1. **Sample data (one click).** In Jira, open a space (project) you administer, then **Space settings > Apps > Tollgate** and pick a sample: **Agency: client website SOW** (a fictional academy website, 60 USD/h) **Team: quarterly roadmap plan** (a Billing team's Q1 plan, 80 USD per engineering hour) or **Retainer: app maintenance** (a dental clinic's maintenance contract, 90 USD/h). Tollgate creates the page in a Confluence space you can write to, links it, and adds its requests to the project (6, 12 and 12). The steps below use the agency sample.
    - Using your own SOW instead: paste the Confluence page link, set the hourly rate and billing step, and press **Save**. Numbered paragraphs such as `3.1` become clauses. The sample text is in [`demo/sow-brightline.md`](demo/sow-brightline.md).
-2. **Check.** Open "Add a second winter class page for Grade 10 Math II", choose **Agents > Tollgate Scope Guard** (or press **Check scope** in the Tollgate panel). The agent reads the request and the SOW, then records a verdict. Rovo asks you to **Confirm** before anything is saved.
+2. **Check.** Open "Add a second winter class page for Grade 10 Math II", choose **Agents > Tollgate** (or press **Check scope** in the Tollgate panel). The agent reads the request and the SOW, then records a verdict. Rovo asks you to **Confirm** before anything is saved.
 3. **See the result.** The Tollgate panel updates on its own after you confirm, and shows Out of scope, clause 3.1 ("the four classes listed in Appendix A") next to the client's words, and the hours and price.
 4. **Change request.** Press **Create change request** in the panel, or ask the agent. A linked work item labelled `change-request` is created with hours and cost.
 5. **Try the others.** "Table on the About page is misaligned on phones" is in scope (clause 1.2, the site works on phones, or 2.1, free fixes for 30 days). "Make the homepage look more premium" is unclear, with the question to ask the client.
@@ -39,7 +39,7 @@ New work items also get a hint without any AI call: the panel lists the SOW clau
 ## How it works
 
 ```
-Jira work item ──> Rovo agent "Tollgate Scope Guard"
+Jira work item ──> Rovo agent "Tollgate"
                      │ get-work-item     (Jira REST, as the user)
                      │ get-sow           (Confluence page -> numbered clauses, rate)
                      │ record-verdict    (quote guard, price in code, app storage)
