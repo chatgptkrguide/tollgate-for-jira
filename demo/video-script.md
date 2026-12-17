@@ -1,6 +1,6 @@
 # Demo video script (target 3:49, hard limit under 5:00)
 
-Result first: the judge sees Jira refuse to start extra work, with the clause and the price, inside the first 12 seconds. The narration text is kept in step with `edit.json` of the video tools (2026-12-17 cut: shorter problem, setup, stale-warning and under-the-hood segments). Cut every wait for the agent; show "thinking" for one second at most.
+Result first: the judge sees Jira refuse to start extra work, with the clause and the price, inside the first 18 seconds. The narration text is kept in step with `edit.json` of the video tools (2026-12-17 cut: shorter problem, setup, stale-warning and under-the-hood segments). Cut every wait for the agent; show "thinking" for one second at most.
 
 Recorded on the demo site with Rovo. Prepare before recording:
 

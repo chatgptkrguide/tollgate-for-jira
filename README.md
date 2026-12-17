@@ -107,8 +107,8 @@ Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 
 ## Development
 
-- Node.js 22.23.4 or later (see `.nvmrc`), Atlassian Forge CLI
-- `npm test` runs 61 tests: SOW parsing, the quote guard, pricing, hints, the gate, gap proposals, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
+- Node.js 22.23.4 or later (see `.nvmrc`) for the CLI and tests, Atlassian Forge CLI. The deployed functions run on Forge's `nodejs24.x` runtime
+- `npm test` runs 63 tests: SOW parsing, the quote guard, pricing, hints, the gate, gap proposals, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
 - `forge deploy` then `forge install --product jira` and `--product confluence`
 
 Built with help from an AI coding assistant (Claude Code). Design: [docs/SPEC.md](docs/SPEC.md)
