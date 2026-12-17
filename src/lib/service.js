@@ -244,7 +244,10 @@ export async function checkGate(issueKey) {
   const config = await getConfig(projectKey);
   if (!config?.sowPageId) return { result: true };
   const [item, verdict] = await Promise.all([readWorkItem(issueKey, { asApp: true }), getVerdict(issueKey)]);
-  return gateDecision({ issueKey, labels: item.labels, configured: true, verdict, money: formatMoney });
+  // Exempt only a real Tollgate change request: a linked item whose stored verdict names this key as its change request.
+  const isChangeRequest = !verdict && item.labels.includes('change-request')
+    && (await Promise.all((item.linkedKeys ?? []).map((k) => getVerdict(k)))).some((v) => v?.changeRequestKey === item.key);
+  return gateDecision({ issueKey, isChangeRequest, holdUnchecked: config.gateUnchecked !== false, configured: true, verdict, money: formatMoney });
 }
 
 // ---------- ADF builders (Jira rich text) ----------

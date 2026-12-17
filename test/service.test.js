@@ -166,6 +166,18 @@ describe('tollgate and gaps (service)', () => {
     expect((await service.checkGate('BRL-1')).result).toBe(true);
   });
 
+  it('a change-request label alone does not open the gate', async () => {
+    ITEM.labels = ['change-request', 'tollgate'];
+    ITEM.linkedKeys = ['BRL-5'];
+    try {
+      expect((await service.checkGate('BRL-1')).result).toBe(false);
+      kv.set('verdict:BRL-5', { verdict: 'OUT_OF_SCOPE', changeRequestKey: 'BRL-1' });
+      expect((await service.checkGate('BRL-1')).result).toBe(true);
+    } finally {
+      ITEM.labels = []; delete ITEM.linkedKeys;
+    }
+  });
+
   it('stores a proposed clause only for unclear requests, then puts it on a page under the scope page', async () => {
     kv.set('verdict:BRL-2', { verdict: 'UNCLEAR', sowClauseId: '2.2', clientQuestion: 'What should change?' });
     const bad = await service.proposeClause({ projectKey: 'BRL', issueKeys: 'BRL-2, BRL-1', proposedClause: 'Visual redesigns after sign-off are quoted separately.' });

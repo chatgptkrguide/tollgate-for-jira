@@ -4,14 +4,18 @@ import { gateDecision } from '../src/domain/gate.js';
 import { findGaps, validateProposal, parseKeys } from '../src/domain/gaps.js';
 
 const money = (a, c) => `${c} ${a.toFixed(2)}`;
-const base = { issueKey: 'BRL-39', labels: [], configured: true, money };
+const base = { issueKey: 'BRL-39', configured: true, money };
 
 describe('gateDecision', () => {
   it('lets everything through in a space without a scope page', () => {
     expect(gateDecision({ ...base, configured: false, verdict: null }).result).toBe(true);
   });
-  it('never holds up Tollgate change requests', () => {
-    expect(gateDecision({ ...base, labels: ['change-request'], verdict: null }).result).toBe(true);
+  it('never holds up a proven Tollgate change request', () => {
+    expect(gateDecision({ ...base, isChangeRequest: true, verdict: null }).result).toBe(true);
+  });
+  it('lets unchecked items through when the space turned that off', () => {
+    expect(gateDecision({ ...base, holdUnchecked: false, verdict: null }).result).toBe(true);
+    expect(gateDecision({ ...base, holdUnchecked: false, verdict: { verdict: 'OUT_OF_SCOPE' } }).result).toBe(false);
   });
   it('stops an unchecked request and says how to check it', () => {
     const r = gateDecision({ ...base, verdict: null });

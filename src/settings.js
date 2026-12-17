@@ -51,6 +51,7 @@ resolver.define('save', async ({ payload, context }) => {
     // Comments show the price to everyone who can see the work item, so only an explicit tick turns them on.
     postComment: payload.postComment === true,
     autoDraft: payload.autoDraft !== false,
+    gateUnchecked: payload.gateUnchecked !== false,
   };
   await saveConfig(projectKey, config);
   return { ok: true, config, preview: { title: page.title, version: page.version, clauseCount: clauses.length, first: clauses.slice(0, 3) } };

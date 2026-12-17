@@ -37,6 +37,7 @@ const SettingsForm = ({ initial }) => {
           </Inline>
           <Checkbox {...register('postComment')} defaultChecked={initial.postComment} label="Also post each verdict as a comment (everyone who can see the work item, including clients, will see the price)" />
           <Checkbox {...register('autoDraft')} defaultChecked={initial.autoDraft} label="On new work items, point out the SOW clauses that look related" />
+          <Checkbox {...register('gateUnchecked')} defaultChecked={initial.gateUnchecked} label="Workflow rule: also hold work items nobody has checked yet (out-of-scope work without a change request is always held)" />
         </Stack>
       </FormSection>
       <FormFooter align="start">
@@ -94,6 +95,7 @@ const toInitial = (config) => ({
   incrementHours: String(config.incrementHours),
   postComment: config.postComment === true,
   autoDraft: config.autoDraft !== false,
+  gateUnchecked: config.gateUnchecked !== false,
 });
 
 const App = () => {

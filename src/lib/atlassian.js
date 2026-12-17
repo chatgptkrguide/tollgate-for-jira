@@ -37,7 +37,7 @@ export async function canBrowseProject(projectKey) {
 
 /** Read a work item and return its text in the exact form the quote guard checks against. */
 export async function readWorkItem(issueKey, { asApp = false } = {}) {
-  const res = await jira(route`/rest/api/3/issue/${issueKey}?fields=summary,description,status,project,reporter,created,comment,issuetype,labels`, undefined, asApp);
+  const res = await jira(route`/rest/api/3/issue/${issueKey}?fields=summary,description,status,project,reporter,created,comment,issuetype,labels,issuelinks`, undefined, asApp);
   const issue = await json(res, `Reading ${issueKey}`);
   const f = issue.fields;
   const comments = (f.comment?.comments ?? [])
@@ -51,6 +51,7 @@ export async function readWorkItem(issueKey, { asApp = false } = {}) {
     projectKey: f.project?.key,
     issueTypeId: f.issuetype?.id,
     labels: f.labels ?? [],
+    linkedKeys: (f.issuelinks ?? []).map((l) => (l.inwardIssue ?? l.outwardIssue)?.key).filter(Boolean),
     summary: f.summary ?? '',
     status: f.status?.name ?? '',
     reporter: f.reporter?.displayName ?? '',

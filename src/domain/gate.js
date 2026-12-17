@@ -1,22 +1,23 @@
 // The tollgate itself: a workflow validator that stops work from starting on extra work nobody has priced.
 // Pure function so every branch can be tested without Jira. No model is involved: it only reads stored verdicts.
 
-const OWN_LABELS = new Set(['tollgate', 'change-request']);
-
 /**
  * @param {object} p
  * @param {string} p.issueKey
- * @param {string[]} p.labels         labels of the work item being moved
+ * @param {boolean} p.isChangeRequest  this item is the change request Tollgate created for another item (checked against storage, not labels)
+ * @param {boolean} [p.holdUnchecked]  hold items nobody has checked yet (space setting, default on)
  * @param {boolean} p.configured     the project has a linked scope page
  * @param {null | object} p.verdict  the stored verdict (Forge storage, never the issue property)
  * @param {(amount: number, currency: string) => string} p.money
  * @returns {{result: boolean, errorMessage?: string}}
  */
-export function gateDecision({ issueKey, labels = [], configured, verdict, money }) {
+export function gateDecision({ issueKey, isChangeRequest = false, holdUnchecked = true, configured, verdict, money }) {
   // Spaces without a scope page, and Tollgate's own change requests, are never held up.
-  if (!configured || labels.some((l) => OWN_LABELS.has(l))) return { result: true };
+  // A label is not enough: anyone can add one, so the caller proves the item is a stored change request.
+  if (!configured || isChangeRequest) return { result: true };
 
   if (!verdict) {
+    if (!holdUnchecked) return { result: true };
     return { result: false, errorMessage: `Tollgate: ${issueKey} has not been checked against the agreed scope. Open it and choose Agents > Tollgate, then move it again.` };
   }
   if (verdict.verdict === 'IN_SCOPE') return { result: true };
