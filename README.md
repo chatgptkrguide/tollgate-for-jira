@@ -23,7 +23,7 @@ After launch, client requests keep coming: one more class page, a login button, 
 You need a Jira and Confluence Cloud site where an admin has turned on **Rovo** (and Agents in Jira). Without Rovo, the settings page, sample button and clause hints still work; only verdicts need Rovo. The free Cloud developer site does not include Rovo. Forge developers can create a site with Rovo using `forge site provision`.
 
 1. Open the [install link](https://developer.atlassian.com/console/install/9948ef5a-803c-4959-8631-40dbb442c838?signature=AYABeEOtrSdWslpgdlMGjR%2Bl5usAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBAfFUf5rrSiBISMb3x%2FF%2BCgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGXQNPbWym3WL5xdwQIBEIA7oj%2BIYIxxwEwdQ%2Bu7VZXLyoUUz5Z%2Fqc70pcf8%2B4cloza%2FOUKC8341kOcWLXtSv7Uk3NHz3OTPXy9JC8wAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE0M3TYR6DbiwdIlfLPtqMpAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMYHvbBtN5Kxzn6IZ%2FAgEQgDuEVilDBDEteJ4HBVyMU9pOSTqK4YGq2fGKaheR7TuveOg6B%2FShvTeOzmC83%2FqeC%2F4fh8dQGn0EV2RnjQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWx4LiC1m3qyzfROoouRO7MAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAz6EaZlm1BaVUkSOZcCARCAOy626Z84Xc458Zlc%2BHPxcNeoWnEKPA9%2FZQnZ1e1Zgu9FzIUbDe4U8QWECtd6d0S6lPAa57ixj2Ogp8o0AgAAAAAMAAAQAAAAAAAAAAAAAAAAAO9qlvujuQumwBjyP0L3isX%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIVBi4sS6uq715UhbO8WyoESR%2FYxL52afiI%2B0gu5H5%2FNQPmHODxXUZRV%2B%2FISdQ7z3FHgJHAQflqtD2pJfXAUZUnL%2Fo%3D&product=confluence&product=jira) and choose your site.
-2. Tollgate needs both **Jira** and **Confluence**, because it reads the SOW page from Confluence. If the install page lets you pick one product, install into Jira, then open the same link again and install into Confluence.
+2. Choose your site and tick **Confluence** under "connect this app to" before **Install**: Tollgate is one installation in Jira that also reads the SOW page from Confluence. (Already installed without it? **admin.atlassian.com > your site > Connected apps > tollgate-for-jira > Manage connections** adds Confluence.)
 
 ## Try it in about ten minutes
 
@@ -68,7 +68,7 @@ Jira work item ──> Rovo agent "Tollgate"
 
 ### Use it from an MCP client
 
-Not yet tested end to end: on the demo site the call stops at "admin must enable external MCP access" (-32014). These are the documented steps.
+Tested end to end on December 17, 2026 with MCP Inspector 2.19.0: sign-in through Atlassian, `tools/list` returns the four tools, and `get-scope-summary` for TGS returns the same $1,320.00 of unbilled work as the Tollgate tab. Until then the endpoint refused `tools/list` with -32014, because Tollgate was two separate installations (Jira and Confluence); since 3.24.0 the manifest declares Jira as required and Confluence as an optional connection, so it is one installation and the endpoint accepts it.
 
 
 1. A site admin turns on tools for the app: **admin.atlassian.com > your site > Connected apps > tollgate-for-jira > Expose tools to MCP-compatible apps > Enable tools**.
@@ -109,7 +109,7 @@ Details, misses and limits: [eval/RESULTS.md](eval/RESULTS.md)
 
 - Node.js 22.23.4 or later (see `.nvmrc`) for the CLI and tests, Atlassian Forge CLI. The deployed functions run on Forge's `nodejs24.x` runtime
 - `npm test` runs 65 tests: SOW parsing, the quote guard, pricing, hints, the gate, gap proposals, and the service layer (forged issue properties, parallel change requests, permission checks) against in-memory fakes of Jira, Confluence and Forge storage
-- `forge deploy` then `forge install --product jira` and `--product confluence`
+- `forge deploy` then `forge install --product jira`, then `forge install --product confluence` to connect Confluence to the same installation (the manifest's `app.compatibility` makes Jira required and Confluence optional)
 
 Built with help from an AI coding assistant (Claude Code). Design: [docs/SPEC.md](docs/SPEC.md)
 

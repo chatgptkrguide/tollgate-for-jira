@@ -275,6 +275,13 @@ app:
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/9948ef5a-803c-4959-8631-40dbb442c838
+  # One installation in Jira that is also connected to Confluence (the scope pages live there).
+  # Separate Jira and Confluence installs make the external MCP endpoint refuse tools/list (-32014).
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
   rovo:
     tag: tollgate
     description: Check Jira work items against the agreed scope, quote the deciding clause and price extra work
