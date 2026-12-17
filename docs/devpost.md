@@ -38,7 +38,7 @@ A Rovo agent and a Jira workflow gate: each request is checked against the agree
 
 Verdicts need a Jira site with Rovo (and Agents) turned on. Without Rovo, the sample button and clause hints still work, and the video shows the full flow.
 
-1. Open the install link (under "Try it out"). Tollgate needs both **Jira** and **Confluence**, because it reads the scope page from Confluence: if the page lets you pick one product, install into Jira, then open the link again and install into Confluence.
+1. Open the install link (under "Try it out"), choose your site and tick **Confluence** under "connect this app to" before **Install**. Tollgate is one installation in Jira that also reads the scope page from Confluence.
 2. In a Jira space you administer, go to **Space settings > Apps > Tollgate** and press **Agency: client website SOW**. Tollgate creates a sample SOW page in a Confluence space you can write to, links it, and adds six requests. Nothing else to configure.
 3. Open the work item "Add a second winter class page for Grade 10 Math II". Choose **Agents > Tollgate** (or **Check scope** in the Tollgate panel). Press **Confirm** when Rovo asks. The **Tollgate scope check** panel (in the work item's main column; if Jira hides it, open the app icon under the title) updates on its own and shows Out of scope, clause 3.1 ("the four classes listed in Appendix A") next to the client's words, and a price near $120.00 (the hours are the model's estimate, so 2 to 4 h is normal).
 4. Press **Create change request** in the panel. A linked work item with hours and cost appears.
@@ -156,7 +156,7 @@ VIDEO_URL
 
 - **Category:** Apps for Business Teams
 - **Bonus:** Best Agents (Rovo / assignable agents)
-- **Bonus, optional:** Best app with Atlassian MCP. Tick it only if an MCP client has been connected to the `rovo:mcp` server once and a screenshot of that is in the gallery. <!-- Rule text: "a Forge app that exposes tools via the Atlassian MCP server using the rovo:mcp module", optionally with open skill.md files. The app meets that as built, and "Expose tools" is on for the demo site since 2026-12-07. The screenshot is our own bar: no MCP client has called the tools end to end yet, so do not claim it works from a client until one has. -->
+- **Bonus:** Best app with Atlassian MCP. An MCP client (MCP Inspector 2.19.0) called the `rovo:mcp` tools end to end on 2026-12-17; the screenshot is gallery image 10. <!-- Rule text: "a Forge app that exposes tools via the Atlassian MCP server using the rovo:mcp module", optionally with open skill.md files. The app meets that as built, and "Expose tools" is on for the demo site since 2026-12-07. The screenshot was our own bar, met on 2026-12-17 after the app became one cross-product installation (3.24.0). -->
 
 ### Bonus write-up: Best Agents
 
@@ -168,9 +168,9 @@ What makes it an agent rather than a prompt: the write action checks the agent's
 
 The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. On 54 requests across three scope documents, one of them written by a separate AI session after the instructions were frozen, the agent never gave out-of-scope work away as in scope. A second run gave the same verdict on 53 of the 54 (the agency set's two runs were on different builds, so read that one as a re-check, not a repeatability test).
 
-### Bonus write-up: Best app with Atlassian MCP (only if ticked)
+### Bonus write-up: Best app with Atlassian MCP
 
-Tollgate exposes its scope check through the `rovo:mcp` module. A third-party agent can read a work item, read the scope page as numbered clauses, record a verdict through the same quote guard as the Rovo agent, and get the space totals. Creating a change request is deliberately not exposed, because MCP clients may run tools without a person confirming. `docs/mcp/SKILL.md` is an open skill file that tells such an agent how to run a check.
+Tollgate exposes its scope check through the `rovo:mcp` module. A third-party agent can read a work item, read the scope page as numbered clauses, record a verdict through the same quote guard as the Rovo agent, and get the space totals. Creating a change request is deliberately not exposed, because MCP clients may run tools without a person confirming. `docs/mcp/SKILL.md` is an open skill file that tells such an agent how to run a check. Tested end to end with MCP Inspector: after Atlassian sign-in it lists the four tools, and `get-scope-summary` returns the same $1,320.00 of unbilled work the Tollgate tab shows (gallery image 10). Getting there needed one real fix: the app had been two separate installations, which the external endpoint refuses, so the manifest now makes Jira required and Confluence an optional connection of the same installation.
 
 ## How the project meets the technology requirement
 
@@ -183,7 +183,7 @@ Tollgate is a Forge app (manifest and Forge modules, runtime `nodejs24.x`) built
 <!-- If the form has a separate field, paste this. It repeats "Try it as a judge" with the setup details. -->
 
 1. **Site:** a Jira and Confluence Cloud site with Rovo enabled. The free Cloud developer site does not include Rovo; Forge developers can create one with `forge site provision`.
-2. **Install:** open the install link and install into Jira, then open it again and install into Confluence.
+2. **Install:** open the install link, choose the site, tick **Confluence** and install.
 3. **Sample data:** in a Jira space you administer, **Space settings > Apps > Tollgate**, press **Agency: client website SOW**. This creates the SOW page in the first Confluence space you can write to, links it, sets 60 USD/h, and adds six work items. If no space allows you to add pages, the button says so; create a Confluence space of your own and press it again.
 4. **Run a check:** on "Add a second winter class page for Grade 10 Math II", **Agents > Tollgate** (or **Check scope** in the Tollgate panel), then **Confirm**. Rovo may ask once for permission to use the app. Expected: the panel updates on its own to Out of scope, clause 3.1, about $120 (the hours are the model's estimate; 2 to 4 h is normal).
 5. **Change request:** **Create change request** in the panel. Expected: a linked work item labelled `change-request` with hours and cost.
@@ -210,6 +210,6 @@ Each check uses Rovo credits on the judge's site. Hours are the model's estimate
 | 7 | Settings page with the three sample buttons, scope link and rate | Three one-click samples, so a first check needs no scope document. | Card: settings page (2026-12-17) |
 | 8 | "The SOW changed since this check" warning | Verdicts are flagged when the agreement changes. | Video clip 9 (`09.mov`) |
 | 9 | Evaluation numbers: 0 / 23 given away, 53 / 54 repeated, strict matches per set | 54 requests, three scope documents, no extra work given away. | Card rendered from eval/RESULTS.md |
-| 10 (optional) | An MCP client calling the Tollgate tools | The same check from a third-party agent. | Only with the MCP bonus |
+| 10 | MCP Inspector calling `get-scope-summary` on the demo site | The same check from any MCP client. | Card: live MCP Inspector call, 2026-12-17 (production 3.24.0). |
 
 `docs/spike/*.jpg` are from the first-day spike and show an older panel. Do not use them in the gallery.
