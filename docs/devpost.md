@@ -45,9 +45,7 @@ Verdicts need a Jira site with Rovo (and Agents) turned on. Without Rovo, the sa
 5. Run the same check (Agents > Tollgate, then Confirm) on "Table on the About page is misaligned on phones" (In scope, clause 1.2 "works on phones" or 2.1 "free fixes for 30 days") and "Make the homepage look more premium" (Unclear, with the question to ask the client).
 6. Open the **Tollgate** tab in the space's tab bar (it may sit under **More**). It totals the last 7, 30 or 90 days: requests out of scope, hours, cost, and what has no change request yet. To see a real total, press **Check N requests not checked yet** on that tab (or ask the agent the same); it checks up to five at a time, ends with one table, and the tab fills in as verdicts are saved. Rovo may ask you to confirm each verdict. The $5,280 figure in the video is the team sample with all twelve requests checked; hours vary between runs, so your total will differ.
 
-The other samples work the same way: **Team: quarterly roadmap plan** (12 requests against an internal Billing team's plan at 80 USD per engineering hour) and **Retainer: app maintenance** (12 requests against a dental clinic's maintenance contract at 90 USD per hour). Without Rovo, the settings page, the sample button, the panel and the clause hints still work; only verdicts need Rovo.
-
-Hours are the model's estimate and Rovo's model is not pinned, so the hours, and sometimes the cited clause, can differ from the numbers above.
+The other samples work the same way: **Team: quarterly roadmap plan** (12 requests against an internal Billing team's plan at 80 USD per engineering hour) and **Retainer: app maintenance** (12 requests against a dental clinic's maintenance contract at 90 USD per hour).
 
 ### Inspiration
 
@@ -120,7 +118,7 @@ Three small evaluations on a site with Rovo. The agency set was run on December 
 
 The independent retainer is the honest number: its contract, requests and key were written by another AI session after the agent's instructions were frozen (it is now also the third sample, so it is no longer hidden). Its four deliberately unclear requests were all called OUT_OF_SCOPE: when a contract is silent, the agent charges rather than asks. That is the safe direction for a supplier, and it never once gave work away, but it is the first thing I would tune with real users.
 
-Every price is computed in code from the agent's hour estimate, never written by the model. These are small runs on documents I wrote, so read them as a smoke test, not a benchmark. The agent's instructions were tightened on December 17 (vague requests such as "look more premium" must be UNCLEAR, and retries re-copy the quote from the source); spot checks on five of the six agency samples after that gave the same verdicts and clauses. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 48 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
+Every price is computed in code from the agent's hour estimate, never written by the model. These are small runs on documents I wrote, so read them as a smoke test, not a benchmark. The agent's instructions were tightened on December 17 (vague requests that name no page, feature or deliverable must be UNCLEAR, and retries re-copy the quote from the source); spot checks on five of the six agency samples after that gave the same verdicts and clauses. The no-AI clause hints include the deciding clause for 22 / 24 agency requests. 48 automated tests cover SOW parsing, the quote guard, pricing, hints and the service layer (forged issue properties, parallel change requests, permission checks). Full results and misses: `eval/RESULTS.md`.
 
 ### What we learned
 
