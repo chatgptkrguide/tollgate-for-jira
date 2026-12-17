@@ -68,7 +68,7 @@ Tollgate links a Jira space to its agreed scope: a client SOW or a team's quarte
 
 Around the agent:
 
-- **The gate (workflow rule):** Tollgate adds a Jira workflow validator, "extra work is billed first". On the transition into In Progress it reads the stored verdict and refuses the move while a request is unchecked, unclear, or out of scope without a change request, and says why: "BRL-39 is extra work (clause 3.1): $120.00 for 2 h. Create the change request first." No model is called; in-scope work and spaces without a scope page are never held up, and if Tollgate cannot read something it lets the move through rather than lock a team out.
+- **The gate (workflow rule):** Tollgate adds a Jira workflow validator, "extra work is billed first". On the transition into In Progress it reads the stored verdict and refuses the move while a request is unchecked, unclear, or out of scope without a change request, and says why: "BRL-39 is extra work (clause 3.1): $120.00 for 2 h. Create the change request in the Tollgate panel first, so it is billed before anyone starts." No model is called; in-scope work and spaces without a scope page are never held up, and if Tollgate cannot read something it lets the move through rather than lock a team out. Only a real Tollgate change request is exempt (a label is not enough), a space can choose whether unchecked items are held, and an unclear request opens as soon as it is checked again with the client's answer.
 - **Where the agreement is silent:** unclear requests are grouped by the clause they ran into. The agent proposes one clause per group for the next agreement ("Support requests must name a measurable defect or a concrete change…"), code accepts a proposal only if every request it cites really is an unclear one in that space, and one click puts the proposals on a Confluence page under the SOW. Scope creep turns into a better contract next time.
 - **Batch check:** press **Check N requests not checked yet** on the Tollgate tab, or ask the agent. It reads the scope once, checks up to five work items, and ends with one table of verdicts, clauses, hours and prices.
 - **Model proposes, code verifies:** before a verdict is saved, Tollgate's code checks that both quotes appear word for word in the scope page and the work item, and that an in-scope verdict does not lean on an exclusion. If not, it sends the draft back to the agent with the field that failed. The panel shows **Quotes verified** and how many drafts were sent back; the Tollgate tab counts them for the whole space.
@@ -166,7 +166,7 @@ Tollgate is built around a Forge `rovo:agent`, Tollgate, that a PM starts from a
 
 What makes it an agent rather than a prompt: the write action checks the agent's work. `record-verdict` rejects any quote that is not verbatim in the source, any IN_SCOPE verdict that cites an exclusion, and any scope quote shorter than four words, and tells the agent which field failed so it can correct itself once or fall back to UNCLEAR. Prices never come from the model.
 
-The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. On 54 requests across three scope documents, one of them written by a separate AI session after the instructions were frozen, the agent never gave out-of-scope work away as in scope. A second run gave the same verdict on 53 of the 54.
+The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. On 54 requests across three scope documents, one of them written by a separate AI session after the instructions were frozen, the agent never gave out-of-scope work away as in scope. A second run gave the same verdict on 53 of the 54 (the agency set's two runs were on different builds, so read that one as a re-check, not a repeatability test).
 
 ### Bonus write-up: Best app with Atlassian MCP (only if ticked)
 
@@ -206,10 +206,10 @@ Each check uses Rovo credits on the judge's site. Hours are the model's estimate
 | 3 | Tollgate tab: "$5,280.00 of extra work is not billed yet" and the table | One number per space: extra work not billed yet. | Card: the Billing team's Tollgate tab (2026-12-17) |
 | 4 | UNCLEAR verdict on "Make the homepage look more premium" with the question to ask | When the agreement cannot decide, Tollgate writes the question to ask. | Card: BRL-6 panel (2026-12-17) |
 | 5 | Linked change request work item with hours and cost | Extra work becomes a change request in one click. | Video clip 5 (`05.mov`) |
-| 9 | Tollgate tab, "Where the agreement is silent": unclear requests grouped by clause, with the clause the agent proposed for each | Requests the contract could not decide become clauses for the next one. | Card: BRL Tollgate tab (2026-12-17) |
-| 6 | Settings page with the three sample buttons, scope link and rate | Three one-click samples, so a first check needs no scope document. | Card: settings page (2026-12-17) |
-| 7 | "The SOW changed since this check" warning | Verdicts are flagged when the agreement changes. | Video clip 9 (`09.mov`) |
-| 8 | Evaluation numbers: 0 / 23 given away, 53 / 54 repeated, strict matches per set | 54 requests, three scope documents, no extra work given away. | Card rendered from eval/RESULTS.md |
-| 9 (optional) | An MCP client calling the Tollgate tools | The same check from a third-party agent. | Only with the MCP bonus |
+| 6 | Tollgate tab, "Where the agreement is silent": unclear requests grouped by clause, with the clause the agent proposed for each | Requests the contract could not decide become clauses for the next one. | Card: BRL Tollgate tab (2026-12-17) |
+| 7 | Settings page with the three sample buttons, scope link and rate | Three one-click samples, so a first check needs no scope document. | Card: settings page (2026-12-17) |
+| 8 | "The SOW changed since this check" warning | Verdicts are flagged when the agreement changes. | Video clip 9 (`09.mov`) |
+| 9 | Evaluation numbers: 0 / 23 given away, 53 / 54 repeated, strict matches per set | 54 requests, three scope documents, no extra work given away. | Card rendered from eval/RESULTS.md |
+| 10 (optional) | An MCP client calling the Tollgate tools | The same check from a third-party agent. | Only with the MCP bonus |
 
 `docs/spike/*.jpg` are from the first-day spike and show an older panel. Do not use them in the gallery.
