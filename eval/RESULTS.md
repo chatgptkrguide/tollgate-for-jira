@@ -154,3 +154,7 @@ The 30 agency requests (BRL-9 to BRL-38) checked again on the production install
 | Same deciding clause, when the verdict is right | 17 / 24 | 16 / 24 |
 
 29 of 30 verdicts were the same in both runs; E24 ("Change the colours", an open-ended design request) moved from OUT_OF_SCOPE to UNCLEAR, as the December 17 instruction for open-ended requests intends. Six requests kept their verdict but cited a different clause, usually 2.1 and 2.2 (free fixes) against 1.2 or 5.1. The three remaining misses (E25 to E27) are UNCLEAR requests the agent called OUT_OF_SCOPE under the "not included" clause, the same lean seen on the retainer.
+
+## Prompt example changed (2026-12-17, production 3.19.0)
+
+The instruction for open-ended requests used "look more premium" as its example, the same words as the demo item BRL-6. It now says "feel more modern", which appears in no request in any set, so the demo and the evaluation no longer share wording with the instructions. Results above were measured with the old example.
