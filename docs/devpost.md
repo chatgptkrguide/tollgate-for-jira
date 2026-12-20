@@ -38,6 +38,8 @@ A Rovo agent and a Jira workflow gate: each request is checked against the agree
 
 Verdicts need a Jira site with Rovo (and Agents) turned on. Without Rovo, the sample button and clause hints still work, and the video shows the full flow.
 
+In the video, BRL-39 (refused at the start) and BRL-40 (checked on camera) are two copies of the same request: one was checked before recording so the gate could refuse it, the other is checked live. Their verdicts can cite clause 3.1 or 6.1; both say new pages are not included.
+
 1. Open the install link (under "Try it out"), choose your site and tick **Confluence** under "connect this app to" before **Install**. Tollgate is one installation in Jira that also reads the scope page from Confluence.
 2. In a Jira space you administer, go to **Space settings > Apps > Tollgate** and press **Agency: client website SOW**. Tollgate creates a sample SOW page in a Confluence space you can write to, links it, and adds six requests. Nothing else to configure.
 3. Open the work item "Add a second winter class page for Grade 10 Math II". Choose **Agents > Tollgate** (or **Check scope** in the Tollgate panel). Press **Confirm** when Rovo asks. The **Tollgate scope check** panel (in the work item's main column; if Jira hides it, open the app icon under the title) updates on its own and shows Out of scope, citing clause 3.1 ("the four classes listed in Appendix A") or clause 6.1 ("new pages ... are not included"), next to the client's words, and a price near $120.00 (the hours are the model's estimate, so 2 to 4 h is normal).
@@ -170,7 +172,7 @@ The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents c
 
 ### Bonus write-up: Best app with Atlassian MCP
 
-Tollgate exposes its scope check through the `rovo:mcp` module. A third-party agent can read a work item, read the scope page as numbered clauses, record a verdict through the same quote guard as the Rovo agent, and get the space totals. Creating a change request is deliberately not exposed, because MCP clients may run tools without a person confirming. `docs/mcp/SKILL.md` is an open skill file that tells such an agent how to run a check. Tested end to end with MCP Inspector: after Atlassian sign-in it lists the four tools, and `get-scope-summary` returns the same $1,320.00 of unbilled work the Tollgate tab shows (gallery image 10). Getting there needed one real fix: the app had been two separate installations, which the external endpoint refuses, so the manifest now makes Jira required and Confluence an optional connection of the same installation.
+Tollgate exposes its scope check through the `rovo:mcp` module. A third-party agent can read a work item, read the scope page as numbered clauses, record a verdict through the same quote guard as the Rovo agent, and get the space totals. Creating a change request is deliberately not exposed, because MCP clients may run tools without a person confirming. `docs/mcp/SKILL.md` is an open skill file that tells such an agent how to run a check. Tested end to end with MCP Inspector: after Atlassian sign-in it lists the four tools, and `get-scope-summary` returns the same unbilled total the Tollgate tab shows: $1,320.00 for the space in gallery image 10, and $5,280.00 for the Billing team in the video. Getting there needed one real fix: the app had been two separate installations, which the external endpoint refuses, so the manifest now makes Jira required and Confluence an optional connection of the same installation.
 
 ## How the project meets the technology requirement
 
