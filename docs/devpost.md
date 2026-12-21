@@ -38,7 +38,7 @@ A Rovo agent and a Jira workflow gate: each request is checked against the agree
 
 Verdicts need a Jira site with Rovo (and Agents) turned on. Without Rovo, the sample button and clause hints still work, and the video shows the full flow.
 
-In the video, BRL-39 (refused at the start) and BRL-40 (checked on camera) are two copies of the same request: one was checked before recording so the gate could refuse it, the other is checked live. Their verdicts can cite clause 3.1 or 6.1; both say new pages are not included.
+In the video, one request (BRL-43) goes through the whole flow: the agent checks it, the gate refuses to start it, a change request (BRL-44) is created, and then the gate opens.
 
 1. Open the install link (under "Try it out"), choose your site and tick **Confluence** under "connect this app to" before **Install**. Tollgate is one installation in Jira that also reads the scope page from Confluence.
 2. In a Jira space you administer, go to **Space settings > Apps > Tollgate** and press **Agency: client website SOW**. Tollgate creates a sample SOW page in a Confluence space you can write to, links it, and adds six requests. Nothing else to configure.
