@@ -93,7 +93,7 @@ Everything runs on Forge. No external servers, no external LLM: Rovo does the re
 | `rovo:agent` Tollgate | Reads, decides, quotes, asks, and offers the change request |
 | 7 `action` modules | `get-scope-summary`, `get-work-item`, `get-sow`, `get-scope-gaps` (read), `record-verdict`, `create-change-request`, `propose-clause` (write, confirmed by the user in Rovo) |
 | `rovo:skill` tollgate-scope-check | The same actions packaged so other Rovo agents can use them |
-| `rovo:mcp` | The read and record tools for third-party agents. It cannot create change requests, because MCP clients may run tools without asking a person. |
+| `rovo:mcp` | Four tools for third-party agents: `get-work-item`, `get-sow`, `record-verdict` and `get-scope-summary`. It cannot create change requests, because MCP clients may run tools without asking a person. |
 | `jira:issuePanel`, `jira:issueContext` | Verdict, quotes and price on the work item; a compact status in the sidebar |
 | `jira:projectPage` | The Tollgate tab with totals for 7, 30 or 90 days |
 | `jira:projectSettingsPage` | Scope page link, hourly rate, billing step, and the three samples |
@@ -158,7 +158,7 @@ VIDEO_URL
 
 - **Category:** Apps for Business Teams
 - **Bonus:** Best Agents (Rovo / assignable agents)
-- **Bonus:** Best app with Atlassian MCP. An MCP client (MCP Inspector 2.19.0) called the `rovo:mcp` tools end to end on 2026-12-17; the screenshot is gallery image 10. <!-- Rule text: "a Forge app that exposes tools via the Atlassian MCP server using the rovo:mcp module", optionally with open skill.md files. The app meets that as built, and "Expose tools" is on for the demo site since 2026-12-07. The screenshot was our own bar, met on 2026-12-17 after the app became one cross-product installation (3.24.0). -->
+- **Bonus:** Best app with Atlassian MCP. An MCP client (MCP Inspector) called the `rovo:mcp` tools end to end on 2026-12-17 and again on camera for the video on 2026-12-21, sign-in included; the screenshot is gallery image 10. <!-- Rule text: "a Forge app that exposes tools via the Atlassian MCP server using the rovo:mcp module", optionally with open skill.md files. The app meets that as built, and "Expose tools" is on for the demo site since 2026-12-07. The screenshot was our own bar, met on 2026-12-17 after the app became one cross-product installation (3.24.0). -->
 
 ### Bonus write-up: Best Agents
 
@@ -172,7 +172,7 @@ The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents c
 
 ### Bonus write-up: Best app with Atlassian MCP
 
-Tollgate exposes its scope check through the `rovo:mcp` module. A third-party agent can read a work item, read the scope page as numbered clauses, record a verdict through the same quote guard as the Rovo agent, and get the space totals. Creating a change request is deliberately not exposed, because MCP clients may run tools without a person confirming. `docs/mcp/SKILL.md` is an open skill file that tells such an agent how to run a check. Tested end to end with MCP Inspector: after Atlassian sign-in it lists the four tools, and `get-scope-summary` returns the same unbilled total the Tollgate tab shows: $1,320.00 for the space in gallery image 10, and $5,280.00 for the Billing team in the video. Getting there needed one real fix: the app had been two separate installations, which the external endpoint refuses, so the manifest now makes Jira required and Confluence an optional connection of the same installation.
+Tollgate exposes its scope check through the `rovo:mcp` module. A third-party agent can read a work item, read the scope page as numbered clauses, record a verdict through the same quote guard as the Rovo agent, and get the space totals. Creating a change request is deliberately not exposed, because MCP clients may run tools without a person confirming. `docs/mcp/SKILL.md` is an open skill file that tells such an agent how to run a check. Tested end to end with MCP Inspector: after Atlassian sign-in it lists the four tools (`get-work-item`, `get-sow`, `record-verdict`, `get-scope-summary`), and `get-scope-summary` returns the same unbilled total the Tollgate tab shows: $1,320.00 for the space in gallery image 10, and $5,280.00 for the Billing team in the video. Getting there needed one real fix: the app had been two separate installations, which the external endpoint refuses, so the manifest now makes Jira required and Confluence an optional connection of the same installation.
 
 ## How the project meets the technology requirement
 
