@@ -131,6 +131,22 @@ Every price is computed in code from the agent's hour estimate, never written by
 
 The useful output is not the verdict but the quote. Making the quote mandatory and checkable also made the agent more honest: when it cannot find a sentence that decides the request, it has to say UNCLEAR and ask, instead of guessing.
 
+### Bonus prizes
+
+Devpost lets a project pick one bonus prize, so the form names Best Agents; Tollgate is also built for Best app with Atlassian MCP.
+
+#### Best Agents
+
+Tollgate is built around a Forge `rovo:agent`, Tollgate, that a PM starts from a work item's Agents button, from the Tollgate panel, or in Rovo chat. It uses seven Forge actions. Four read: the work item, the scope page split into clauses, the space totals, and the gaps in the agreement. Three write, and Rovo asks the user to confirm each: `record-verdict`, `create-change-request` and `propose-clause`. The agent's verdict then drives a Jira workflow rule, so its work changes what the team can do, not only what the panel says.
+
+What makes it an agent rather than a prompt: the write action checks the agent's work. `record-verdict` rejects any quote that is not verbatim in the source, any IN_SCOPE verdict that cites an exclusion, and any scope quote shorter than four words, and tells the agent which field failed so it can correct itself once or fall back to UNCLEAR. Prices never come from the model.
+
+The same actions are packaged as a reusable `rovo:skill`, so other Rovo agents can run a scope check, and as a `rovo:mcp` server for third-party agents, with change requests left out because MCP clients may act without asking a person. On 54 requests across three scope documents, one of them written by a separate AI session after the instructions were frozen, the agent never gave out-of-scope work away as in scope. A second run gave the same verdict on 53 of the 54 (the agency set's two runs were on different builds, so read that one as a re-check, not a repeatability test).
+
+#### Best app with Atlassian MCP
+
+Tollgate exposes its scope check through the `rovo:mcp` module. A third-party agent can read a work item, read the scope page as numbered clauses, record a verdict through the same quote guard as the Rovo agent, and get the space totals. Creating a change request is deliberately not exposed, because MCP clients may run tools without a person confirming. `docs/mcp/SKILL.md` is an open skill file that tells such an agent how to run a check. Tested end to end with MCP Inspector: after Atlassian sign-in it lists the four tools (`get-work-item`, `get-sow`, `record-verdict`, `get-scope-summary`), and `get-scope-summary` returns the same unbilled total the Tollgate tab shows: $1,320.00 for the space in gallery image 10, and $5,280.00 for the Billing team in the video. Getting there needed one real fix: the app had been two separate installations, which the external endpoint refuses, so the manifest now makes Jira required and Confluence an optional connection of the same installation.
+
 ### What's next
 
 - Several scope versions and change orders per space
